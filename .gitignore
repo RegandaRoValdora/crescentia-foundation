@@ -1,0 +1,19 @@
+# Environment & secrets
+.env
+.env.*
+important.env
+*.env
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & build output (for future setup)
+node_modules/
+dist/
+build/
+.next/
+.astro/
+*.log
