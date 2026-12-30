@@ -2804,3 +2804,379 @@ a.channel-item:nth-child(2n):hover {
     align-items: center;
   }
 }
+
+/* Page 3 — Ana (/ana.html)
+   ========================================================================== */
+
+body.page-ana {
+  background-color: var(--bg-ivory);
+  background-image:
+    radial-gradient(ellipse 64% 48% at 50% 24%, rgba(255, 255, 255, 0.72), transparent 72%),
+    radial-gradient(ellipse 56% 40% at 14% 12%, rgba(244, 230, 230, 0.56), transparent 70%),
+    radial-gradient(ellipse 54% 38% at 88% 18%, rgba(244, 230, 230, 0.46), transparent 70%),
+    radial-gradient(ellipse 68% 44% at 50% 62%, rgba(235, 214, 224, 0.22), transparent 74%),
+    linear-gradient(180deg, var(--bg-ivory-bright) 0%, var(--bg-ivory) 52%, var(--bg-ivory-bright) 100%);
+}
+
+/* Single Centerpiece Section (#ana-page-hero) */
+.ana-page-hero {
+  position: relative;
+  min-height: min(100svh, 980px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: clamp(4.75rem, 8vh, 6.25rem);
+  padding-bottom: clamp(2.5rem, 5vh, 4rem);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Tower + Watermark Stage */
+.ana-hero-visual-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  display: grid;
+  place-items: center;
+  margin-inline: auto;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ana-page-watermark {
+  position: absolute;
+  top: 40%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  margin: -0.42em 0 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(9.5rem, 31vw, 27.5rem);
+  letter-spacing: -0.04em;
+  line-height: 0.78;
+  color: rgba(182, 138, 158, 0.22);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+  will-change: letter-spacing, transform, opacity;
+}
+
+.ana-sanctuary-host {
+  position: relative;
+  z-index: 2;
+  width: min(96vw, 1280px, calc(54svh * 1.7425));
+  aspect-ratio: 1800 / 1033;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.ana-sanctuary-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: 1;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 5%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 5%, #000 90%, transparent 100%);
+  mask-composite: intersect;
+  transition: opacity 550ms var(--ease-editorial);
+}
+
+.ana-sanctuary-host[data-gl-ready="true"] .ana-sanctuary-img {
+  opacity: 0;
+}
+
+.ana-hero-bottom-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 28%;
+  pointer-events: none;
+  z-index: 6;
+  background: linear-gradient(
+    180deg,
+    rgba(249, 245, 240, 0) 0%,
+    rgba(249, 245, 240, 0.34) 44%,
+    rgba(249, 245, 240, 0.84) 80%,
+    var(--bg-ivory) 100%
+  );
+}
+
+/* Foreground Identity Block */
+.ana-identity-block {
+  position: relative;
+  z-index: var(--z-content);
+  width: min(100% - (var(--container-pad) * 2), 920px);
+  margin: clamp(-2.75rem, -4.4vh, -1rem) auto 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ana-identity-block::before {
+  content: "";
+  position: absolute;
+  inset: -1.75rem -14% -2.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 58% 52% at 50% 42%,
+    rgba(249, 245, 240, 0.82) 0%,
+    rgba(249, 245, 240, 0.44) 48%,
+    rgba(249, 245, 240, 0) 86%
+  );
+}
+
+.ana-wordmark-img {
+  display: block;
+  height: clamp(2.1rem, 3.2vw, 2.85rem);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  margin-bottom: clamp(0.45rem, 0.9vh, 0.7rem);
+  user-select: none;
+}
+
+.ana-page-subtitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1.85rem, 3.25vw, 2.85rem);
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+  color: #8E4B68;
+}
+
+.ana-page-lead {
+  margin: clamp(0.65rem, 1.2vh, 0.9rem) auto 0;
+  max-width: 46rem;
+  font-size: clamp(0.88rem, 1.04vw, 0.98rem);
+  line-height: 1.56;
+  color: var(--ink-body);
+}
+
+/* Borderless 1x4 Horizontal Metric Strip */
+.ana-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  width: min(100%, 760px);
+  margin: clamp(1.25rem, 2.4vh, 1.9rem) auto 0;
+  padding: 0;
+}
+
+.ana-stat-item {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 0.35rem clamp(0.75rem, 1.6vw, 1.5rem);
+  margin: 0;
+  outline: none;
+  cursor: default;
+  transition: transform var(--dur-fast) var(--ease-editorial);
+}
+
+.ana-stat-item + .ana-stat-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  bottom: 0.15rem;
+  width: 1px;
+  background: var(--hairline-rose);
+  transition: background-color var(--dur-fast) var(--ease-editorial);
+}
+
+.ana-stat-item dt {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.76rem, 0.88vw, 0.84rem);
+  font-weight: 450;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  color: var(--ink-body);
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-editorial);
+}
+
+.ana-stat-item dd {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.45rem, 2.25vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-navy);
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-editorial);
+}
+
+.ana-stat-item:hover dd,
+.ana-stat-item:focus-visible dd {
+  color: #220B3B;
+}
+
+.ana-stat-item:hover dt,
+.ana-stat-item:focus-visible dt {
+  color: #8E4B68;
+}
+
+.ana-stat-item:focus-visible {
+  outline: 2px solid #8E4B68;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Copyable Mono Dev Tags */
+.ana-dev-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.5rem;
+  margin-top: clamp(1.1rem, 2.1vh, 1.65rem);
+}
+
+.ana-dev-tags .mono-copy-tag {
+  margin-left: 0;
+  padding: 0.28rem 0.58rem;
+  font-size: clamp(0.74rem, 0.84vw, 0.82rem);
+  color: #8E4B68;
+  letter-spacing: 0.015em;
+}
+
+.ana-dev-tags .mono-copy-tag:hover,
+.ana-dev-tags .mono-copy-tag.is-copied {
+  background: rgba(142, 75, 104, 0.1);
+  color: #220B3B;
+}
+
+.ana-dev-tags .copy-tag-sep {
+  color: rgba(142, 75, 104, 0.52);
+}
+
+/* CTA Row & Deep Ana-Indigo Dual Pill */
+.ana-hero-ctas {
+  justify-content: center;
+  margin-top: clamp(1.15rem, 2.2vh, 1.65rem);
+}
+
+.cta-dual-pill.cta-ana-indigo {
+  background: #220B3B;
+  box-shadow:
+    0 12px 28px -12px rgba(34, 11, 59, 0.42),
+    0 3px 8px rgba(34, 11, 59, 0.14);
+}
+
+.cta-dual-pill.cta-ana-indigo:hover {
+  background: #170629;
+  box-shadow:
+    0 16px 34px -12px rgba(34, 11, 59, 0.5),
+    0 4px 12px rgba(34, 11, 59, 0.18);
+}
+
+.cta-dual-pill.cta-ana-indigo .cta-circle {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(226, 182, 166, 0.28);
+}
+
+.cta-dual-pill.cta-ana-indigo:hover .cta-circle {
+  background: rgba(142, 75, 104, 0.36);
+}
+
+/* Page 3 — Ana Responsive Breakpoints */
+@media (max-width: 819px) {
+  .ana-page-hero {
+    min-height: auto;
+    justify-content: flex-start;
+    padding-top: clamp(5.2rem, 11vh, 6.25rem);
+    padding-bottom: clamp(3rem, 7vw, 4.25rem);
+  }
+
+  .ana-page-watermark {
+    top: 42%;
+    font-size: clamp(6.6rem, 32vw, 13rem);
+  }
+
+  .ana-sanctuary-host {
+    width: min(100vw, 760px);
+  }
+
+  .ana-identity-block {
+    margin-top: clamp(-1.35rem, -3vw, -0.45rem);
+  }
+
+  .ana-page-subtitle {
+    font-size: clamp(1.55rem, 6vw, 2.2rem);
+  }
+
+  .ana-stat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 420px;
+    margin-top: 1.5rem;
+  }
+
+  .ana-stat-item {
+    padding: 0.95rem 0.75rem;
+  }
+
+  .ana-stat-item + .ana-stat-item::before {
+    display: none;
+  }
+
+  .ana-stat-item:nth-child(2n)::before {
+    content: "";
+    position: absolute;
+    display: block;
+    left: 0;
+    top: 0.65rem;
+    bottom: 0.65rem;
+    width: 1px;
+    background: var(--hairline-rose);
+  }
+
+  .ana-stat-item:nth-child(n+3) {
+    border-top: 1px solid var(--hairline-rose);
+  }
+
+  .ana-stat-item dt {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 480px) {
+  .ana-hero-ctas {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ana-hero-ctas .cta-dual-pill,
+  .ana-hero-ctas .cta-light-pill {
+    min-width: 220px;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ana-sanctuary-host[data-gl-ready="true"] .ana-sanctuary-img {
+    opacity: 1 !important;
+  }
+}

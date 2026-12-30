@@ -14,6 +14,7 @@ import { initAboutPrismRefract } from './scenes/about-prism-refract.js';
 import { initAboutBridgeCaustics } from './scenes/about-bridge-caustics.js';
 import { initAboutVaultRays } from './scenes/about-vault-rays.js';
 import { initAboutRingOrbit } from './scenes/about-ring-orbit.js';
+import { initAnaPageHero } from './scenes/ana-page-hero.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -86,6 +87,7 @@ let aboutPrism = null;
 let aboutBridge = null;
 let aboutVault = null;
 let aboutRing = null;
+let anaPageHero = null;
 
 const hasGLTargets = Boolean(
   document.getElementById('gl-stage') && document.querySelector('[data-gl-scene]')
@@ -103,6 +105,9 @@ if (enableRichFX && hasGLTargets) {
     aboutBridge = initAboutBridgeCaustics(glStage);
     aboutVault = initAboutVaultRays(glStage);
     aboutRing = initAboutRingOrbit(glStage);
+    if (document.querySelector('#ana-page-hero')) {
+      anaPageHero = initAnaPageHero(glStage);
+    }
   }
 }
 
@@ -985,6 +990,99 @@ function initAboutPageFX() {
   }
 }
 
+// ── Ana page (/ana.html) GSAP choreography & 3D sanctuary bindings ───────────
+function initAnaPageFX() {
+  const anaPageHeroEl = document.querySelector('#ana-page-hero');
+  if (!anaPageHeroEl) return;
+
+  // ScrollTrigger: watermark widens with subtle parallax while sanctuary zooms 1.0 -> 1.05
+  if (!reducedMotion) {
+    const watermark = anaPageHeroEl.querySelector('.ana-page-watermark');
+    const sanctuaryImg = anaPageHeroEl.querySelector('.ana-sanctuary-img');
+
+    if (watermark) {
+      gsap.fromTo(
+        watermark,
+        { letterSpacing: '-0.04em', y: 0 },
+        {
+          letterSpacing: '0.08em',
+          y: () => Math.round(anaPageHeroEl.offsetHeight * 0.08),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: anaPageHeroEl,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.9,
+          },
+        }
+      );
+    }
+
+    const proxy = { zoom: 1.0 };
+    gsap.to(proxy, {
+      zoom: 1.05,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: anaPageHeroEl,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1.0,
+      },
+      onUpdate: () => {
+        if (anaPageHero) {
+          anaPageHero.setZoom(proxy.zoom);
+        } else if (sanctuaryImg) {
+          sanctuaryImg.style.transform = `scale(${proxy.zoom.toFixed(4)})`;
+        }
+      },
+    });
+  }
+
+  // Telemetry hover / focus bindings driving 3D sanctuary & Entropy-to-Order matrix
+  const telemetryEls = anaPageHeroEl.querySelectorAll('[data-ana-telemetry]');
+  for (const el of telemetryEls) {
+    const key = el.getAttribute('data-ana-telemetry');
+    if (key === 'datasets' || key === 'modalities') {
+      const firePulse = () => anaPageHero?.triggerChamberPulse();
+      el.addEventListener('pointerenter', firePulse);
+      el.addEventListener('focusin', firePulse);
+    } else if (key === 'rows') {
+      const speedUp = () => anaPageHero?.setFlowSpeed(1.5);
+      const resetSpeed = () => anaPageHero?.setFlowSpeed(1.0);
+      el.addEventListener('pointerenter', speedUp);
+      el.addEventListener('focusin', speedUp);
+      el.addEventListener('pointerleave', resetSpeed);
+      el.addEventListener('focusout', (event) => {
+        if (!el.contains(event.relatedTarget)) resetSpeed();
+      });
+    } else if (key === 'attestations') {
+      const snapOn = () => anaPageHero?.setGridSnap(1.0);
+      const snapOff = () => anaPageHero?.setGridSnap(0.0);
+      el.addEventListener('pointerenter', snapOn);
+      el.addEventListener('focusin', snapOn);
+      el.addEventListener('pointerleave', snapOff);
+      el.addEventListener('focusout', (event) => {
+        if (!el.contains(event.relatedTarget)) snapOff();
+      });
+    }
+  }
+
+  // Copy command click / keyboard triggers crystal chamber radial ripple
+  // (additive listener; preserves existing initCommandCopy() copy + toast behavior)
+  for (const cmdEl of anaPageHeroEl.querySelectorAll('[data-copy-cmd]')) {
+    cmdEl.addEventListener('click', () => {
+      anaPageHero?.triggerRipple();
+    });
+    if (cmdEl.tagName !== 'BUTTON' && cmdEl.tagName !== 'A') {
+      cmdEl.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          anaPageHero?.triggerRipple();
+        }
+      });
+    }
+  }
+}
+
 // ── Boot everything cleanly ──────────────────────────────────────────────────
 initNavScrollState();
 initMobileMenu();
@@ -1000,6 +1098,7 @@ initRoadmapPhaseBinding();
 initUpdatesStage();
 initFooterEngraving();
 initAboutPageFX();
+initAnaPageFX();
 
 window.addEventListener('load', () => {
   ScrollTrigger.refresh();
@@ -1023,5 +1122,6 @@ window.__crescentiaFX = {
   aboutBridge,
   aboutVault,
   aboutRing,
+  anaPageHero,
   smoothScroll,
 };

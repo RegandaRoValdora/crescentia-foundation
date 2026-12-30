@@ -4,28 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ana — AI Data Infrastructure · Crescentia Foundation</title>
-  <meta name="description" content="Ana is Crescentia Foundation's flagship AI data infrastructure platform: 64 live datasets, 12/12 modalities, 668,515 verified rows, and 64/64 Ed25519 attestations.">
+  <meta name="description" content="100% internal, agent-ready multi-domain datasets audited under ANA-QAS 2.1 / 2.3 and Ed25519 attested. 64 live datasets, 12/12 modalities, 668,515 verified rows.">
   <meta name="theme-color" content="#F9F5F0">
   <link rel="canonical" href="https://crescentiafoundation.me/ana.html">
 
+  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://crescentiafoundation.me/ana.html">
   <meta property="og:site_name" content="Crescentia Foundation">
   <meta property="og:title" content="Ana — AI Data Infrastructure · Crescentia Foundation">
   <meta property="og:description" content="64 live datasets, 12/12 modalities, 668,515 verified rows, and 64/64 Ed25519 attestations — built 100% internally.">
-  <meta property="og:image" content="https://crescentiafoundation.me/assets/art/ana-monoliths.webp">
+  <meta property="og:image" content="https://crescentiafoundation.me/assets/art/ana-hero-sanctuary.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@crescentia_ai">
+  <meta name="twitter:title" content="Ana — AI Data Infrastructure">
+  <meta name="twitter:description" content="100% internal, agent-ready multi-domain datasets audited under ANA-QAS 2.1 / 2.3 and Ed25519 attested.">
+  <meta name="twitter:image" content="https://crescentiafoundation.me/assets/art/ana-hero-sanctuary.webp">
 
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 
+  <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+  <!-- Design System -->
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/main.css">
 
+  <!-- Zero-Build ES Module Import Map -->
   <script type="importmap">
     {
       "imports": {
@@ -39,14 +46,17 @@
   </script>
   <script type="module" src="assets/js/main.js"></script>
 </head>
-<body>
+<body class="page-ana">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- Single Shared Scissored WebGL Stage -->
   <canvas id="gl-stage" aria-hidden="true"></canvas>
 
+  <!-- Custom Editorial Cursor (Desktop Pointer Only) -->
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
 
+  <!-- Floating Glass Pill Navigation -->
   <header class="site-header" id="site-header">
     <nav class="site-nav" aria-label="Primary">
       <a class="nav-brand" href="index.html" aria-label="Crescentia Foundation home">
@@ -85,6 +95,7 @@
     </nav>
   </header>
 
+  <!-- Mobile Glass Drawer (< 820px) -->
   <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
     <div class="mobile-drawer-panel">
       <div class="mobile-drawer-head">
@@ -111,6 +122,7 @@
     </div>
   </div>
 
+  <!-- Fixed Right Social Rail -->
   <aside class="social-rail" aria-label="Verified social channels">
     <a href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer" aria-label="Crescentia Foundation on X">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -131,235 +143,93 @@
   </aside>
 
   <main id="main-content">
-    <section class="subpage-hero" aria-labelledby="ana-hero-title">
-      <div class="container container--wide ana-hero-split">
-        <div>
-          <p class="eyebrow-micro" style="margin: 0 0 1rem;">Flagship Initiative &middot; Crescentia Foundation</p>
-          <h1 class="subpage-hero-title" id="ana-hero-title"><em>Ana</em> &mdash; AI Data Infrastructure</h1>
-          <p class="subpage-lead">
-            A multi-domain AI data platform and agent-ready package suite built 100% internally and
-            independently. Every dataset is acquired, refined, audited under ANA-QAS 2.1 / 2.3, and
-            cryptographically attested with Ed25519 signatures.
-          </p>
-
-          <div class="copy-tags-line" aria-label="Copy client installation commands" style="margin-top: 1.75rem; margin-bottom: 0;">
-            <button
-              class="mono-copy-tag"
-              type="button"
-              data-copy-cmd="pip install anadata-cli"
-              aria-label="Copy pip install anadata-cli"
-              title="Click to copy: pip install anadata-cli"
-            >
-              <span>anadata-cli 1.5.0</span>
-            </button>
-            <span class="copy-tag-sep" aria-hidden="true">&middot;</span>
-            <button
-              class="mono-copy-tag"
-              type="button"
-              data-copy-cmd="npx @anadatadev/mcp-server@1.3.0"
-              aria-label="Copy npx @anadatadev/mcp-server@1.3.0"
-              title="Click to copy: npx @anadatadev/mcp-server@1.3.0"
-            >
-              <span>@anadatadev/mcp-server@1.3.0</span>
-            </button>
-          </div>
-
-          <div class="cta-row">
-            <a class="cta-dual-pill" href="https://anadata.dev" target="_blank" rel="noopener noreferrer">
-              <span>Visit anadata.dev</span>
-              <span class="cta-circle" aria-hidden="true">&#8599;</span>
-            </a>
-            <a class="cta-light-pill" href="https://anadata.dev/catalog" target="_blank" rel="noopener noreferrer">
-              <span>Browse Live Catalog</span>
-              <span class="ext-arrow" aria-hidden="true">&#8599;</span>
-            </a>
-          </div>
+    <!-- Single Centerpiece Section: Ana Sanctuary Hero -->
+    <section class="ana-page-hero" id="ana-page-hero" aria-labelledby="ana-page-title">
+      <div class="ana-hero-visual-stage">
+        <p class="ana-page-watermark" aria-hidden="true">ana</p>
+        <div class="ana-sanctuary-host" data-gl-scene="ana-hero">
+          <img
+            class="ana-sanctuary-img"
+            src="assets/art/ana-hero-sanctuary.webp"
+            alt="Classical alabaster and rose-crystal sanctuary tower rising above snow-dusted alpine peaks and sunlit clouds"
+            width="1800"
+            height="1033"
+            fetchpriority="high"
+            decoding="async"
+          >
         </div>
-
-        <div class="ana-visual-col reveal">
-          <div class="ana-refraction-host" data-gl-scene="ana-refraction">
-            <img
-              class="ana-monoliths-img"
-              src="assets/art/ana-monoliths.webp"
-              alt="Twin travertine marble monolith towers enclosing translucent glass cloud chambers"
-              width="1346"
-              height="1280"
-              fetchpriority="high"
-              decoding="async"
-            >
-          </div>
-        </div>
+        <div class="ana-hero-bottom-fade" aria-hidden="true"></div>
       </div>
-    </section>
 
-    <section class="editorial-section" aria-labelledby="ana-metrics-title">
-      <div class="container">
-        <div class="editorial-split" style="align-items: start;">
-          <div class="reveal">
-            <p class="mono-tag" style="margin: 0 0 0.75rem;">Platform Telemetry</p>
-            <h2 class="editorial-heading section-heading" id="ana-metrics-title">
-              Verified scale,<br>
-              <em>internally attested</em>
-            </h2>
-            <p class="section-lead">
-              Every catalog record is versionless, audited internally, and signed with Ed25519 so
-              teams and autonomous agents can consume data with cryptographic provenance.
-            </p>
+      <div class="ana-identity-block">
+        <img
+          class="ana-wordmark-img"
+          src="assets/brand/ana-wordmark.png"
+          alt="Ana"
+          width="640"
+          height="145"
+          decoding="async"
+        >
+        <h1 class="ana-page-subtitle" id="ana-page-title">AI Data Infrastructure</h1>
+        <p class="ana-page-lead">
+          100% internal, agent-ready multi-domain datasets audited under ANA-QAS 2.1 / 2.3 and Ed25519 attested.
+        </p>
+
+        <dl class="ana-stat-strip" aria-label="Ana platform metrics">
+          <div class="ana-stat-item" data-ana-telemetry="datasets" tabindex="0">
+            <dt>Live Datasets</dt>
+            <dd data-count-to="64">64</dd>
           </div>
+          <div class="ana-stat-item" data-ana-telemetry="modalities" tabindex="0">
+            <dt>Modalities</dt>
+            <dd data-count-text="12 / 12">12 / 12</dd>
+          </div>
+          <div class="ana-stat-item" data-ana-telemetry="rows" tabindex="0">
+            <dt>Verified Rows</dt>
+            <dd data-count-to="668515">668,515</dd>
+          </div>
+          <div class="ana-stat-item" data-ana-telemetry="attestations" tabindex="0">
+            <dt>Ed25519 Attestations</dt>
+            <dd data-count-text="64 / 64">64 / 64</dd>
+          </div>
+        </dl>
 
-          <dl class="ana-metrics reveal" style="margin: 0;">
-            <div class="ana-metric">
-              <div class="ana-metric-inner">
-                <dt>Live Datasets (versionless)</dt>
-                <dd data-count-to="64">64</dd>
-              </div>
-            </div>
-            <div class="ana-metric">
-              <div class="ana-metric-inner">
-                <dt>Verified Catalog Rows</dt>
-                <dd data-count-to="668515">668,515</dd>
-              </div>
-            </div>
-            <div class="ana-metric">
-              <div class="ana-metric-inner">
-                <dt>Ed25519 Attestations</dt>
-                <dd data-count-text="64 / 64">64 / 64</dd>
-              </div>
-            </div>
-            <div class="ana-metric">
-              <div class="ana-metric-inner">
-                <dt>Operating Model</dt>
-                <dd>100% Internal</dd>
-              </div>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="editorial-section" aria-labelledby="modalities-title">
-      <div class="container">
-        <div style="margin-bottom: 2.5rem;" class="reveal">
-          <p class="mono-tag" style="margin: 0 0 0.65rem;">Coverage &middot; 12 / 12 Modalities Live</p>
-          <h2 class="editorial-heading section-heading" id="modalities-title">
-            Multi-domain by <em>architecture</em>
-          </h2>
+        <div class="ana-dev-tags" aria-label="Copy client installation commands">
+          <button
+            class="mono-copy-tag"
+            type="button"
+            data-copy-cmd="pip install anadata-cli"
+            aria-label="Copy pip install anadata-cli"
+            title="Click to copy: pip install anadata-cli"
+          >
+            <span>anadata-cli 1.5.0</span>
+          </button>
+          <span class="copy-tag-sep" aria-hidden="true">&middot;</span>
+          <button
+            class="mono-copy-tag"
+            type="button"
+            data-copy-cmd="npx @anadatadev/mcp-server@1.3.0"
+            aria-label="Copy npx @anadatadev/mcp-server@1.3.0"
+            title="Click to copy: npx @anadatadev/mcp-server@1.3.0"
+          >
+            <span>@anadatadev/mcp-server@1.3.0</span>
+          </button>
         </div>
 
-        <div class="modality-grid reveal">
-          <article class="modality-item">
-            <span class="mono-tag">17 Datasets</span>
-            <h3>Image</h3>
-            <p>Curated visual corpora and structured annotation sets.</p>
-          </article>
-          <article class="modality-item">
-            <span class="mono-tag">11 Datasets</span>
-            <h3>Tabular</h3>
-            <p>Schema-validated records ready for analytical and ML pipelines.</p>
-          </article>
-          <article class="modality-item">
-            <span class="mono-tag">08 Datasets</span>
-            <h3>Text</h3>
-            <p>Audited language datasets built for training and evaluation.</p>
-          </article>
-          <article class="modality-item">
-            <span class="mono-tag">06 Datasets</span>
-            <h3>Agentic</h3>
-            <p>Tool-use traces and structured workflow benchmarks for AI agents.</p>
-          </article>
-          <article class="modality-item">
-            <span class="mono-tag">05 Datasets</span>
-            <h3>Code</h3>
-            <p>Clean multi-language software artifacts and reasoning pairs.</p>
-          </article>
-          <article class="modality-item">
-            <span class="mono-tag">03 Datasets</span>
-            <h3>Audio</h3>
-            <p>Acoustic samples indexed with strict quality verification.</p>
-          </article>
-          <article class="modality-item">
-            <span class="mono-tag">03 Datasets</span>
-            <h3>Video</h3>
-            <p>Temporal visual sequences tailored for multimodal systems.</p>
-          </article>
-          <article class="modality-item">
-            <span class="mono-tag">03 Datasets</span>
-            <h3>Geospatial</h3>
-            <p>Earth-referenced layers for spatial modeling and analysis.</p>
-          </article>
-          <article class="modality-item">
-            <span class="mono-tag">03 Datasets</span>
-            <h3>Time Series</h3>
-            <p>Ordered numerical observations for forecasting and signal work.</p>
-          </article>
-          <article class="modality-item">
-            <span class="mono-tag">02 Datasets</span>
-            <h3>Scientific</h3>
-            <p>Domain-specific research corpora verified under ANA-QAS.</p>
-          </article>
-          <article class="modality-item">
-            <span class="mono-tag">02 Datasets</span>
-            <h3>3D</h3>
-            <p>Volumetric and geometric assets for spatial intelligence.</p>
-          </article>
-          <article class="modality-item">
-            <span class="mono-tag">01 Dataset</span>
-            <h3>Document</h3>
-            <p>Structured long-form records with faithful layout fidelity.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="editorial-section" aria-labelledby="ana-ops-title">
-      <div class="container">
-        <h2 class="sr-only" id="ana-ops-title">Ana Platform Architecture</h2>
-        <div class="editorial-grid-3 reveal">
-          <article style="padding-top: 1.5rem; border-top: 1px solid var(--hairline-rose);">
-            <p class="mono-tag" style="margin: 0 0 0.65rem;">Access Model</p>
-            <h3 class="editorial-heading" style="font-size: clamp(1.55rem, 2.2vw, 2rem); margin-bottom: 0.75rem;">
-              Per-row <em>delivery</em>
-            </h3>
-            <p style="margin: 0; font-size: 0.95rem; line-height: 1.66; color: var(--ink-body);">
-              Access only the rows you need through subscription quotas and top-up credits &mdash;
-              no forced monolithic dataset buyouts.
-            </p>
-          </article>
-
-          <article style="padding-top: 1.5rem; border-top: 1px solid var(--hairline-rose);">
-            <p class="mono-tag" style="margin: 0 0 0.65rem;">Developer Tooling</p>
-            <h3 class="editorial-heading" style="font-size: clamp(1.55rem, 2.2vw, 2rem); margin-bottom: 0.75rem;">
-              CLI &amp; <em>Remote MCP</em>
-            </h3>
-            <p style="margin: 0 0 0.95rem; font-size: 0.95rem; line-height: 1.66; color: var(--ink-body);">
-              Official packages published on PyPI and npm (13 remote MCP tools). Select to copy the install command:
-            </p>
-            <div class="copy-tags-line" style="margin-bottom: 0;">
-              <button class="mono-copy-tag" type="button" data-copy-cmd="pip install anadata-cli">
-                <span>anadata-cli 1.5.0</span>
-              </button>
-              <span class="copy-tag-sep" aria-hidden="true">&middot;</span>
-              <button class="mono-copy-tag" type="button" data-copy-cmd="npx @anadatadev/mcp-server@1.3.0">
-                <span>@anadatadev/mcp-server@1.3.0</span>
-              </button>
-            </div>
-          </article>
-
-          <article style="padding-top: 1.5rem; border-top: 1px solid var(--hairline-rose);">
-            <p class="mono-tag" style="margin: 0 0 0.65rem;">Quality Gate</p>
-            <h3 class="editorial-heading" style="font-size: clamp(1.55rem, 2.2vw, 2rem); margin-bottom: 0.75rem;">
-              Verified <em>internally</em>
-            </h3>
-            <p style="margin: 0; font-size: 0.95rem; line-height: 1.66; color: var(--ink-body);">
-              Audited under ANA-QAS 2.1 / 2.3 with zero community uploads and independent cryptographic
-              Ed25519 signing on every dataset.
-            </p>
-          </article>
+        <div class="cta-row ana-hero-ctas">
+          <a class="cta-dual-pill cta-ana-indigo" href="https://anadata.dev" target="_blank" rel="noopener noreferrer">
+            <span>Visit anadata.dev</span>
+            <span class="cta-circle" aria-hidden="true">&#8594;</span>
+          </a>
+          <a class="cta-light-pill" href="https://anadata.dev/catalog" target="_blank" rel="noopener noreferrer">
+            <span>Explore Catalog</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Global Editorial Engraving Footer -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand-col">
@@ -426,6 +296,7 @@
     </div>
   </footer>
 
+  <!-- Copy Confirmation Toast -->
   <div class="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
