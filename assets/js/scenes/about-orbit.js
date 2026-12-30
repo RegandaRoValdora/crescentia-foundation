@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 
 /**
- * Subtle brushed blush-gold (#E2B6A6) orbital ring(s) floating calmly around
- * `about-04.webp` (Section 2, 4th pillar). Gently accelerates & tilts toward
- * the pointer when its parent column is hovered.
+ * Brushed blush-gold (#E2B6A6) architectural orbital rings floating around
+ * the tightly cropped `about-04.webp` sculpture (Section 2, 4th pillar).
+ * Scales proportionally to the enlarged column framing and responds cleanly
+ * with subtle 3D tilt & acceleration on hover.
  */
 export function initAboutOrbit(stage) {
   const element = document.querySelector('[data-gl-scene="about-orbit"]');
@@ -11,31 +12,31 @@ export function initAboutOrbit(stage) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 30);
-  camera.position.set(0, 0.15, 5.2);
+  camera.position.set(0, 0.12, 4.4);
 
-  // Soft warm-ivory & blush-gold studio lighting
-  const hemiLight = new THREE.HemisphereLight(0xfcf9f6, 0xf4e6e6, 2.2);
+  // Warm ivory & blush-gold studio lighting
+  const hemiLight = new THREE.HemisphereLight(0xfcf9f6, 0xf4e6e6, 2.35);
   scene.add(hemiLight);
 
-  const keyLight = new THREE.DirectionalLight(0xfff6ee, 2.6);
+  const keyLight = new THREE.DirectionalLight(0xfff6ee, 2.8);
   keyLight.position.set(4, 5, 4);
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0xe2b6a6, 2.0);
+  const rimLight = new THREE.DirectionalLight(0xe2b6a6, 2.2);
   rimLight.position.set(-4, -2, 3);
   scene.add(rimLight);
 
   const group = new THREE.Group();
   scene.add(group);
 
-  // Primary brushed blush-gold orbital ring
-  const primaryGeo = new THREE.TorusGeometry(1.18, 0.015, 20, 128);
+  // Primary brushed blush-gold orbital ring (sized generously for tight-cropped sculpture)
+  const primaryGeo = new THREE.TorusGeometry(1.26, 0.016, 20, 128);
   const primaryMat = new THREE.MeshStandardMaterial({
     color: 0xe2b6a6,
     emissive: 0x9e5e5e,
-    emissiveIntensity: 0.16,
-    metalness: 0.86,
-    roughness: 0.28,
+    emissiveIntensity: 0.18,
+    metalness: 0.88,
+    roughness: 0.25,
     transparent: true,
     opacity: 0.92,
   });
@@ -44,39 +45,39 @@ export function initAboutOrbit(stage) {
   primaryRing.rotation.y = Math.PI * 0.14;
   group.add(primaryRing);
 
-  // Secondary delicate counter-tilted hairline ring
-  const secondaryGeo = new THREE.TorusGeometry(1.38, 0.006, 12, 128);
+  // Secondary counter-tilted hairline ring
+  const secondaryGeo = new THREE.TorusGeometry(1.48, 0.007, 12, 128);
   const secondaryMat = new THREE.MeshStandardMaterial({
     color: 0xd89d9d,
     emissive: 0xd89d9d,
-    emissiveIntensity: 0.18,
-    metalness: 0.72,
-    roughness: 0.34,
+    emissiveIntensity: 0.2,
+    metalness: 0.74,
+    roughness: 0.32,
     transparent: true,
-    opacity: 0.52,
+    opacity: 0.56,
   });
   const secondaryRing = new THREE.Mesh(secondaryGeo, secondaryMat);
   secondaryRing.rotation.x = -Math.PI * 0.28;
   secondaryRing.rotation.y = -Math.PI * 0.22;
   group.add(secondaryRing);
 
-  // Tiny rose-gold orbiting bead accents riding along the rings
-  const beadGeo = new THREE.SphereGeometry(0.036, 16, 16);
+  // Tiny pearl-ivory orbiting bead accents riding along the rings
+  const beadGeo = new THREE.SphereGeometry(0.038, 16, 16);
   const beadMat = new THREE.MeshStandardMaterial({
     color: 0xfcf9f6,
     emissive: 0xe2b6a6,
-    emissiveIntensity: 0.75,
-    metalness: 0.4,
-    roughness: 0.2,
+    emissiveIntensity: 0.8,
+    metalness: 0.42,
+    roughness: 0.18,
   });
 
   const bead1 = new THREE.Mesh(beadGeo, beadMat);
-  bead1.position.set(1.18, 0, 0);
+  bead1.position.set(1.26, 0, 0);
   primaryRing.add(bead1);
 
   const bead2 = new THREE.Mesh(beadGeo, beadMat);
-  bead2.scale.setScalar(0.7);
-  bead2.position.set(-1.38, 0, 0);
+  bead2.scale.setScalar(0.72);
+  bead2.position.set(-1.48, 0, 0);
   secondaryRing.add(bead2);
 
   // Detect hover on parent column for smooth acceleration
@@ -101,10 +102,15 @@ export function initAboutOrbit(stage) {
     scene,
     camera,
     onResize(w, h) {
-      camera.aspect = w / Math.max(h, 1);
-      // Scale framing gently so the ring hugs tall or square columns cleanly
-      const dist = camera.aspect < 0.85 ? 5.9 : 5.05;
-      camera.position.z = dist;
+      const aspect = w / Math.max(h, 1);
+      camera.aspect = aspect;
+      // Scale distance smoothly so rings embrace the larger tightly cropped sculpture on any aspect
+      const vFov = THREE.MathUtils.degToRad(camera.fov);
+      const halfTan = Math.tan(vFov / 2);
+      const targetRadius = 1.68;
+      const distV = targetRadius / halfTan;
+      const distH = targetRadius / (halfTan * Math.max(aspect, 0.55));
+      camera.position.z = Math.max(distV, distH) * 0.96;
       camera.updateProjectionMatrix();
     },
     update(time, pointer) {
@@ -118,13 +124,13 @@ export function initAboutOrbit(stage) {
       primaryRing.rotation.z = angle1;
       secondaryRing.rotation.z = angle2;
 
-      // Subtle floating levitation + pointer lean
-      group.position.y = Math.sin(time * 0.95) * 0.06;
-      group.rotation.y += (pointer.lx * 0.24 - group.rotation.y) * 0.06;
-      group.rotation.x += (-pointer.ly * 0.16 - group.rotation.x) * 0.06;
+      // Subtle floating levitation + pointer tilt
+      group.position.y = Math.sin(time * 0.95) * 0.055;
+      group.rotation.y += (pointer.lx * 0.26 - group.rotation.y) * 0.06;
+      group.rotation.x += (-pointer.ly * 0.18 - group.rotation.x) * 0.06;
 
-      primaryMat.opacity = isHovered ? 1.0 : 0.86;
-      secondaryMat.opacity = isHovered ? 0.72 : 0.46;
+      primaryMat.opacity = isHovered ? 1.0 : 0.88;
+      secondaryMat.opacity = isHovered ? 0.78 : 0.50;
     },
     dispose() {
       hoverTarget.removeEventListener('pointerenter', onEnter);

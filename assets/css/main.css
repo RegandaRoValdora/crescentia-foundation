@@ -126,6 +126,11 @@ button {
   margin-inline: auto;
 }
 
+.container--wide {
+  width: min(100% - (var(--container-pad) * 2), 1380px);
+  margin-inline: auto;
+}
+
 .editorial-heading {
   margin: 0;
   font-family: var(--font-serif);
@@ -543,21 +548,7 @@ button {
   margin-top: 1.25rem;
 }
 
-/* Desktop Corner Micro Label & Fixed Right Social Rail */
-.corner-meta {
-  position: fixed;
-  top: calc(var(--nav-top) + 4.35rem);
-  right: clamp(1.4rem, 3.2vw, 3rem);
-  z-index: var(--z-rail);
-  pointer-events: none;
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(74, 77, 85, 0.78);
-}
-
+/* Fixed Right Social Rail */
 .social-rail {
   position: fixed;
   right: clamp(1.25rem, 2.8vw, 2.4rem);
@@ -666,16 +657,16 @@ body.has-custom-cursor button {
    ========================================================================== */
 .hero-section {
   position: relative;
-  min-height: min(100svh, 960px);
+  min-height: min(100svh, 1020px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding-top: clamp(5.75rem, 10vh, 7.5rem);
-  padding-bottom: clamp(3.5rem, 6.5vh, 5.25rem);
+  padding-top: clamp(6rem, 11vh, 8.25rem);
+  padding-bottom: clamp(3.75rem, 7vh, 5.5rem);
   overflow: hidden;
   background:
-    radial-gradient(ellipse 75% 55% at 50% 42%, rgba(255, 255, 255, 0.5), transparent 72%),
-    radial-gradient(ellipse 55% 40% at 22% 14%, rgba(244, 230, 230, 0.45), transparent 70%);
+    radial-gradient(ellipse 78% 58% at 50% 42%, rgba(255, 255, 255, 0.5), transparent 74%),
+    radial-gradient(ellipse 58% 42% at 22% 14%, rgba(244, 230, 230, 0.45), transparent 72%);
 }
 
 .hero-stage {
@@ -689,7 +680,7 @@ body.has-custom-cursor button {
 
 .hero-watermark {
   position: absolute;
-  top: clamp(19%, 23vh, 25%);
+  top: clamp(18%, 22vh, 24%);
   left: 50%;
   transform: translateX(-50%);
   margin: 0;
@@ -707,7 +698,7 @@ body.has-custom-cursor button {
 
 .hero-gl-host {
   position: relative;
-  width: min(100%, 1480px);
+  width: min(100%, 1920px);
   height: 100%;
   z-index: 2;
   display: flex;
@@ -723,6 +714,14 @@ body.has-custom-cursor button {
   object-fit: cover;
   object-position: center 28%;
   opacity: 1;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-composite: intersect;
   transition: opacity 550ms var(--ease-editorial);
 }
 
@@ -733,14 +732,15 @@ body.has-custom-cursor button {
 .hero-bottom-fade {
   position: absolute;
   inset: auto 0 0 0;
-  height: 36%;
+  height: 38%;
   pointer-events: none;
   z-index: 6;
   background: linear-gradient(
     180deg,
     rgba(249, 245, 240, 0) 0%,
-    rgba(249, 245, 240, 0.62) 48%,
-    rgba(249, 245, 240, 0.94) 82%,
+    rgba(249, 245, 240, 0.24) 28%,
+    rgba(249, 245, 240, 0.64) 56%,
+    rgba(249, 245, 240, 0.94) 84%,
     var(--bg-ivory) 100%
   );
 }
@@ -751,20 +751,21 @@ body.has-custom-cursor button {
   text-align: center;
   max-width: 780px;
   margin-inline: auto;
-  padding-top: clamp(16rem, 36vh, 27rem);
+  padding-top: clamp(16rem, 37vh, 28rem);
 }
 
 .hero-content::before {
   content: "";
   position: absolute;
-  inset: 13rem -38% -2.5rem;
+  inset: 6rem -80% -6.5rem;
   z-index: -1;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 50% 48% at 50% 50%,
+    ellipse 46% 42% at 50% 56%,
     rgba(249, 245, 240, 0.72) 0%,
-    rgba(249, 245, 240, 0.36) 48%,
-    rgba(249, 245, 240, 0) 82%
+    rgba(249, 245, 240, 0.42) 34%,
+    rgba(249, 245, 240, 0.14) 60%,
+    rgba(249, 245, 240, 0) 88%
   );
 }
 
@@ -804,18 +805,24 @@ body.has-custom-cursor button {
   padding-block: var(--section-space) clamp(4.5rem, 8vw, 7rem);
 }
 
+.about-section .container {
+  width: min(100% - (var(--container-pad) * 2), 1380px);
+}
+
 .about-showcase {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(1.4rem, 2.5vw, 2.4rem);
+  gap: clamp(1.25rem, 2.2vw, 2.4rem);
   margin-top: clamp(3rem, 5.5vw, 4.75rem);
-  align-items: start;
+  align-items: end;
 }
 
 .about-pillar {
   position: relative;
   display: flex;
   flex-direction: column;
+  perspective: 900px;
+  transform-style: preserve-3d;
   transition: opacity var(--dur-base) var(--ease-editorial);
 }
 
@@ -826,30 +833,45 @@ body.has-custom-cursor button {
 .about-pillar-visual {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 11;
-  margin-bottom: 1.45rem;
-  display: grid;
-  place-items: center;
+  min-height: clamp(240px, 22vw, 310px);
+  aspect-ratio: auto;
+  margin-bottom: 1.55rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   overflow: visible;
+  perspective: 900px;
+  transform-style: preserve-3d;
 }
 
 .about-pillar-visual img {
-  width: 118%;
+  width: 100%;
   max-width: none;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 24px 36px rgba(158, 94, 94, 0.08));
-  transition: transform var(--dur-slow) var(--ease-editorial);
+  object-position: center bottom;
+  filter: drop-shadow(0 28px 40px rgba(158, 94, 94, 0.09));
+  transform-style: preserve-3d;
+  transition: transform var(--dur-slow) var(--ease-editorial), filter var(--dur-slow) var(--ease-editorial);
   will-change: transform;
 }
 
+.about-pillar:nth-child(3) .about-pillar-visual img {
+  width: 112%;
+}
+
 .about-pillar:hover .about-pillar-visual img {
-  transform: translateY(-6px) scale(1.03);
+  transform: translateY(-10px) rotateX(2.5deg) rotateY(-2deg) scale(1.045);
+  filter: drop-shadow(0 36px 50px rgba(158, 94, 94, 0.14));
+}
+
+.about-pillar:nth-child(even):hover .about-pillar-visual img {
+  transform: translateY(-10px) rotateX(2.5deg) rotateY(2deg) scale(1.045);
 }
 
 .about-orbit-host {
   position: absolute;
-  inset: -14% -12%;
+  inset: -12% -10%;
   pointer-events: none;
   z-index: 3;
 }
@@ -894,7 +916,7 @@ body.has-custom-cursor button {
   color: var(--ink-body);
 }
 
-/* 8. Section 3 — Ana (Asymmetric 50/50 Split)
+/* 8. Section 3 — Ana (Asymmetric 42/58 Towering Split)
    ========================================================================== */
 .ana-section {
   position: relative;
@@ -902,10 +924,15 @@ body.has-custom-cursor button {
   padding-block: var(--section-space);
 }
 
-.ana-split {
+.ana-section .container {
+  width: min(100% - (var(--container-pad) * 2), 1380px);
+}
+
+.ana-split,
+.ana-hero-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2.5rem, 5.5vw, 5rem);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+  gap: clamp(2rem, 3.8vw, 4rem);
   align-items: center;
 }
 
@@ -1010,23 +1037,27 @@ body.has-custom-cursor button {
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 100%;
 }
 
 .ana-refraction-host {
   position: relative;
   width: 100%;
-  max-width: 720px;
-  aspect-ratio: 16 / 10;
+  max-width: 780px;
+  aspect-ratio: 1346 / 1280;
+  min-height: clamp(540px, 68vh, 780px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: visible;
 }
 
 .ana-monoliths-img {
   position: relative;
-  width: 112%;
-  max-width: none;
+  width: 100%;
   height: 100%;
-  margin-left: -6%;
   object-fit: contain;
+  object-position: center center;
   transition: opacity 550ms var(--ease-editorial);
 }
 
@@ -1034,18 +1065,24 @@ body.has-custom-cursor button {
   opacity: 0;
 }
 
-/* 9. Section 4 — Roadmap (Reversed 48/52 Split)
+/* 9. Section 4 — Roadmap (Reversed Spacious Split with Orb Headroom)
    ========================================================================== */
 .roadmap-section {
   position: relative;
   z-index: var(--z-content);
-  padding-block: var(--section-space);
+  padding-block: clamp(6.5rem, 11vh, 9.5rem) var(--section-space);
+  overflow: visible;
 }
 
-.roadmap-split {
+.roadmap-section .container {
+  width: min(100% - (var(--container-pad) * 2), 1380px);
+}
+
+.roadmap-split,
+.roadmap-hero-split {
   display: grid;
-  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-  gap: clamp(2.5rem, 5.5vw, 5.25rem);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.98fr);
+  gap: clamp(2.25rem, 4.5vw, 4.5rem);
   align-items: center;
 }
 
@@ -1053,15 +1090,34 @@ body.has-custom-cursor button {
   position: relative;
   display: flex;
   justify-content: center;
+  align-items: flex-end;
+  padding-top: clamp(3rem, 6vh, 5.25rem);
+  overflow: visible;
 }
 
 .roadmap-orb-host {
   position: relative;
-  width: min(100%, 500px);
-  aspect-ratio: 3 / 4;
+  width: min(100%, 600px);
+  aspect-ratio: 1275 / 1350;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  overflow: visible;
+}
+
+.roadmap-orb-host::after {
+  content: "";
+  position: absolute;
+  inset: auto -4% 0;
+  height: 8%;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(249, 245, 240, 0) 0%,
+    rgba(249, 245, 240, 0.85) 72%,
+    var(--bg-ivory) 100%
+  );
 }
 
 .roadmap-spire-img {
@@ -1185,20 +1241,31 @@ body.has-custom-cursor button {
 
 .dispatches-stage {
   position: relative;
-  width: min(100%, 1260px);
-  aspect-ratio: 16 / 7.1;
-  margin: clamp(1rem, 2.5vw, 2rem) auto 0;
-  overflow: visible;
+  width: 100vw;
+  max-width: 1920px;
+  aspect-ratio: 16 / 6.9;
+  margin: clamp(0.75rem, 2.2vw, 1.75rem) 0 0;
+  margin-left: 50%;
+  transform: translateX(-50%);
+  overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 13%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 13%, #000 84%, transparent 100%);
+  mask-composite: intersect;
 }
 
 .dispatches-stage .pillars-bg {
   position: absolute;
-  inset: -6% 4% 0;
-  width: 92%;
-  height: 106%;
-  object-fit: contain;
+  inset: -6% 0 0;
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
   object-position: center bottom;
-  opacity: 0.86;
+  opacity: 0.88;
   pointer-events: none;
   z-index: 1;
 }
@@ -1771,13 +1838,14 @@ a.channel-item:nth-child(2n):hover {
 }
 
 @media (max-width: 1023px) {
-  .corner-meta,
   .social-rail {
     display: none;
   }
 
   .ana-split,
+  .ana-hero-split,
   .roadmap-split,
+  .roadmap-hero-split,
   .editorial-split {
     grid-template-columns: 1fr;
     gap: 3rem;
@@ -1788,8 +1856,18 @@ a.channel-item:nth-child(2n):hover {
     max-width: none;
   }
 
+  .ana-refraction-host {
+    max-width: 600px;
+    min-height: 0;
+  }
+
   .roadmap-visual-col {
     order: -1;
+    padding-top: 2rem;
+  }
+
+  .roadmap-orb-host {
+    width: min(100%, 500px);
   }
 
   .footer-grid {
@@ -1831,17 +1909,17 @@ a.channel-item:nth-child(2n):hover {
   }
 
   .hero-content::before {
-    inset: 12.5rem -1rem -1.5rem;
+    inset: 8rem -24vw -4rem;
     background: radial-gradient(
-      ellipse 92% 68% at 50% 50%,
-      rgba(249, 245, 240, 0.90) 0%,
-      rgba(249, 245, 240, 0.68) 54%,
-      rgba(249, 245, 240, 0) 100%
+      ellipse 72% 62% at 50% 56%,
+      rgba(249, 245, 240, 0.88) 0%,
+      rgba(249, 245, 240, 0.56) 44%,
+      rgba(249, 245, 240, 0) 88%
     );
   }
 
   .dispatches-stage {
-    aspect-ratio: 16 / 9.5;
+    aspect-ratio: 16 / 9.2;
   }
 
   .dispatches-row {
@@ -1901,8 +1979,17 @@ a.channel-item:nth-child(2n):hover {
     gap: 2.75rem;
   }
 
-  .about-pillar-visual img {
+  .about-pillar-visual {
+    min-height: 0;
+  }
+
+  .about-pillar-visual img,
+  .about-pillar:nth-child(3) .about-pillar-visual img {
     width: 100%;
+  }
+
+  .ana-refraction-host {
+    min-height: 0;
   }
 
   .ana-metrics {
