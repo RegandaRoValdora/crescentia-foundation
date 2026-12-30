@@ -17,6 +17,7 @@ import { initAboutRingOrbit } from './scenes/about-ring-orbit.js';
 import { initAnaPageHero } from './scenes/ana-page-hero.js';
 import { initRoadmapHeroOrb } from './scenes/roadmap/hero-orb.js';
 import { initRoadmapScene } from './scenes/roadmap/roadmap-scene.js';
+import { initUpdatesSanctuary } from './scenes/updates-sanctuary.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -92,6 +93,7 @@ let aboutRing = null;
 let anaPageHero = null;
 let roadmapHeroOrb = null;
 let roadmapScene = null;
+let updatesSanctuary = null;
 
 const hasGLTargets = Boolean(
   document.getElementById('gl-stage') && document.querySelector('[data-gl-scene]')
@@ -115,6 +117,9 @@ if (enableRichFX && hasGLTargets) {
     if (document.querySelector('#roadmap-map')) {
       roadmapHeroOrb = initRoadmapHeroOrb(glStage);
       roadmapScene = initRoadmapScene(glStage);
+    }
+    if (document.querySelector('#updates-hero')) {
+      updatesSanctuary = initUpdatesSanctuary(glStage);
     }
   }
 }
@@ -1261,6 +1266,262 @@ function initRoadmapPageFX() {
   }
 }
 
+// ── Updates page (/updates.html) GSAP choreography & beacon bindings ─────────
+function initUpdatesPageFX() {
+  const updatesHero = document.querySelector('#updates-hero');
+  const updatesLedger = document.querySelector('#updates-ledger');
+  if (!updatesHero && !updatesLedger) return;
+
+  // Hero scroll choreography: watermark widen + y parallax, spire zoom, cloud progress
+  if (updatesHero && !reducedMotion) {
+    const watermark = updatesHero.querySelector('.up-hero-watermark');
+    const spireFallback = updatesHero.querySelector('.up-spire-fallback');
+
+    if (watermark) {
+      gsap.fromTo(
+        watermark,
+        { letterSpacing: '0em', y: 0 },
+        {
+          letterSpacing: '0.14em',
+          y: () => Math.round(updatesHero.offsetHeight * 0.14),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: updatesHero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.9,
+          },
+        }
+      );
+    }
+
+    const spireProxy = { zoom: 1.0 };
+    gsap.to(spireProxy, {
+      zoom: 1.06,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: updatesHero,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1.0,
+      },
+      onUpdate: () => {
+        if (updatesSanctuary) {
+          updatesSanctuary.setZoom(spireProxy.zoom);
+        } else if (spireFallback) {
+          spireFallback.style.transform = `scale(${spireProxy.zoom.toFixed(4)})`;
+        }
+      },
+    });
+
+    ScrollTrigger.create({
+      trigger: updatesHero,
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true,
+      onUpdate: (self) => {
+        updatesSanctuary?.setScrollProgress(self.progress);
+      },
+    });
+  }
+
+  // Flanking SVG arch hairline draw & botanical sprig vertical parallax
+  if (updatesLedger && !reducedMotion) {
+    const archPaths = Array.from(updatesLedger.querySelectorAll('.up-arch-path'));
+    if (archPaths.length > 0) {
+      for (const path of archPaths) {
+        if (typeof path.getTotalLength !== 'function') continue;
+        const length = path.getTotalLength();
+        if (!Number.isFinite(length) || length <= 0) continue;
+        gsap.set(path, {
+          strokeDasharray: length,
+          strokeDashoffset: length,
+        });
+      }
+
+      ScrollTrigger.create({
+        trigger: updatesLedger,
+        start: 'top 82%',
+        once: true,
+        onEnter: () => {
+          for (const path of archPaths) {
+            if (typeof path.getTotalLength !== 'function') continue;
+            const length = path.getTotalLength();
+            if (!Number.isFinite(length) || length <= 0) continue;
+            gsap.to(path, {
+              strokeDashoffset: 0,
+              duration: 1.25,
+              ease: 'power2.out',
+            });
+          }
+        },
+      });
+    }
+
+    const botanicals = Array.from(updatesLedger.querySelectorAll('.up-botanical'));
+    if (botanicals.length > 0) {
+      gsap.fromTo(
+        botanicals,
+        { y: 22 },
+        {
+          y: -14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: updatesLedger,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.9,
+          },
+        }
+      );
+    }
+  }
+
+  // Hybrid inline accordion, filter sync, hash deep-links & lantern boost
+  const feed = document.querySelector('#updates-feed');
+  const filterBar = document.querySelector('.up-filter-bar[data-filter-target="#updates-feed"]');
+  const rows = feed ? Array.from(feed.querySelectorAll('.up-row')) : [];
+
+  let refreshTimer = null;
+  const scheduleScrollRefresh = () => {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, reducedMotion ? 20 : 440);
+  };
+
+  const hasOpenRow = () => rows.some((row) => row.classList.contains('is-open'));
+
+  const getPanelForTrigger = (trigger, row) => {
+    const panelId = trigger?.getAttribute('aria-controls');
+    if (panelId) {
+      const byId = document.getElementById(panelId);
+      if (byId) return byId;
+    }
+    return row?.querySelector('.up-row-panel') || null;
+  };
+
+  const setRowOpen = (row, open) => {
+    if (!row) return;
+    const trigger = row.querySelector('[data-accordion-trigger]');
+    const panel = getPanelForTrigger(trigger, row);
+    row.classList.toggle('is-open', open);
+    if (trigger) trigger.setAttribute('aria-expanded', String(open));
+    if (panel) panel.setAttribute('aria-hidden', String(!open));
+  };
+
+  const syncLanternState = (boost) => {
+    updatesSanctuary?.setLanternBoost(boost);
+  };
+
+  if (rows.length > 0) {
+    // Keep .up-copy-link clicks isolated from accordion controls
+    for (const copyBtn of feed.querySelectorAll('.up-copy-link')) {
+      copyBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+      });
+    }
+
+    for (const row of rows) {
+      const trigger = row.querySelector('[data-accordion-trigger]');
+      if (trigger) {
+        trigger.addEventListener('click', () => {
+          const willOpen = !row.classList.contains('is-open');
+          for (const sibling of rows) {
+            if (sibling !== row && sibling.classList.contains('is-open')) {
+              setRowOpen(sibling, false);
+            }
+          }
+          setRowOpen(row, willOpen);
+          syncLanternState(willOpen ? 0.65 : hasOpenRow() ? 0.65 : 0.0);
+          scheduleScrollRefresh();
+        });
+      }
+
+      const activateLantern = () => syncLanternState(1.0);
+      const resetLantern = () => syncLanternState(hasOpenRow() ? 0.55 : 0.0);
+
+      row.addEventListener('pointerenter', activateLantern);
+      row.addEventListener('focusin', activateLantern);
+      row.addEventListener('pointerleave', resetLantern);
+      row.addEventListener('focusout', (event) => {
+        if (!row.contains(event.relatedTarget)) {
+          resetLantern();
+        }
+      });
+    }
+  }
+
+  // Filter pill → WebGL category & beacon pulse sync (additive to initFilterPills)
+  if (filterBar) {
+    filterBar.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-filter]');
+      if (!btn) return;
+      const category = btn.getAttribute('data-filter') || 'all';
+
+      updatesSanctuary?.setCategory(category);
+      updatesSanctuary?.triggerBeaconPulse();
+
+      let closedAny = false;
+      for (const row of rows) {
+        const rowCat = row.getAttribute('data-category');
+        const hiddenByFilter =
+          row.hidden ||
+          row.classList.contains('is-hidden') ||
+          (category !== 'all' && rowCat !== category);
+        if (hiddenByFilter && row.classList.contains('is-open')) {
+          setRowOpen(row, false);
+          closedAny = true;
+        }
+      }
+
+      if (closedAny) {
+        syncLanternState(hasOpenRow() ? 0.65 : 0.0);
+        scheduleScrollRefresh();
+      }
+    });
+  }
+
+  // Hash deep-link support (#dispatch-...) on initial load & hashchange
+  const openRowFromHash = () => {
+    const hash = window.location.hash;
+    if (!hash || !hash.startsWith('#dispatch-') || !feed) return;
+    const id = decodeURIComponent(hash.slice(1));
+    const target = document.getElementById(id);
+    if (!target || !target.classList.contains('up-row') || !feed.contains(target)) return;
+
+    if ((target.hidden || target.classList.contains('is-hidden')) && filterBar) {
+      const allBtn = filterBar.querySelector('[data-filter="all"]');
+      allBtn?.click();
+    }
+
+    for (const sibling of rows) {
+      if (sibling !== target && sibling.classList.contains('is-open')) {
+        setRowOpen(sibling, false);
+      }
+    }
+    setRowOpen(target, true);
+    syncLanternState(0.65);
+    scheduleScrollRefresh();
+
+    requestAnimationFrame(() => {
+      if (smoothScroll?.lenis) {
+        smoothScroll.lenis.scrollTo(target, { offset: -120, duration: 0.9 });
+      } else {
+        target.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+          block: 'center',
+        });
+      }
+    });
+  };
+
+  if (rows.length > 0) {
+    openRowFromHash();
+    window.addEventListener('hashchange', openRowFromHash);
+  }
+}
+
 // ── Boot everything cleanly ──────────────────────────────────────────────────
 initNavScrollState();
 initMobileMenu();
@@ -1278,6 +1539,7 @@ initFooterEngraving();
 initAboutPageFX();
 initAnaPageFX();
 initRoadmapPageFX();
+initUpdatesPageFX();
 
 window.addEventListener('load', () => {
   ScrollTrigger.refresh();
@@ -1304,5 +1566,6 @@ window.__crescentiaFX = {
   anaPageHero,
   roadmapHeroOrb,
   roadmapScene,
+  updatesSanctuary,
   smoothScroll,
 };
