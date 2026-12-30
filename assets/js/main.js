@@ -10,6 +10,10 @@ import { initAboutOrbit } from './scenes/about-orbit.js';
 import { initAnaRefraction } from './scenes/ana-refraction.js';
 import { initRoadmapOrb } from './scenes/roadmap-orb.js';
 import { initSparkField } from './scenes/spark-field.js';
+import { initAboutPrismRefract } from './scenes/about-prism-refract.js';
+import { initAboutBridgeCaustics } from './scenes/about-bridge-caustics.js';
+import { initAboutVaultRays } from './scenes/about-vault-rays.js';
+import { initAboutRingOrbit } from './scenes/about-ring-orbit.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -78,6 +82,10 @@ let aboutOrbit = null;
 let anaRefraction = null;
 let roadmapOrb = null;
 let sparkField = null;
+let aboutPrism = null;
+let aboutBridge = null;
+let aboutVault = null;
+let aboutRing = null;
 
 const hasGLTargets = Boolean(
   document.getElementById('gl-stage') && document.querySelector('[data-gl-scene]')
@@ -91,6 +99,10 @@ if (enableRichFX && hasGLTargets) {
     anaRefraction = initAnaRefraction(glStage);
     roadmapOrb = initRoadmapOrb(glStage);
     sparkField = initSparkField(glStage);
+    aboutPrism = initAboutPrismRefract(glStage);
+    aboutBridge = initAboutBridgeCaustics(glStage);
+    aboutVault = initAboutVaultRays(glStage);
+    aboutRing = initAboutRingOrbit(glStage);
   }
 }
 
@@ -757,6 +769,222 @@ function initFooterEngraving() {
   });
 }
 
+// ── About page (/about.html) GSAP choreography & 3D scene bindings ───────────
+function initAboutPageFX() {
+  const aboutHero = document.getElementById('about-hero');
+  const visionMission = document.getElementById('vision-mission');
+  const operatingModel = document.getElementById('operating-model');
+  const thesis = document.getElementById('thesis');
+
+  if (!aboutHero && !visionMission && !operatingModel && !thesis) return;
+
+  // Section 1: About Hero watermark widen + 0.35x parallax + prism scroll zoom (1.0 -> 1.07)
+  if (aboutHero && !reducedMotion) {
+    const watermark = aboutHero.querySelector('.about-hero-watermark');
+    const prismImg = aboutHero.querySelector('.about-prism-img');
+
+    if (watermark) {
+      gsap.fromTo(
+        watermark,
+        { letterSpacing: '0em', y: 0 },
+        {
+          letterSpacing: '0.14em',
+          y: () => Math.round(aboutHero.offsetHeight * 0.35),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: aboutHero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.9,
+          },
+        }
+      );
+    }
+
+    const proxy = { zoom: 1.0 };
+    gsap.to(proxy, {
+      zoom: 1.07,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: aboutHero,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1.0,
+      },
+      onUpdate: () => {
+        if (aboutPrism) {
+          aboutPrism.setZoom(proxy.zoom);
+        } else if (prismImg) {
+          prismImg.style.transform = `scale(${proxy.zoom.toFixed(4)})`;
+        }
+      },
+    });
+  }
+
+  // Section 2: Vertical hairline draw + staggered Vision / Mission reveal
+  if (visionMission) {
+    const divider = visionMission.querySelector('.about-vm-divider');
+    const vmCols = Array.from(visionMission.querySelectorAll('.about-vm-col, .vm-col'));
+    if (reducedMotion) {
+      if (divider) gsap.set(divider, { scaleY: 1 });
+    } else {
+      if (divider) {
+        gsap.fromTo(
+          divider,
+          { scaleY: 0, transformOrigin: 'top center' },
+          {
+            scaleY: 1,
+            duration: 1.05,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: visionMission,
+              start: 'top 78%',
+              once: true,
+            },
+          }
+        );
+      }
+
+      if (vmCols.length > 0) {
+        gsap.from(vmCols, {
+          y: 20,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.16,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: visionMission,
+            start: 'top 80%',
+            once: true,
+          },
+        });
+      }
+    }
+  }
+
+  // Section 3: Cross hairline draw + hover spotlight (opacity 0.48) + vault god-ray boost
+  if (operatingModel) {
+    const grid = operatingModel.querySelector('.about-principles-grid');
+    const principles = Array.from(operatingModel.querySelectorAll('.about-principle[data-principle]'));
+
+    if (grid) {
+      if (reducedMotion) {
+        grid.classList.add('is-drawn');
+      } else {
+        ScrollTrigger.create({
+          trigger: grid,
+          start: 'top 82%',
+          once: true,
+          onEnter: () => grid.classList.add('is-drawn'),
+        });
+      }
+    }
+
+    if (principles.length > 0) {
+      const clearSpotlight = () => {
+        grid?.classList.remove('has-hover');
+        for (const p of principles) {
+          p.classList.remove('is-spotlight', 'is-dimmed');
+          p.style.opacity = '';
+        }
+        aboutVault?.setRayBoost(0);
+      };
+
+      for (const item of principles) {
+        const activate = () => {
+          grid?.classList.add('has-hover');
+          for (const sibling of principles) {
+            const isTarget = sibling === item;
+            sibling.classList.toggle('is-spotlight', isTarget);
+            sibling.classList.toggle('is-dimmed', !isTarget);
+            sibling.style.opacity = isTarget ? '1' : '0.48';
+          }
+          aboutVault?.setRayBoost(1);
+        };
+        item.addEventListener('pointerenter', activate);
+        item.addEventListener('focusin', activate);
+      }
+
+      (grid || operatingModel).addEventListener('pointerleave', clearSpotlight);
+      (grid || operatingModel).addEventListener('focusout', (event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          clearSpotlight();
+        }
+      });
+    }
+
+    if (aboutVault && !reducedMotion) {
+      ScrollTrigger.create({
+        trigger: operatingModel,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+        onUpdate: (self) => {
+          aboutVault.setScrollProgress(self.progress);
+        },
+      });
+    }
+  }
+
+  // Section 4: Sequential arrow pulse (01 -> 02 -> 03) + hover binding to 3D ring orbit
+  if (thesis) {
+    const thesisCols = Array.from(thesis.querySelectorAll('.thesis-col[data-thesis]'));
+    const arrows = Array.from(thesis.querySelectorAll('.thesis-arrow, .thesis-step-arrow'));
+
+    if (arrows.length > 0 && !reducedMotion) {
+      gsap.to(arrows, {
+        opacity: 1,
+        x: 4,
+        duration: 0.9,
+        stagger: { each: 0.45, repeat: -1, yoyo: true },
+        ease: 'sine.inOut',
+      });
+    }
+
+    if (thesisCols.length > 0) {
+      const container = thesisCols[0].parentElement || thesis;
+      const clearThesis = () => {
+        for (const col of thesisCols) {
+          col.classList.remove('is-active');
+        }
+        aboutRing?.setThesisState(0);
+      };
+
+      for (const col of thesisCols) {
+        const state = parseInt(col.getAttribute('data-thesis') || '0', 10);
+        const activate = () => {
+          for (const sibling of thesisCols) {
+            sibling.classList.toggle('is-active', sibling === col);
+          }
+          aboutRing?.setThesisState(state);
+        };
+        col.addEventListener('pointerenter', activate);
+        col.addEventListener('focusin', activate);
+      }
+
+      container.addEventListener('pointerleave', clearThesis);
+      container.addEventListener('focusout', (event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          clearThesis();
+        }
+      });
+    }
+
+    if (aboutRing && !reducedMotion) {
+      ScrollTrigger.create({
+        trigger: thesis,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+        onUpdate: (self) => {
+          aboutRing.setScrollProgress(self.progress);
+        },
+      });
+    }
+  }
+}
+
 // ── Boot everything cleanly ──────────────────────────────────────────────────
 initNavScrollState();
 initMobileMenu();
@@ -771,6 +999,7 @@ initAnaSection();
 initRoadmapPhaseBinding();
 initUpdatesStage();
 initFooterEngraving();
+initAboutPageFX();
 
 window.addEventListener('load', () => {
   ScrollTrigger.refresh();
@@ -790,5 +1019,9 @@ window.__crescentiaFX = {
   anaRefraction,
   roadmapOrb,
   sparkField,
+  aboutPrism,
+  aboutBridge,
+  aboutVault,
+  aboutRing,
   smoothScroll,
 };
