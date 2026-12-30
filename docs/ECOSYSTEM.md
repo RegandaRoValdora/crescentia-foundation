@@ -23,9 +23,9 @@ Crescentia Foundation operates as **one unified, independent entity**. Research,
   - Python CLI: `anadata-cli 1.5.0` (PyPI)
   - MCP Server: `@anadatadev/mcp-server@1.3.0` (npm, 13 tools)
 - **Latest Verified Public Snapshot (2026-12-29):**
-  - **64 live versionless datasets** across **12/12 modalities**: image (17), tabular (11), text (8), agentic (6), code (5), audio (3), video (3), geospatial (3), time_series (3), scientific (2), three_d (2), document (1).
-  - **668,515 verified catalog rows**.
-  - Quality audited under **ANA-QAS 2.1 / 2.3** with **64/64 Ed25519 cryptographic attestations**.
+  - **1,010 live versionless datasets** across **12/12 modalities**: image (95), tabular (92), text (89), code (84), agentic (83), time_series (83), audio (81), document (81), geospatial (81), video (81), scientific (80), three_d (80).
+  - **10,528,515 verified catalog rows**.
+  - Quality audited under **ANA-QAS 2.1 / 2.3** with **1,010/1,010 Ed25519 cryptographic attestations**.
   - Live API, documentation playground (`/docs`), and status page (`/status`).
 
 ## Planned Expansion (High-Level)

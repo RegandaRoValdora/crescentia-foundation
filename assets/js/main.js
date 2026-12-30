@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SharedGLStage } from './core/gl-stage.js';
 import { createSmoothScroll } from './core/smooth-scroll.js';
 import { initCursor } from './core/cursor.js';
+import { fetchLiveAnaMetrics } from './core/ana-live-sync.js';
 
 import { initHeroDepth } from './scenes/hero-depth.js';
 import { initAboutOrbit } from './scenes/about-orbit.js';
@@ -562,109 +563,121 @@ function initAnaSection() {
   } else if (metricGrid) {
     metricGrid.classList.add('is-drawn');
   }
+}
 
-  const counterEls = ana.querySelectorAll(
-    '[data-count-to], [data-count-text], [data-counter], .metric-value, .ana-metric-value'
+// ── Global smooth odometer count-up (0 → 1 → 2 → … → target) + live API sync ─
+function animateNumber(el, from, to, { hasCommas = false, suffix = '', duration = 1.5 } = {}) {
+  const format = (n) => (hasCommas ? Math.round(n).toLocaleString('en-US') : String(Math.round(n)));
+  const finalText = `${format(to)}${suffix}`;
+  if (reducedMotion || from === to) {
+    el.textContent = finalText;
+    return;
+  }
+  const counter = { val: from };
+  gsap.to(counter, {
+    val: to,
+    duration,
+    ease: 'power3.out',
+    onUpdate: () => {
+      el.textContent = `${format(counter.val)}${suffix}`;
+    },
+    onComplete: () => {
+      el.textContent = finalText;
+    },
+  });
+}
+
+function initGlobalCounters() {
+  const counterEls = Array.from(
+    document.querySelectorAll('[data-count-to], [data-count-text], [data-counter]')
   );
-  if (reducedMotion) return;
+  if (counterEls.length === 0) return;
 
-  for (const el of counterEls) {
+  const applyCounter = (el, fromZero = true) => {
     const countTo = el.getAttribute('data-count-to');
     const countText = el.getAttribute('data-count-text');
 
     if (countTo !== null) {
       const target = parseInt(countTo.replace(/,/g, ''), 10);
-      if (Number.isNaN(target) || target <= 0) continue;
+      if (Number.isNaN(target) || target <= 0) return;
       const hasCommas = target >= 1000;
-      const format = (n) =>
-        hasCommas ? Math.round(n).toLocaleString('en-US') : String(Math.round(n));
-      const finalText = format(target);
-      const counter = { val: 0 };
-
-      ScrollTrigger.create({
-        trigger: el,
-        start: 'top 88%',
-        once: true,
-        onEnter: () => {
-          gsap.to(counter, {
-            val: target,
-            duration: target > 1000 ? 1.55 : 1.05,
-            ease: 'power2.out',
-            onUpdate: () => {
-              el.textContent = format(counter.val);
-            },
-            onComplete: () => {
-              el.textContent = finalText;
-            },
-          });
-        },
-      });
-      continue;
+      const dur = target > 1_000_000 ? 2.0 : target > 1000 ? 1.65 : 1.35;
+      animateNumber(el, fromZero ? 0 : target, target, { hasCommas, duration: dur });
+      return;
     }
 
     if (countText !== null) {
       const parsed = parseMetricValue(countText);
-      if (!parsed || Number.isNaN(parsed.target)) continue;
-      const counter = { val: 0 };
-      const finalText = countText;
-
-      ScrollTrigger.create({
-        trigger: el,
-        start: 'top 88%',
-        once: true,
-        onEnter: () => {
-          gsap.to(counter, {
-            val: parsed.target,
-            duration: 1.0,
-            ease: 'power2.out',
-            onUpdate: () => {
-              el.textContent = `${Math.round(counter.val)}${parsed.suffix}`;
-            },
-            onComplete: () => {
-              el.textContent = finalText;
-            },
-          });
-        },
+      if (!parsed || Number.isNaN(parsed.target)) return;
+      const dur = parsed.target > 1000 ? 1.65 : 1.3;
+      animateNumber(el, fromZero ? 0 : parsed.target, parsed.target, {
+        hasCommas: parsed.hasCommas,
+        suffix: parsed.suffix,
+        duration: dur,
       });
-      continue;
+      return;
     }
 
-    if (el.children.length > 0 && !el.hasAttribute('data-counter')) continue;
-
     const explicitTarget = el.getAttribute('data-counter');
-    const explicitSuffix = el.getAttribute('data-counter-suffix') || '';
-    const parsed = explicitTarget
-      ? {
-          target: parseInt(explicitTarget.replace(/,/g, ''), 10),
-          hasCommas: explicitTarget.includes(',') || Number(explicitTarget) >= 1000,
-          suffix: explicitSuffix,
+    if (explicitTarget) {
+      const suffix = el.getAttribute('data-counter-suffix') || '';
+      const target = parseInt(explicitTarget.replace(/,/g, ''), 10);
+      if (Number.isNaN(target) || target <= 0) return;
+      animateNumber(el, fromZero ? 0 : target, target, {
+        hasCommas: explicitTarget.includes(',') || target >= 1000,
+        suffix,
+        duration: target > 1000 ? 1.65 : 1.35,
+      });
+    }
+  };
+
+  if (reducedMotion) {
+    for (const el of counterEls) applyCounter(el, false);
+  } else {
+    for (const el of counterEls) {
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 92%',
+        once: true,
+        onEnter: () => applyCounter(el, true),
+      });
+    }
+  }
+
+  // Hybrid background live sync from api.anadata.dev/v1/catalog (sessionStorage cached)
+  const liveTargets = document.querySelectorAll('[data-ana-metric]');
+  if (liveTargets.length > 0) {
+    fetchLiveAnaMetrics().then((metrics) => {
+      if (!metrics) return;
+      for (const el of liveTargets) {
+        const key = el.getAttribute('data-ana-metric');
+        if (key === 'datasets' && metrics.datasets > 0) {
+          const prev = parseInt(el.getAttribute('data-count-to') || '0', 10);
+          el.setAttribute('data-count-to', String(metrics.datasets));
+          if (metrics.datasets !== prev) {
+            animateNumber(el, prev, metrics.datasets, { hasCommas: metrics.datasets >= 1000, duration: 1.1 });
+          }
+        } else if (key === 'rows' && metrics.rows > 0) {
+          const prev = parseInt(el.getAttribute('data-count-to') || '0', 10);
+          el.setAttribute('data-count-to', String(metrics.rows));
+          if (metrics.rows !== prev) {
+            animateNumber(el, prev, metrics.rows, { hasCommas: true, duration: 1.25 });
+          }
+        } else if (key === 'modalities' && metrics.modalities > 0) {
+          const compact = (el.getAttribute('data-count-text') || '').includes(' / ')
+            ? `${metrics.modalities} / ${metrics.modalities}`
+            : `${metrics.modalities}/${metrics.modalities}`;
+          el.setAttribute('data-count-text', compact);
+          el.textContent = compact;
+        } else if (key === 'attestations' && metrics.datasets > 0) {
+          const fmt = metrics.datasets.toLocaleString('en-US');
+          const compact = (el.getAttribute('data-count-text') || '').includes(' / ')
+            ? `${fmt} / ${fmt}`
+            : `${fmt}/${fmt}`;
+          el.setAttribute('data-count-text', compact);
+          el.textContent = compact;
         }
-      : parseMetricValue(el.textContent || '');
-
-    if (!parsed || Number.isNaN(parsed.target) || parsed.target <= 0) continue;
-
-    const counter = { val: 0 };
-    const format = (n) =>
-      parsed.hasCommas ? Math.round(n).toLocaleString('en-US') : String(Math.round(n));
-    const finalText = `${format(parsed.target)}${parsed.suffix}`;
-
-    ScrollTrigger.create({
-      trigger: el,
-      start: 'top 88%',
-      once: true,
-      onEnter: () => {
-        gsap.to(counter, {
-          val: parsed.target,
-          duration: parsed.target > 1000 ? 1.55 : 1.05,
-          ease: 'power2.out',
-          onUpdate: () => {
-            el.textContent = `${format(counter.val)}${parsed.suffix}`;
-          },
-          onComplete: () => {
-            el.textContent = finalText;
-          },
-        });
-      },
+      }
     });
   }
 }
@@ -1766,6 +1779,7 @@ initReveals();
 initHeroMotion();
 initAboutSection();
 initAnaSection();
+initGlobalCounters();
 initRoadmapPhaseBinding();
 initUpdatesStage();
 initFooterEngraving();

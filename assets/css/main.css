@@ -4530,6 +4530,15 @@ body.page-roadmap {
   }
 }
 
+/* Global Odometer Counter Alignment (zero horizontal layout jitter) */
+[data-count-to],
+[data-count-text],
+.metric-value,
+.ana-metric-value,
+.ana-telemetry dd {
+  font-variant-numeric: tabular-nums;
+}
+
 /* ==========================================================================
    Page 6 — Connect (/connect.html)
    Quiet-luxury alabaster archway hero + hairline diamond-capped directory
