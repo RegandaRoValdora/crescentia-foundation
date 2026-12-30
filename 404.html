@@ -4,18 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Not Found — Crescentia Foundation</title>
-  <meta name="description" content="The requested page could not be found on crescentiafoundation.me.">
+  <meta name="description" content="The page you requested could not be found on crescentiafoundation.me. Return to an active destination below.">
+  <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#F9F5F0">
 
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
 
+  <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+  <!-- Design System (100% root-relative for nested 404 paths) -->
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/main.css">
 
+  <!-- Zero-Build ES Module Import Map -->
   <script type="importmap">
     {
       "imports": {
@@ -29,12 +33,17 @@
   </script>
   <script type="module" src="/assets/js/main.js"></script>
 </head>
-<body>
+<body class="page-not-found">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- Single Shared Scissored WebGL Stage -->
+  <canvas id="gl-stage" aria-hidden="true"></canvas>
+
+  <!-- Custom Editorial Cursor (Desktop Pointer Only) -->
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
 
+  <!-- Floating Glass Pill Navigation (no active link highlight on 404) -->
   <header class="site-header" id="site-header">
     <nav class="site-nav" aria-label="Primary">
       <a class="nav-brand" href="/index.html" aria-label="Crescentia Foundation home">
@@ -73,6 +82,7 @@
     </nav>
   </header>
 
+  <!-- Mobile Glass Drawer (< 820px) -->
   <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
     <div class="mobile-drawer-panel">
       <div class="mobile-drawer-head">
@@ -91,9 +101,15 @@
         <span>anadata.dev</span>
         <span class="cta-circle" aria-hidden="true">&#8599;</span>
       </a>
+      <div class="mobile-drawer-social">
+        <a class="filter-pill" href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer">X (@crescentia_ai)</a>
+        <a class="filter-pill" href="https://github.com/crescentiafoundation" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="filter-pill" href="mailto:crescentiafoundation@protonmail.com">Email</a>
+      </div>
     </div>
   </div>
 
+  <!-- Fixed Right Social Rail -->
   <aside class="social-rail" aria-label="Verified social channels">
     <a href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer" aria-label="Crescentia Foundation on X">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -114,34 +130,91 @@
   </aside>
 
   <main id="main-content">
-    <section class="not-found-section" aria-labelledby="not-found-title">
-      <p class="not-found-code" aria-hidden="true">404</p>
-      <h1 class="editorial-heading" id="not-found-title" style="font-size: clamp(2.4rem, 4.5vw, 3.8rem); margin-bottom: 1rem;">
-        Page not <em>found</em>
-      </h1>
-      <p style="margin: 0 0 2.25rem; max-width: 32rem; font-size: 1rem; line-height: 1.66; color: var(--ink-body);">
-        The page you requested does not exist on crescentiafoundation.me or has moved.
-      </p>
-      <a class="cta-dual-pill" href="/index.html">
-        <span>Return Home</span>
-        <span class="cta-circle" aria-hidden="true">&#8594;</span>
-      </a>
+    <section class="nf-hero" id="not-found-hero" aria-labelledby="not-found-title">
+      <div class="nf-stage" data-gl-scene="not-found-hero">
+        <div class="nf-watermark" aria-hidden="true">404</div>
+        <img
+          class="nf-cloud-fallback"
+          src="/assets/art/updates-clouds.webp"
+          alt=""
+          width="1600"
+          height="686"
+          decoding="async"
+        >
+        <div class="nf-island-fallback-wrap">
+          <svg class="nf-compass-fallback" viewBox="0 0 36 52" fill="none" aria-hidden="true">
+            <circle cx="18" cy="26" r="14.5" stroke="#E2B6A6" stroke-width="0.9" stroke-opacity="0.72"/>
+            <line x1="18" y1="7" x2="18" y2="11" stroke="#D89D9D" stroke-width="0.9" stroke-opacity="0.65"/>
+            <line x1="18" y1="41" x2="18" y2="45" stroke="#D89D9D" stroke-width="0.9" stroke-opacity="0.65"/>
+            <path d="M18 11 L23.2 26 L18 23.2 L12.8 26 Z" fill="#E9C7B7" fill-opacity="0.88" stroke="#9E5E5E" stroke-width="0.65" stroke-opacity="0.55"/>
+            <path d="M18 41 L23.2 26 L18 28.8 L12.8 26 Z" fill="#C98A7E" fill-opacity="0.92" stroke="#9E5E5E" stroke-width="0.65" stroke-opacity="0.65"/>
+            <circle cx="18" cy="26" r="1.8" fill="#FCF9F6" stroke="#9E5E5E" stroke-width="0.75"/>
+          </svg>
+          <img
+            class="nf-island-fallback"
+            src="/assets/art/404-hero-island.webp"
+            alt="Floating alabaster sundial pillar rising through morning clouds"
+            width="820"
+            height="695"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </div>
+      </div>
+
+      <div class="nf-haze" aria-hidden="true"></div>
+
+      <img
+        class="nf-corner nf-corner--left"
+        src="/assets/art/connect-corner-arch.webp"
+        alt=""
+        width="612"
+        height="680"
+        decoding="async"
+        aria-hidden="true"
+      >
+      <img
+        class="nf-corner nf-corner--right"
+        src="/assets/art/connect-corner-arch.webp"
+        alt=""
+        width="612"
+        height="680"
+        decoding="async"
+        aria-hidden="true"
+      >
+
+      <div class="nf-content">
+        <h1 class="nf-title" id="not-found-title">Lost in the <em>Clouds</em></h1>
+        <p class="nf-lead">The page you requested does not exist or has moved. Return to an active destination below.</p>
+
+        <div class="nf-links-wrap">
+          <span class="nf-rule nf-rule--top" aria-hidden="true"></span>
+          <nav class="nf-quick-links" aria-label="Primary destinations">
+            <a data-nf-target="home" href="/index.html">Home</a>
+            <span class="nf-dot" aria-hidden="true">&middot;</span>
+            <a data-nf-target="about" href="/about.html">About</a>
+            <span class="nf-dot" aria-hidden="true">&middot;</span>
+            <a data-nf-target="ana" href="/ana.html">Ana</a>
+            <span class="nf-dot" aria-hidden="true">&middot;</span>
+            <a data-nf-target="roadmap" href="/roadmap.html">Roadmap</a>
+            <span class="nf-dot" aria-hidden="true">&middot;</span>
+            <a data-nf-target="updates" href="/updates.html">Updates</a>
+            <span class="nf-dot" aria-hidden="true">&middot;</span>
+            <a data-nf-target="connect" href="/connect.html">Connect</a>
+          </nav>
+          <span class="nf-rule nf-rule--bottom" aria-hidden="true"></span>
+        </div>
+
+        <div class="nf-cta-row">
+          <a class="cta-dual-pill" data-cta-home href="/index.html">
+            <span>Return Home</span>
+            <span class="cta-circle" aria-hidden="true">&#8594;</span>
+          </a>
+          <a class="cta-light-pill" data-cta-ana href="/ana.html">Explore Ana</a>
+        </div>
+      </div>
     </section>
   </main>
-
-  <footer class="site-footer" style="padding-top: 2rem;">
-    <div class="footer-engraving-wrap" aria-hidden="true">
-      <img
-        class="footer-engraving-img"
-        src="/assets/art/footer-engraving.webp"
-        alt=""
-        width="1920"
-        height="1080"
-        loading="lazy"
-        decoding="async"
-      >
-    </div>
-  </footer>
 
   <div class="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>

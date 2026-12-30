@@ -19,6 +19,7 @@ import { initRoadmapHeroOrb } from './scenes/roadmap/hero-orb.js';
 import { initRoadmapScene } from './scenes/roadmap/roadmap-scene.js';
 import { initUpdatesSanctuary } from './scenes/updates-sanctuary.js';
 import { initConnectHero } from './scenes/connect-hero.js';
+import { initNotFoundHero } from './scenes/not-found-hero.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -96,6 +97,7 @@ let roadmapHeroOrb = null;
 let roadmapScene = null;
 let updatesSanctuary = null;
 let connectHero = null;
+let notFoundHero = null;
 
 const hasGLTargets = Boolean(
   document.getElementById('gl-stage') && document.querySelector('[data-gl-scene]')
@@ -125,6 +127,9 @@ if (enableRichFX && hasGLTargets) {
     }
     if (document.querySelector('#connect-hero')) {
       connectHero = initConnectHero(glStage);
+    }
+    if (document.querySelector('#not-found-hero')) {
+      notFoundHero = initNotFoundHero(glStage);
     }
   }
 }
@@ -1683,6 +1688,73 @@ function initConnectPageFX() {
   }
 }
 
+// ── 404 page (/404.html) GSAP choreography & compass targeting ───────────────
+function initNotFoundPageFX() {
+  if (!document.querySelector('#not-found-hero')) return;
+
+  // Subtle entrance & breathing choreography
+  if (!reducedMotion) {
+    const rules = Array.from(document.querySelectorAll('.nf-rule'));
+    if (rules.length > 0) {
+      gsap.fromTo(
+        rules,
+        { scaleX: 0, transformOrigin: 'center center' },
+        {
+          scaleX: 1,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: 'power2.out',
+        }
+      );
+    }
+
+    const watermark = document.querySelector('.nf-watermark');
+    if (watermark) {
+      gsap.fromTo(
+        watermark,
+        { opacity: 0.9 },
+        {
+          opacity: 0.68,
+          duration: 4.2,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        }
+      );
+    }
+  }
+
+  // Compass targeting hooks for quick-links and primary CTAs
+  const targetEls = document.querySelectorAll(
+    '[data-nf-target], [data-cta-home], [data-cta-ana]'
+  );
+  for (const el of targetEls) {
+    const isAnaLink =
+      el.hasAttribute('data-cta-ana') || el.getAttribute('href') === '/ana.html';
+
+    const activate = () => {
+      notFoundHero?.setForcedTarget(el);
+      if (isAnaLink) {
+        notFoundHero?.setWarmTint(true);
+      }
+    };
+
+    const reset = () => {
+      notFoundHero?.setForcedTarget(null);
+      notFoundHero?.setWarmTint(false);
+    };
+
+    el.addEventListener('pointerenter', activate);
+    el.addEventListener('focusin', activate);
+    el.addEventListener('pointerleave', reset);
+    el.addEventListener('focusout', (event) => {
+      if (!el.contains(event.relatedTarget)) {
+        reset();
+      }
+    });
+  }
+}
+
 // ── Boot everything cleanly ──────────────────────────────────────────────────
 initNavScrollState();
 initMobileMenu();
@@ -1702,6 +1774,7 @@ initAnaPageFX();
 initRoadmapPageFX();
 initUpdatesPageFX();
 initConnectPageFX();
+initNotFoundPageFX();
 
 window.addEventListener('load', () => {
   ScrollTrigger.refresh();
@@ -1730,5 +1803,6 @@ window.__crescentiaFX = {
   roadmapScene,
   updatesSanctuary,
   connectHero,
+  notFoundHero,
   smoothScroll,
 };
