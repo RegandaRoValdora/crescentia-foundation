@@ -15,6 +15,8 @@ import { initAboutBridgeCaustics } from './scenes/about-bridge-caustics.js';
 import { initAboutVaultRays } from './scenes/about-vault-rays.js';
 import { initAboutRingOrbit } from './scenes/about-ring-orbit.js';
 import { initAnaPageHero } from './scenes/ana-page-hero.js';
+import { initRoadmapHeroOrb } from './scenes/roadmap/hero-orb.js';
+import { initRoadmapScene } from './scenes/roadmap/roadmap-scene.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -88,6 +90,8 @@ let aboutBridge = null;
 let aboutVault = null;
 let aboutRing = null;
 let anaPageHero = null;
+let roadmapHeroOrb = null;
+let roadmapScene = null;
 
 const hasGLTargets = Boolean(
   document.getElementById('gl-stage') && document.querySelector('[data-gl-scene]')
@@ -107,6 +111,10 @@ if (enableRichFX && hasGLTargets) {
     aboutRing = initAboutRingOrbit(glStage);
     if (document.querySelector('#ana-page-hero')) {
       anaPageHero = initAnaPageHero(glStage);
+    }
+    if (document.querySelector('#roadmap-map')) {
+      roadmapHeroOrb = initRoadmapHeroOrb(glStage);
+      roadmapScene = initRoadmapScene(glStage);
     }
   }
 }
@@ -1083,6 +1091,176 @@ function initAnaPageFX() {
   }
 }
 
+// ── Roadmap page (/roadmap.html) GSAP choreography & 15-island bindings ──────
+function initRoadmapPageFX() {
+  const roadmapMapEl = document.querySelector('#roadmap-map');
+  if (!roadmapMapEl) return;
+
+  const roadmapHeroEl = document.querySelector('#roadmap-hero');
+  const islands = Array.from(roadmapMapEl.querySelectorAll('article[data-island]'));
+
+  // Opening Hero ScrollTrigger: watermark widens (0em -> 0.14em + y parallax)
+  // while the hero crystal orb scales down (1.0 -> 0.55)
+  if (roadmapHeroEl && !reducedMotion) {
+    const watermark = roadmapHeroEl.querySelector('.rm-hero-watermark');
+    const orbFallback = roadmapHeroEl.querySelector('.rm-orb-fallback');
+
+    if (watermark) {
+      gsap.fromTo(
+        watermark,
+        { letterSpacing: '0em', y: 0 },
+        {
+          letterSpacing: '0.14em',
+          y: () => Math.round(roadmapHeroEl.offsetHeight * 0.18),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: roadmapHeroEl,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.9,
+          },
+        }
+      );
+    }
+
+    const orbProxy = { scale: 1.0 };
+    gsap.to(orbProxy, {
+      scale: 0.55,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: roadmapHeroEl,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 0.95,
+      },
+      onUpdate: () => {
+        if (roadmapHeroOrb) {
+          roadmapHeroOrb.setScrollScale(orbProxy.scale);
+        } else if (orbFallback) {
+          orbFallback.style.transform = `scale(${orbProxy.scale.toFixed(4)})`;
+        }
+      },
+    });
+  }
+
+  // Serpentine Ribbon draw ScrollTrigger (scrub: 1.0)
+  if (reducedMotion) {
+    roadmapScene?.setDrawProgress(1.0);
+  } else {
+    const ribbonTrigger = ScrollTrigger.create({
+      trigger: roadmapMapEl,
+      start: 'top 82%',
+      end: 'bottom 68%',
+      scrub: 1.0,
+      onUpdate: (self) => {
+        roadmapScene?.setDrawProgress(self.progress);
+      },
+      onRefresh: (self) => {
+        roadmapScene?.setDrawProgress(self.progress);
+      },
+    });
+    roadmapScene?.setDrawProgress(ribbonTrigger.progress);
+  }
+
+  // Island hover / focus spotlight dimming (syncs WebGL scene + subtle caption fade)
+  if (islands.length > 0) {
+    const clearActive = () => {
+      roadmapScene?.setActiveIsland(null);
+      for (const el of islands) {
+        el.classList.remove('is-spotlight', 'is-dimmed');
+        const meta = el.querySelector('.rm-island-meta');
+        if (meta) meta.style.opacity = '';
+        if (!roadmapScene) el.style.opacity = '';
+      }
+    };
+
+    const setActive = (targetEl) => {
+      const id = targetEl.getAttribute('data-island');
+      roadmapScene?.setActiveIsland(id);
+      for (const el of islands) {
+        const active = el === targetEl;
+        el.classList.toggle('is-spotlight', active);
+        el.classList.toggle('is-dimmed', !active);
+        const meta = el.querySelector('.rm-island-meta');
+        if (meta) meta.style.opacity = active ? '1' : '0.50';
+        if (!roadmapScene) el.style.opacity = active ? '1' : '0.50';
+      }
+    };
+
+    for (const el of islands) {
+      el.addEventListener('pointerenter', () => setActive(el));
+      el.addEventListener('focusin', () => setActive(el));
+      el.addEventListener('pointerleave', clearActive);
+      el.addEventListener('focusout', (event) => {
+        if (!el.contains(event.relatedTarget)) {
+          clearActive();
+        }
+      });
+    }
+  }
+
+  // Phase Jump Nav ([data-jump-island="01|06|10|13"])
+  const jumpButtons = document.querySelectorAll('[data-jump-island]');
+  for (const btn of jumpButtons) {
+    btn.addEventListener('click', () => {
+      const raw = btn.getAttribute('data-jump-island');
+      if (!raw) return;
+      const padded = String(raw).padStart(2, '0');
+      const target = roadmapMapEl.querySelector(`article[data-island="${padded}"]`);
+      if (!target) return;
+
+      if (smoothScroll?.lenis) {
+        smoothScroll.lenis.scrollTo(target, { offset: -110, duration: 1.15 });
+      } else {
+        target.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+          block: 'center',
+        });
+      }
+    });
+  }
+
+  // Sticky Left Progress Counter ([data-rm-current], 01 -> 15)
+  const counterEl = document.querySelector('[data-rm-current]');
+  if (counterEl && islands.length > 0 && 'IntersectionObserver' in window) {
+    const visibleRatios = new Map();
+    const updateCounter = () => {
+      let bestId = null;
+      let bestRatio = -1;
+      for (const [id, ratio] of visibleRatios.entries()) {
+        if (ratio > bestRatio) {
+          bestRatio = ratio;
+          bestId = id;
+        }
+      }
+      if (bestId) {
+        counterEl.textContent = String(bestId).padStart(2, '0');
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = entry.target.getAttribute('data-island');
+          if (!id) continue;
+          if (entry.isIntersecting) {
+            visibleRatios.set(id, entry.intersectionRatio);
+          } else {
+            visibleRatios.delete(id);
+          }
+        }
+        updateCounter();
+      },
+      {
+        rootMargin: '-28% 0px -36% 0px',
+        threshold: [0, 0.2, 0.45, 0.7, 1.0],
+      }
+    );
+
+    for (const el of islands) observer.observe(el);
+  }
+}
+
 // ── Boot everything cleanly ──────────────────────────────────────────────────
 initNavScrollState();
 initMobileMenu();
@@ -1099,6 +1277,7 @@ initUpdatesStage();
 initFooterEngraving();
 initAboutPageFX();
 initAnaPageFX();
+initRoadmapPageFX();
 
 window.addEventListener('load', () => {
   ScrollTrigger.refresh();
@@ -1123,5 +1302,7 @@ window.__crescentiaFX = {
   aboutVault,
   aboutRing,
   anaPageHero,
+  roadmapHeroOrb,
+  roadmapScene,
   smoothScroll,
 };

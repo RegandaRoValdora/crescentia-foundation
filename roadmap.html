@@ -4,28 +4,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Roadmap — Crescentia Foundation</title>
-  <meta name="description" content="Detailed 4-phase, 15-step roadmap from Ana AI data infrastructure to solar farms, vertical hydroponics, hedge fund, and a circular economy.">
+  <meta name="description" content="A continuous 15-step progression from verified digital infrastructure to clean energy, productive facilities, and circular capital.">
   <meta name="theme-color" content="#F9F5F0">
   <link rel="canonical" href="https://crescentiafoundation.me/roadmap.html">
 
+  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://crescentiafoundation.me/roadmap.html">
   <meta property="og:site_name" content="Crescentia Foundation">
   <meta property="og:title" content="Roadmap — Crescentia Foundation">
-  <meta property="og:description" content="Four phases and fifteen steps from digital intelligence infrastructure to physical sustainability and closed-loop capital.">
+  <meta property="og:description" content="A continuous 15-step progression from verified digital infrastructure to clean energy, productive facilities, and circular capital.">
   <meta property="og:image" content="https://crescentiafoundation.me/assets/art/hero-citadel.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@crescentia_ai">
+  <meta name="twitter:title" content="Roadmap — Crescentia Foundation">
+  <meta name="twitter:description" content="A continuous 15-step progression from verified digital infrastructure to clean energy, productive facilities, and circular capital.">
+  <meta name="twitter:image" content="https://crescentiafoundation.me/assets/art/hero-citadel.webp">
 
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 
+  <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+  <!-- Design System -->
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/main.css">
 
+  <!-- Zero-Build ES Module Import Map -->
   <script type="importmap">
     {
       "imports": {
@@ -39,14 +46,17 @@
   </script>
   <script type="module" src="assets/js/main.js"></script>
 </head>
-<body>
+<body class="page-roadmap">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- Single Shared Scissored WebGL Stage -->
   <canvas id="gl-stage" aria-hidden="true"></canvas>
 
+  <!-- Custom Editorial Cursor (Desktop Pointer Only) -->
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
 
+  <!-- Floating Glass Pill Navigation -->
   <header class="site-header" id="site-header">
     <nav class="site-nav" aria-label="Primary">
       <a class="nav-brand" href="index.html" aria-label="Crescentia Foundation home">
@@ -85,6 +95,7 @@
     </nav>
   </header>
 
+  <!-- Mobile Glass Drawer (< 820px) -->
   <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
     <div class="mobile-drawer-panel">
       <div class="mobile-drawer-head">
@@ -111,6 +122,7 @@
     </div>
   </div>
 
+  <!-- Fixed Right Social Rail -->
   <aside class="social-rail" aria-label="Verified social channels">
     <a href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer" aria-label="Crescentia Foundation on X">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -130,239 +142,412 @@
     </a>
   </aside>
 
-  <main id="main-content">
-    <section class="subpage-hero" aria-labelledby="roadmap-hero-title">
-      <div class="container container--wide roadmap-hero-split">
-        <div>
-          <p class="eyebrow-micro" style="margin: 0 0 1rem;">Four Phases &middot; Fifteen Steps</p>
-          <h1 class="subpage-hero-title" id="roadmap-hero-title">From <em>digital core</em> to a circular economy</h1>
-          <p class="subpage-lead">
-            Every step builds deliberately on the last: internal AI data infrastructure funds
-            renewable energy and hydroponic facilities, which anchor a dedicated hedge fund and
-            closed-loop reinvestment cycle.
-          </p>
-          <div class="cta-row">
-            <a class="cta-dual-pill" href="ana.html">
-              <span>Explore Ana</span>
-              <span class="cta-circle" aria-hidden="true">&#8594;</span>
-            </a>
-            <a class="cta-light-pill" href="about.html">
-              <span>Our Philosophy</span>
-            </a>
-          </div>
-        </div>
+  <!-- Sticky Minimal Progress Counter (Desktop >= 1100px) -->
+  <div class="rm-progress-counter" aria-hidden="true">
+    <span data-rm-current>01</span> / 15
+  </div>
 
-        <div class="roadmap-visual-col reveal">
-          <div class="roadmap-orb-host" data-gl-scene="roadmap-orb">
-            <img
-              class="roadmap-spire-img"
-              src="assets/art/roadmap-spire-base.webp"
-              alt="Four-pronged alabaster architectural spire cradling an iridescent crystal orb"
-              width="1275"
-              height="1350"
-              fetchpriority="high"
-              decoding="async"
-            >
+  <main id="main-content">
+    <!-- 1. Opening Hero -->
+    <section class="rm-hero" id="roadmap-hero" aria-labelledby="roadmap-hero-title">
+      <div class="rm-hero-stage">
+        <p class="rm-hero-watermark" aria-hidden="true">ROADMAP</p>
+        <div class="rm-orb-host" data-gl-scene="roadmap-hero-orb">
+          <div class="rm-orb-fallback" aria-hidden="true">
+            <span class="rm-orb-ring rm-orb-ring--a"></span>
+            <span class="rm-orb-ring rm-orb-ring--b"></span>
+            <span class="rm-orb-sphere"></span>
           </div>
         </div>
       </div>
+
+      <div class="rm-hero-copy">
+        <h1 class="rm-hero-title" id="roadmap-hero-title">The 15-Step <em>Roadmap</em></h1>
+        <p class="rm-hero-lead">
+          A continuous progression from verified digital infrastructure to clean energy, productive facilities, and circular capital.
+        </p>
+
+        <nav class="rm-phase-nav" aria-label="Jump to roadmap phase">
+          <button class="rm-phase-link" type="button" data-jump-island="01">01 Digital</button>
+          <span class="rm-phase-dot" aria-hidden="true">&middot;</span>
+          <button class="rm-phase-link" type="button" data-jump-island="06">06 Energy</button>
+          <span class="rm-phase-dot" aria-hidden="true">&middot;</span>
+          <button class="rm-phase-link" type="button" data-jump-island="10">10 Scale</button>
+          <span class="rm-phase-dot" aria-hidden="true">&middot;</span>
+          <button class="rm-phase-link" type="button" data-jump-island="13">13 Fund</button>
+        </nav>
+      </div>
+
+      <p class="rm-scroll-hint" aria-hidden="true">SCROLL TO EXPLORE &#8595;</p>
     </section>
 
-    <section class="editorial-section" aria-label="15-Step Roadmap">
-      <div class="container">
-        <div class="filter-pills" data-filter-target="#roadmap-phases" role="group" aria-label="Filter roadmap phases">
-          <button class="filter-pill is-active" type="button" data-filter="all" aria-pressed="true">All Phases</button>
-          <button class="filter-pill" type="button" data-filter="phase-1" aria-pressed="false">Phase 1 &middot; Digital Core</button>
-          <button class="filter-pill" type="button" data-filter="phase-2" aria-pressed="false">Phase 2 &middot; Facility Pilot</button>
-          <button class="filter-pill" type="button" data-filter="phase-3" aria-pressed="false">Phase 3 &middot; Scale</button>
-          <button class="filter-pill" type="button" data-filter="phase-4" aria-pressed="false">Phase 4 &middot; Circular Fund</button>
+    <!-- 2. Serpentine Floating-Island Map (4–4–4–3) -->
+    <section class="rm-map-section" id="roadmap-map" data-gl-scene="roadmap-map" aria-label="15-Step Serpentine Roadmap">
+      <!-- Mobile-only lightweight ribbon path fallback (< 768px) -->
+      <svg class="rm-mobile-ribbon" viewBox="0 0 120 1200" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path
+          d="M60 0 C22 100, 98 200, 60 300 C22 400, 98 500, 60 600 C22 700, 98 800, 60 900 C22 1000, 98 1100, 60 1200"
+          stroke="url(#rm-mobile-grad)"
+          stroke-width="3.5"
+          stroke-linecap="round"
+        />
+        <defs>
+          <linearGradient id="rm-mobile-grad" x1="60" y1="0" x2="60" y2="1200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#D89D9D" stop-opacity="0.72"/>
+            <stop offset="32%" stop-color="#E2B6A6" stop-opacity="0.64"/>
+            <stop offset="70%" stop-color="#E2B6A6" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#D89D9D" stop-opacity="0.28"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="rm-map-inner">
+        <!-- Row 1 (L → R): 01, 02, 03, 04 -->
+        <div class="rm-row rm-row--1" role="list" aria-label="Phase 1 steps 01 to 04">
+          <article class="rm-island" data-island="01" data-phase="1" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="01">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-01.webp"
+                alt="Floating alabaster sanctuary pavilion representing Official Hub"
+                width="768"
+                height="764"
+                loading="eager"
+                decoding="async"
+              >
+            </div>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">01</strong>
+                <h3>Official Hub</h3>
+                <span class="rm-badge rm-badge--live">LIVE</span>
+              </div>
+              <p>Establishing the foundational core and official domain infrastructure.</p>
+            </div>
+          </article>
+
+          <article class="rm-island" data-island="02" data-phase="1" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="02">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-02.webp"
+                alt="Floating alabaster broadcast amphitheater island representing Public Channels"
+                width="695"
+                height="768"
+                loading="eager"
+                decoding="async"
+              >
+            </div>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">02</strong>
+                <h3>Public Channels</h3>
+                <span class="rm-badge rm-badge--active">ACTIVE</span>
+              </div>
+              <p>Activating verified institutional communication and registry nodes.</p>
+            </div>
+          </article>
+
+          <article class="rm-island" data-island="03" data-phase="1" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="03">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-03.webp"
+                alt="Floating alabaster citadel crowned with a rose crystal spire representing Ana Data Core"
+                width="573"
+                height="768"
+                loading="eager"
+                decoding="async"
+              >
+            </div>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">03</strong>
+                <h3>Ana Data Core</h3>
+                <span class="rm-badge rm-badge--live">LIVE</span>
+              </div>
+              <p>Deployment of verified multi-domain AI data pipelines.</p>
+            </div>
+          </article>
+
+          <article class="rm-island" data-island="04" data-phase="1" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="04">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-04.webp"
+                alt="Floating crystal glass vault sanctuary representing Audit and Attestation"
+                width="687"
+                height="768"
+                loading="eager"
+                decoding="async"
+              >
+            </div>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">04</strong>
+                <h3>Audit &amp; Attestation</h3>
+                <span class="rm-badge rm-badge--live">LIVE</span>
+              </div>
+              <p>ANA-QAS audit and Ed25519 cryptographic verification.</p>
+            </div>
+          </article>
         </div>
 
-        <div id="roadmap-phases">
-          <article class="phase-block reveal" data-category="phase-1" data-filter-item data-orb-phase="1" style="border-top: 0; padding-top: 0.75rem;">
-            <div class="phase-block-head">
-              <div>
-                <p class="mono-tag" style="margin: 0 0 0.45rem;">Phase 01 &middot; Steps 01&ndash;05</p>
-                <h2 class="editorial-heading" style="font-size: clamp(1.9rem, 3vw, 2.75rem);">
-                  Foundation &amp; <em>Digital Core</em>
-                </h2>
-              </div>
-              <span class="phase-badge">Current</span>
+        <!-- Row 2 (DOM: 05→08 for keyboard tab order; CSS visual order R → L: 08 | 07 | 06 | 05) -->
+        <div class="rm-row rm-row--2" role="list" aria-label="Steps 05 to 08">
+          <article class="rm-island" data-island="05" data-phase="1" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="05">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-05.webp"
+                alt="Floating alabaster sky-port harbor representing Market Readiness"
+                width="768"
+                height="646"
+                loading="eager"
+                decoding="async"
+              >
             </div>
-
-            <ol style="margin: 0; padding: 0; list-style: none;">
-              <li class="step-row">
-                <span class="step-num">01</span>
-                <div>
-                  <h4>Brand &amp; Visual Identity v1.0</h4>
-                  <p>Established the logo mark, color system, typography, and unified brand identity.</p>
-                </div>
-                <span class="phase-badge">Completed</span>
-              </li>
-              <li class="step-row">
-                <span class="step-num">02</span>
-                <div>
-                  <h4>Official Domain &amp; Web Hub</h4>
-                  <p>Launched <span class="mono-tag">crescentiafoundation.me</span> on GitHub Pages with enforced HTTPS.</p>
-                </div>
-                <span class="phase-badge">Completed</span>
-              </li>
-              <li class="step-row">
-                <span class="step-num">03</span>
-                <div>
-                  <h4>Official Social Channels</h4>
-                  <p>X (<span class="mono-tag">@crescentia_ai</span>) active; Bluesky next, with additional channels as needed.</p>
-                </div>
-                <span class="phase-badge">In Progress</span>
-              </li>
-              <li class="step-row">
-                <span class="step-num">04</span>
-                <div>
-                  <h4>Ana Core Infrastructure</h4>
-                  <p><span class="mono-tag">anadata.dev</span> running 100% internally (64 datasets, 12/12 modalities, 668,515 rows).</p>
-                </div>
-                <span class="phase-badge">Live</span>
-              </li>
-              <li class="step-row">
-                <span class="step-num">05</span>
-                <div>
-                  <h4>Market Readiness &amp; Revenue Base</h4>
-                  <p>Acquiring paying customers and building recurring revenue to fund future phases.</p>
-                </div>
-                <span class="phase-badge">In Progress</span>
-              </li>
-            </ol>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">05</strong>
+                <h3>Market Readiness</h3>
+                <span class="rm-badge rm-badge--current">CURRENT</span>
+              </div>
+              <p>Core datasets live and optimized for agentic workloads.</p>
+            </div>
           </article>
 
-          <article class="phase-block reveal" data-category="phase-2" data-filter-item data-orb-phase="2">
-            <div class="phase-block-head">
-              <div>
-                <p class="mono-tag" style="margin: 0 0 0.45rem;">Phase 02 &middot; Steps 06&ndash;09</p>
-                <h2 class="editorial-heading" style="font-size: clamp(1.9rem, 3vw, 2.75rem);">
-                  Energy &amp; <em>Facility Pilot</em>
-                </h2>
-              </div>
-              <span class="phase-badge is-neutral">Next</span>
+          <article class="rm-island" data-island="06" data-phase="2" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="06">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-06.webp"
+                alt="Floating topographic alabaster island with observatory representing Site Feasibility"
+                width="768"
+                height="764"
+                loading="eager"
+                decoding="async"
+              >
             </div>
-
-            <ol style="margin: 0; padding: 0; list-style: none;">
-              <li class="step-row">
-                <span class="step-num">06</span>
-                <div>
-                  <h4>Feasibility &amp; Engineering Design</h4>
-                  <p>Site selection, regulatory planning, energy load modeling, and modular blueprints.</p>
-                </div>
-                <span class="phase-badge is-neutral">Planned</span>
-              </li>
-              <li class="step-row">
-                <span class="step-num">07</span>
-                <div>
-                  <h4>Solar Farm Deployment</h4>
-                  <p>Building dedicated renewable solar power generation for internal operations.</p>
-                </div>
-                <span class="phase-badge is-neutral">Planned</span>
-              </li>
-              <li class="step-row">
-                <span class="step-num">08</span>
-                <div>
-                  <h4>Vertical Hydroponic Farm Pilot</h4>
-                  <p>Launching a solar-powered controlled-environment farm to validate yield and unit economics.</p>
-                </div>
-                <span class="phase-badge is-neutral">Planned</span>
-              </li>
-              <li class="step-row">
-                <span class="step-num">09</span>
-                <div>
-                  <h4>Monitoring &amp; Automation</h4>
-                  <p>Integrating environmental sensors, telemetry, and operational controls internally.</p>
-                </div>
-                <span class="phase-badge is-neutral">Planned</span>
-              </li>
-            </ol>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">06</strong>
+                <h3>Site Feasibility</h3>
+                <span class="rm-badge rm-badge--next">NEXT</span>
+              </div>
+              <p>Geospatial and environmental solar farm assessment.</p>
+            </div>
           </article>
 
-          <article class="phase-block reveal" data-category="phase-3" data-filter-item data-orb-phase="3">
-            <div class="phase-block-head">
-              <div>
-                <p class="mono-tag" style="margin: 0 0 0.45rem;">Phase 03 &middot; Steps 10&ndash;12</p>
-                <h2 class="editorial-heading" style="font-size: clamp(1.9rem, 3vw, 2.75rem);">
-                  Physical <em>Infrastructure Scale</em>
-                </h2>
-              </div>
-              <span class="phase-badge">Expansion</span>
+          <article class="rm-island" data-island="07" data-phase="2" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="07">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-07.webp"
+                alt="Floating architectural drafting island with glass blueprint plates representing Blueprint and Design"
+                width="768"
+                height="720"
+                loading="eager"
+                decoding="async"
+              >
             </div>
-
-            <ol style="margin: 0; padding: 0; list-style: none;">
-              <li class="step-row">
-                <span class="step-num">10</span>
-                <div>
-                  <h4>Scaling Hydroponic &amp; Solar</h4>
-                  <p>Expanding validated pilot units into larger commercial-scale production.</p>
-                </div>
-                <span class="phase-badge is-neutral">Planned</span>
-              </li>
-              <li class="step-row">
-                <span class="step-num">11</span>
-                <div>
-                  <h4>Additional Productive Facilities</h4>
-                  <p>Adding complementary physical assets (such as energy storage and supporting facilities).</p>
-                </div>
-                <span class="phase-badge is-neutral">Planned</span>
-              </li>
-              <li class="step-row">
-                <span class="step-num">12</span>
-                <div>
-                  <h4>Asset &amp; Cash-Flow Stabilization</h4>
-                  <p>Maturing physical facilities into durable, recurring cash-flow-generating assets.</p>
-                </div>
-                <span class="phase-badge is-neutral">Planned</span>
-              </li>
-            </ol>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">07</strong>
+                <h3>Blueprint &amp; Design</h3>
+                <span class="rm-badge rm-badge--planned">PLANNED</span>
+              </div>
+              <p>Engineering specifications for energy and vertical agriculture.</p>
+            </div>
           </article>
 
-          <article class="phase-block reveal" data-category="phase-4" data-filter-item data-orb-phase="4">
-            <div class="phase-block-head">
-              <div>
-                <p class="mono-tag" style="margin: 0 0 0.45rem;">Phase 04 &middot; Steps 13&ndash;15</p>
-                <h2 class="editorial-heading" style="font-size: clamp(1.9rem, 3vw, 2.75rem);">
-                  Hedge Fund &amp; <em>Circular Economy</em>
-                </h2>
-              </div>
-              <span class="phase-badge is-neutral">Long-Term</span>
+          <article class="rm-island" data-island="08" data-phase="2" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="08">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-08.webp"
+                alt="Floating island equipped with solar arrays and grid tower representing Solar Pilot"
+                width="768"
+                height="725"
+                loading="eager"
+                decoding="async"
+              >
             </div>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">08</strong>
+                <h3>Solar Pilot</h3>
+                <span class="rm-badge rm-badge--planned">PLANNED</span>
+              </div>
+              <p>First dedicated solar array deployment and grid integration.</p>
+            </div>
+          </article>
+        </div>
 
-            <ol style="margin: 0; padding: 0; list-style: none;">
-              <li class="step-row">
-                <span class="step-num">13</span>
-                <div>
-                  <h4>Fund Structure &amp; Governance</h4>
-                  <p>Formalizing legal structure, risk controls, and investment mandate for the fund.</p>
-                </div>
-                <span class="phase-badge is-neutral">Long-Term</span>
-              </li>
-              <li class="step-row">
-                <span class="step-num">14</span>
-                <div>
-                  <h4>Crescentia Hedge Fund Launch</h4>
-                  <p>Deploying capital from digital and physical operations into disciplined strategies.</p>
-                </div>
-                <span class="phase-badge is-neutral">Long-Term</span>
-              </li>
-              <li class="step-row">
-                <span class="step-num">15</span>
-                <div>
-                  <h4>Closed-Loop Reinvestment</h4>
-                  <p>Reinvesting returns into intelligence, energy, and food systems for continuous circular growth.</p>
-                </div>
-                <span class="phase-badge is-neutral">Long-Term</span>
-              </li>
-            </ol>
+        <!-- Row 3 (L → R): 09, 10, 11, 12 -->
+        <div class="rm-row rm-row--3" role="list" aria-label="Steps 09 to 12">
+          <article class="rm-island" data-island="09" data-phase="2" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="09">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-09.webp"
+                alt="Floating crystal glass conservatory island with waterfalls representing Hydroponic Pilot"
+                width="716"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">09</strong>
+                <h3>Hydroponic Pilot</h3>
+                <span class="rm-badge rm-badge--planned">PLANNED</span>
+              </div>
+              <p>Controlled-environment hydroponic facility pilot.</p>
+            </div>
+          </article>
+
+          <article class="rm-island" data-island="10" data-phase="3" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="10">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-10.webp"
+                alt="Floating circular solar collector array island representing Solar Expansion"
+                width="768"
+                height="689"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">10</strong>
+                <h3>Solar Expansion</h3>
+                <span class="rm-badge rm-badge--planned">PLANNED</span>
+              </div>
+              <p>Commercial-scale expansion of solar generation capacity.</p>
+            </div>
+          </article>
+
+          <article class="rm-island" data-island="11" data-phase="3" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="11">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-11.webp"
+                alt="Four linked floating alabaster islets representing Multi-Site Rollout"
+                width="768"
+                height="704"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">11</strong>
+                <h3>Multi-Site Rollout</h3>
+                <span class="rm-badge rm-badge--planned">PLANNED</span>
+              </div>
+              <p>Replicating production facilities across regional nodes.</p>
+            </div>
+          </article>
+
+          <article class="rm-island" data-island="12" data-phase="3" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="12">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-12.webp"
+                alt="Floating alabaster temple surrounded by balanced gimbal rings representing Asset Stabilization"
+                width="704"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">12</strong>
+                <h3>Asset Stabilization</h3>
+                <span class="rm-badge rm-badge--planned">PLANNED</span>
+              </div>
+              <p>Stabilizing physical yields and recurring operations.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Row 4 (DOM: 13→15 for keyboard tab order; CSS visual order R → Center: 15 (large) | 14 | 13) -->
+        <div class="rm-row rm-row--4" role="list" aria-label="Phase 4 steps 13 to 15">
+          <article class="rm-island" data-island="13" data-phase="4" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="13">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-13.webp"
+                alt="Classical white alabaster treasury temple island representing Fund Governance"
+                width="768"
+                height="665"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">13</strong>
+                <h3>Fund Governance</h3>
+                <span class="rm-badge rm-badge--long">LONG-TERM</span>
+              </div>
+              <p>Structuring the long-term compounding capital framework.</p>
+            </div>
+          </article>
+
+          <article class="rm-island" data-island="14" data-phase="4" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="14">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-14.webp"
+                alt="Floating alabaster obelisk spire encircled by golden astrolabe rings representing Hedge Fund Launch"
+                width="686"
+                height="768"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">14</strong>
+                <h3>Hedge Fund Launch</h3>
+                <span class="rm-badge rm-badge--long">LONG-TERM</span>
+              </div>
+              <p>Formal launch of the self-sustaining investment vehicle.</p>
+            </div>
+          </article>
+
+          <article class="rm-island rm-island--final" data-island="15" data-phase="4" role="listitem" tabindex="0">
+            <div class="rm-island-anchor" data-island-anchor="15">
+              <img
+                class="island-sr-fallback"
+                src="assets/art/roadmap/island-15.webp"
+                alt="Grand circular floating citadel with garden terraces, pool, golden loop ring, and twin waterfalls representing Circular Economy"
+                width="960"
+                height="793"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="rm-island-meta">
+              <div class="rm-island-head">
+                <strong class="rm-step-num">15</strong>
+                <h3>Circular Economy</h3>
+                <span class="rm-badge rm-badge--end">END-STATE</span>
+              </div>
+              <p>Closed-loop capital reinvestment across intelligence and real-world assets.</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Global Editorial Engraving Footer -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand-col">
@@ -429,6 +614,7 @@
     </div>
   </footer>
 
+  <!-- Copy Confirmation Toast -->
   <div class="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
