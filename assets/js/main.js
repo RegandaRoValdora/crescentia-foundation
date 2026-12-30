@@ -18,6 +18,7 @@ import { initAnaPageHero } from './scenes/ana-page-hero.js';
 import { initRoadmapHeroOrb } from './scenes/roadmap/hero-orb.js';
 import { initRoadmapScene } from './scenes/roadmap/roadmap-scene.js';
 import { initUpdatesSanctuary } from './scenes/updates-sanctuary.js';
+import { initConnectHero } from './scenes/connect-hero.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -94,6 +95,7 @@ let anaPageHero = null;
 let roadmapHeroOrb = null;
 let roadmapScene = null;
 let updatesSanctuary = null;
+let connectHero = null;
 
 const hasGLTargets = Boolean(
   document.getElementById('gl-stage') && document.querySelector('[data-gl-scene]')
@@ -120,6 +122,9 @@ if (enableRichFX && hasGLTargets) {
     }
     if (document.querySelector('#updates-hero')) {
       updatesSanctuary = initUpdatesSanctuary(glStage);
+    }
+    if (document.querySelector('#connect-hero')) {
+      connectHero = initConnectHero(glStage);
     }
   }
 }
@@ -1522,6 +1527,162 @@ function initUpdatesPageFX() {
   }
 }
 
+// ── Connect page (/connect.html) GSAP choreography & archway bindings ────────
+function initConnectPageFX() {
+  const connectHeroEl = document.querySelector('#connect-hero');
+  const connectDirectoryEl = document.querySelector('#connect-directory');
+  if (!connectHeroEl && !connectDirectoryEl) return;
+
+  // Hero scroll choreography: watermark widen + y parallax, arch zoom, cloud progress
+  if (connectHeroEl && !reducedMotion) {
+    const watermark = connectHeroEl.querySelector('.cn-hero-watermark');
+    const archFallback = connectHeroEl.querySelector('.cn-arch-fallback');
+
+    if (watermark) {
+      gsap.fromTo(
+        watermark,
+        { letterSpacing: '0em', y: 0 },
+        {
+          letterSpacing: '0.12em',
+          y: () => Math.round(connectHeroEl.offsetHeight * 0.14),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: connectHeroEl,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.9,
+          },
+        }
+      );
+    }
+
+    const archProxy = { zoom: 1.0 };
+    gsap.to(archProxy, {
+      zoom: 1.05,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: connectHeroEl,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1.0,
+      },
+      onUpdate: () => {
+        if (connectHero) {
+          connectHero.setZoom(archProxy.zoom);
+        } else if (archFallback) {
+          archFallback.style.transform = `scale(${archProxy.zoom.toFixed(4)})`;
+        }
+      },
+    });
+
+    ScrollTrigger.create({
+      trigger: connectHeroEl,
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true,
+      onUpdate: (self) => {
+        connectHero?.setScrollProgress(self.progress);
+      },
+    });
+  }
+
+  // Diamond hairline draw & corner engraving vertical parallax
+  if (connectDirectoryEl && !reducedMotion) {
+    const rowRules = Array.from(connectDirectoryEl.querySelectorAll('.cn-row-rule'));
+    if (rowRules.length > 0) {
+      gsap.fromTo(
+        rowRules,
+        { scaleX: 0, transformOrigin: 'center center' },
+        {
+          scaleX: 1,
+          duration: 0.72,
+          stagger: 0.08,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: connectDirectoryEl,
+            start: 'top 84%',
+            once: true,
+          },
+        }
+      );
+    }
+
+    const dirRailLines = Array.from(connectDirectoryEl.querySelectorAll('.cn-dir-rail-line'));
+    if (dirRailLines.length > 0) {
+      gsap.fromTo(
+        dirRailLines,
+        { scaleY: 0, transformOrigin: 'top center' },
+        {
+          scaleY: 1,
+          duration: 0.95,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: connectDirectoryEl,
+            start: 'top 84%',
+            once: true,
+          },
+        }
+      );
+    }
+
+    const cornerEngravings = Array.from(connectDirectoryEl.querySelectorAll('.cn-corner-engraving'));
+    if (cornerEngravings.length > 0) {
+      gsap.fromTo(
+        cornerEngravings,
+        { y: 22 },
+        {
+          y: -14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: connectDirectoryEl,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.9,
+          },
+        }
+      );
+    }
+  }
+
+  // DOM <-> WebGL row & CTA focus sync
+  const bindChannelFocus = (el, channel) => {
+    if (!channel) return;
+    const activate = () => {
+      connectHero?.setFocus(channel);
+      if (channel === 'x') connectHero?.triggerPedimentSweep();
+      if (channel === 'github') connectHero?.triggerStepPulse();
+    };
+    const reset = () => {
+      connectHero?.setFocus('idle');
+    };
+    el.addEventListener('pointerenter', activate);
+    el.addEventListener('focusin', activate);
+    el.addEventListener('pointerleave', reset);
+    el.addEventListener('focusout', (event) => {
+      if (!el.contains(event.relatedTarget)) {
+        reset();
+      }
+    });
+  };
+
+  for (const row of document.querySelectorAll('[data-connect-row]')) {
+    bindChannelFocus(row, row.getAttribute('data-connect-row'));
+  }
+
+  for (const cta of document.querySelectorAll('[data-connect-cta]')) {
+    bindChannelFocus(cta, cta.getAttribute('data-connect-cta'));
+  }
+
+  // Copy click -> doorway threshold ripple (additive to initValueCopy)
+  if (connectDirectoryEl) {
+    for (const copyBtn of connectDirectoryEl.querySelectorAll('.cn-copy-pill[data-copy]')) {
+      copyBtn.addEventListener('click', () => {
+        connectHero?.triggerRipple();
+      });
+    }
+  }
+}
+
 // ── Boot everything cleanly ──────────────────────────────────────────────────
 initNavScrollState();
 initMobileMenu();
@@ -1540,6 +1701,7 @@ initAboutPageFX();
 initAnaPageFX();
 initRoadmapPageFX();
 initUpdatesPageFX();
+initConnectPageFX();
 
 window.addEventListener('load', () => {
   ScrollTrigger.refresh();
@@ -1567,5 +1729,6 @@ window.__crescentiaFX = {
   roadmapHeroOrb,
   roadmapScene,
   updatesSanctuary,
+  connectHero,
   smoothScroll,
 };

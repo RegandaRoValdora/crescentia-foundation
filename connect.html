@@ -3,29 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Connect — Crescentia Foundation</title>
-  <meta name="description" content="Official verified channels, public email, and anti-impersonation verification notice for Crescentia Foundation.">
+  <title>Connect &amp; Verify — Crescentia Foundation</title>
+  <meta name="description" content="Official channels, direct contact, and authenticity verification for Crescentia Foundation.">
   <meta name="theme-color" content="#F9F5F0">
   <link rel="canonical" href="https://crescentiafoundation.me/connect.html">
 
+  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://crescentiafoundation.me/connect.html">
   <meta property="og:site_name" content="Crescentia Foundation">
-  <meta property="og:title" content="Connect — Crescentia Foundation">
-  <meta property="og:description" content="Official verified domains, social handles, and contact email for Crescentia Foundation.">
+  <meta property="og:title" content="Connect &amp; Verify — Crescentia Foundation">
+  <meta property="og:description" content="Official channels, direct contact, and authenticity verification for Crescentia Foundation.">
   <meta property="og:image" content="https://crescentiafoundation.me/assets/art/hero-citadel.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@crescentia_ai">
+  <meta name="twitter:title" content="Connect &amp; Verify — Crescentia Foundation">
+  <meta name="twitter:description" content="Official channels, direct contact, and authenticity verification for Crescentia Foundation.">
+  <meta name="twitter:image" content="https://crescentiafoundation.me/assets/art/hero-citadel.webp">
 
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 
+  <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+  <!-- Design System -->
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/main.css">
 
+  <!-- Zero-Build ES Module Import Map -->
   <script type="importmap">
     {
       "imports": {
@@ -39,14 +46,17 @@
   </script>
   <script type="module" src="assets/js/main.js"></script>
 </head>
-<body>
+<body class="page-connect">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- Single Shared Scissored WebGL Stage -->
   <canvas id="gl-stage" aria-hidden="true"></canvas>
 
+  <!-- Custom Editorial Cursor (Desktop Pointer Only) -->
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
 
+  <!-- Floating Glass Pill Navigation -->
   <header class="site-header" id="site-header">
     <nav class="site-nav" aria-label="Primary">
       <a class="nav-brand" href="index.html" aria-label="Crescentia Foundation home">
@@ -85,6 +95,7 @@
     </nav>
   </header>
 
+  <!-- Mobile Glass Drawer (< 820px) -->
   <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
     <div class="mobile-drawer-panel">
       <div class="mobile-drawer-head">
@@ -111,6 +122,7 @@
     </div>
   </div>
 
+  <!-- Fixed Right Social Rail -->
   <aside class="social-rail" aria-label="Verified social channels">
     <a href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer" aria-label="Crescentia Foundation on X">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -131,78 +143,207 @@
   </aside>
 
   <main id="main-content">
-    <section class="subpage-hero" aria-labelledby="connect-hero-title">
-      <div class="container">
-        <p class="eyebrow-micro" style="margin: 0 0 1rem;">Official Directory</p>
-        <h1 class="subpage-hero-title" id="connect-hero-title">Verified <em>channels</em> &amp; contact</h1>
-        <p class="subpage-lead">
-          Only the domains, handles, and email address listed below are official Crescentia
-          Foundation channels. We will update this directory whenever a new platform launches.
+    <!-- Section 1: Classical Archway & Dawn Cloud Hero -->
+    <section class="cn-hero" id="connect-hero" aria-labelledby="connect-hero-title">
+      <div class="cn-hero-stage" data-gl-scene="connect-hero">
+        <div class="cn-hero-watermark" aria-hidden="true">CONNECT</div>
+        <img
+          class="cn-cloud-fallback cn-cloud-fallback--back"
+          src="assets/art/connect-clouds.webp"
+          alt=""
+          width="1600"
+          height="686"
+          decoding="async"
+        >
+        <img
+          class="cn-arch-fallback"
+          src="assets/art/connect-hero-arch.webp"
+          alt="Classical alabaster arched doorway rising above dawn clouds"
+          width="799"
+          height="1040"
+          fetchpriority="high"
+          decoding="async"
+        >
+        <img
+          class="cn-cloud-fallback cn-cloud-fallback--front"
+          src="assets/art/connect-clouds.webp"
+          alt=""
+          width="1600"
+          height="686"
+          decoding="async"
+        >
+      </div>
+
+      <div class="cn-hero-overlay">
+        <h1 class="cn-hero-title" id="connect-hero-title">Connect &amp; <em>Verify</em></h1>
+        <p class="cn-hero-lead">Official channels and authenticity verification for Crescentia Foundation.</p>
+      </div>
+    </section>
+
+    <!-- Section 2: Official Directory & Verification Strip -->
+    <section class="cn-directory-section" id="connect-directory" aria-label="Official Directory">
+      <div class="cn-directory-grid">
+        <!-- Left Rail: Hairline Guide, Authenticity Metadata & Corner Arch Engraving -->
+        <aside class="cn-rail cn-rail--left" aria-label="Authenticity details">
+          <svg class="cn-rail-line cn-rail-line--left" viewBox="0 0 40 360" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M 14 20 L 14 352" stroke-width="0.9"/>
+            <path d="M 14 8 L 18 14 L 14 20 L 10 14 Z" stroke-width="0.9"/>
+            <path d="M 24 34 L 24 352" stroke-width="0.65" opacity="0.62"/>
+          </svg>
+
+          <div class="cn-rail-block">
+            <h2 class="cn-rail-label reveal is-visible">Authenticity</h2>
+            <ul class="cn-rail-list">
+              <li>Official Domain Hub</li>
+              <li>HTTPS &middot; Enforced</li>
+              <li>Single Unified Entity</li>
+            </ul>
+          </div>
+
+          <img
+            class="cn-corner-engraving cn-corner-engraving--left"
+            src="assets/art/connect-corner-arch.webp"
+            alt=""
+            width="612"
+            height="680"
+            loading="lazy"
+            decoding="async"
+            aria-hidden="true"
+          >
+        </aside>
+
+        <!-- Center Directory: 5 Hairline Diamond-Capped Rows -->
+        <div class="cn-dir-wrap">
+          <span class="cn-dir-rail-line cn-dir-rail-line--left" aria-hidden="true"></span>
+          <span class="cn-dir-rail-line cn-dir-rail-line--right" aria-hidden="true"></span>
+
+          <div class="cn-dir-rule-top">
+            <span class="cn-row-rule" aria-hidden="true"></span>
+          </div>
+
+          <ol class="cn-dir-list" id="connect-list">
+            <!-- 1. Email -->
+            <li class="cn-row" data-connect-row="email">
+              <span class="cn-row-label">EMAIL</span>
+              <div class="cn-row-main">
+                <a class="cn-row-link" href="mailto:crescentiafoundation@protonmail.com">Official Encrypted Mail</a>
+                <div class="cn-row-sub-wrap">
+                  <span class="cn-row-sub">crescentiafoundation@protonmail.com</span>
+                  <button type="button" class="cn-copy-pill" data-copy="crescentiafoundation@protonmail.com">Copy</button>
+                </div>
+              </div>
+              <div class="cn-row-meta">
+                <span class="cn-badge cn-badge--official">Official</span>
+                <a class="cn-row-arrow" href="mailto:crescentiafoundation@protonmail.com" aria-label="Email Crescentia Foundation">&#8599;</a>
+              </div>
+              <span class="cn-row-rule" aria-hidden="true"></span>
+            </li>
+
+            <!-- 2. X / Twitter -->
+            <li class="cn-row" data-connect-row="x">
+              <span class="cn-row-label">X / TWITTER</span>
+              <div class="cn-row-main">
+                <div class="cn-row-inline">
+                  <a class="cn-row-link" href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer">@crescentia_ai</a>
+                  <button type="button" class="cn-copy-pill" data-copy="@crescentia_ai">Copy</button>
+                </div>
+              </div>
+              <div class="cn-row-meta">
+                <span class="cn-badge cn-badge--active">Active</span>
+                <a class="cn-row-arrow" href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer" aria-label="Open @crescentia_ai on X">&#8599;</a>
+              </div>
+              <span class="cn-row-rule" aria-hidden="true"></span>
+            </li>
+
+            <!-- 3. GitHub -->
+            <li class="cn-row" data-connect-row="github">
+              <span class="cn-row-label">GITHUB</span>
+              <div class="cn-row-main">
+                <a class="cn-row-link" href="https://github.com/crescentiafoundation" target="_blank" rel="noopener noreferrer">crescentiafoundation</a>
+              </div>
+              <div class="cn-row-meta">
+                <span class="cn-badge cn-badge--active">Active</span>
+                <a class="cn-row-arrow" href="https://github.com/crescentiafoundation" target="_blank" rel="noopener noreferrer" aria-label="Open crescentiafoundation on GitHub">&#8599;</a>
+              </div>
+              <span class="cn-row-rule" aria-hidden="true"></span>
+            </li>
+
+            <!-- 4. Ana / Flagship -->
+            <li class="cn-row" data-connect-row="ana">
+              <span class="cn-row-label">ANA / FLAGSHIP</span>
+              <div class="cn-row-main">
+                <a class="cn-row-link" href="https://anadata.dev" target="_blank" rel="noopener noreferrer">anadata.dev</a>
+                <span class="cn-row-sub">AI Data Infrastructure</span>
+              </div>
+              <div class="cn-row-meta">
+                <span class="cn-badge cn-badge--live">Live</span>
+                <a class="cn-row-arrow" href="https://anadata.dev" target="_blank" rel="noopener noreferrer" aria-label="Open anadata.dev">&#8599;</a>
+              </div>
+              <span class="cn-row-rule" aria-hidden="true"></span>
+            </li>
+
+            <!-- 5. Bluesky (Planned) -->
+            <li class="cn-row cn-row--planned" data-connect-row="bluesky" aria-disabled="true">
+              <span class="cn-row-label">BLUESKY</span>
+              <div class="cn-row-main">
+                <span class="cn-row-static">Official account queued next</span>
+              </div>
+              <div class="cn-row-meta">
+                <span class="cn-badge cn-badge--planned">Planned</span>
+              </div>
+              <span class="cn-row-rule cn-row-rule--planned" aria-hidden="true"></span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Right Rail: Mirrored Hairline Guide, Verify Notice & Corner Arch Engraving -->
+        <aside class="cn-rail cn-rail--right" aria-label="Verification notice">
+          <svg class="cn-rail-line cn-rail-line--right" viewBox="0 0 40 360" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M 14 20 L 14 352" stroke-width="0.9"/>
+            <path d="M 14 8 L 18 14 L 14 20 L 10 14 Z" stroke-width="0.9"/>
+            <path d="M 24 34 L 24 352" stroke-width="0.65" opacity="0.62"/>
+          </svg>
+
+          <div class="cn-rail-block">
+            <h2 class="cn-rail-label reveal is-visible">Verify Notice</h2>
+            <ul class="cn-rail-list">
+              <li>Use only channels</li>
+              <li>listed on this page.</li>
+              <li>Direct inquiries only.</li>
+            </ul>
+          </div>
+
+          <img
+            class="cn-corner-engraving cn-corner-engraving--right"
+            src="assets/art/connect-corner-arch.webp"
+            alt=""
+            width="612"
+            height="680"
+            loading="lazy"
+            decoding="async"
+            aria-hidden="true"
+          >
+        </aside>
+      </div>
+
+      <!-- Borderless Verification Strip -->
+      <div class="cn-verify-section" id="verify" role="region" aria-labelledby="verify-title">
+        <h2 class="cn-verify-title reveal is-visible" id="verify-title">Always verify the <em>source</em></h2>
+        <p class="cn-verify-copy">
+          If you encounter accounts, domains, or emails claiming to represent Crescentia Foundation that are not listed on
+          <span class="mono-tag">crescentiafoundation.me/connect.html</span>, treat them as unofficial. All future social
+          media accounts &mdash; starting with Bluesky &mdash; will be announced here and on
+          <span class="mono-tag">@crescentia_ai</span> first.
         </p>
       </div>
-    </section>
 
-    <section class="editorial-section" aria-label="Official Channels">
-      <div class="container">
-        <div class="channel-grid reveal">
-          <a class="channel-item" href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer">
-            <span class="channel-label">X (Twitter)</span>
-            <span class="channel-value">@crescentia_ai</span>
-            <span class="channel-action">Verified active &#8599;</span>
-          </a>
-
-          <a class="channel-item" href="https://github.com/crescentiafoundation" target="_blank" rel="noopener noreferrer">
-            <span class="channel-label">GitHub</span>
-            <span class="channel-value">crescentiafoundation</span>
-            <span class="channel-action">Verified active &#8599;</span>
-          </a>
-
-          <a class="channel-item" href="https://anadata.dev" target="_blank" rel="noopener noreferrer">
-            <span class="channel-label">Flagship Project</span>
-            <span class="channel-value">anadata.dev</span>
-            <span class="channel-action">Ana live &#8599;</span>
-          </a>
-
-          <div class="channel-item">
-            <span class="channel-label">Public Email</span>
-            <a class="channel-value" href="mailto:crescentiafoundation@protonmail.com" style="font-size: clamp(1.08rem, 1.8vw, 1.48rem);">
-              crescentiafoundation@protonmail.com
-            </a>
-            <div style="margin-top: 0.45rem;">
-              <button
-                class="filter-pill"
-                type="button"
-                data-copy="crescentiafoundation@protonmail.com"
-                style="padding: 0.36rem 0.95rem; font-size: 0.8rem;"
-              >
-                Copy email
-              </button>
-            </div>
-          </div>
-
-          <div class="channel-item" aria-disabled="true" style="opacity: 0.72;">
-            <span class="channel-label">Bluesky</span>
-            <span class="channel-value">Coming soon</span>
-            <span class="channel-action">In preparation</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="editorial-section" id="verify" aria-labelledby="verify-title" style="border-top: 0; padding-top: 0;">
-      <div class="container">
-        <article class="verify-notice reveal">
-          <p class="mono-tag" style="margin: 0 0 0.65rem;">Verification Notice</p>
-          <h2 class="editorial-heading" id="verify-title" style="font-size: clamp(1.9rem, 3vw, 2.75rem); margin-bottom: 1rem;">
-            Always verify the <em>source</em>
-          </h2>
-          <p style="margin: 0; max-width: 64ch; font-size: 0.98rem; line-height: 1.7; color: var(--ink-body);">
-            If you encounter accounts, domains, or emails claiming to represent Crescentia Foundation
-            that are not listed on <span class="mono-tag">crescentiafoundation.me/connect.html</span>,
-            treat them as unofficial. All future social media accounts &mdash; starting with Bluesky
-            &mdash; will be announced here and on <span class="mono-tag">@crescentia_ai</span> first.
-          </p>
-        </article>
+      <!-- Bottom Centered CTA Row -->
+      <div class="cn-cta-row reveal">
+        <a class="cta-dual-pill" data-connect-cta="email" href="mailto:crescentiafoundation@protonmail.com">
+          <span>Email Foundation</span>
+          <span class="cta-circle" aria-hidden="true">&#8594;</span>
+        </a>
+        <a class="cta-light-pill" data-connect-cta="x" href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer">Follow @crescentia_ai</a>
       </div>
     </section>
   </main>
