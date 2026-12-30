@@ -1,45 +1,38 @@
 # Crescentia Foundation Ecosystem
 
-Overview of the **Crescentia Foundation** umbrella and the active initiatives operating under it.
+Overview of **Crescentia Foundation** and the projects operating under it.
 
-## Umbrella Structure
+## Structure
 
-Crescentia Foundation serves as the parent foundation guiding three core pillars:
+Crescentia Foundation operates as **one unified, independent entity**. Research, engineering, and core operations are conducted internally. Currently, its sole active project is **Ana**.
 
-- **Crescentia Open Lab** — Research, open standards, and shared tooling.
-- **Crescentia Studio** — Product incubation and engineering.
-- **Crescentia Ventures** — Scaling and long-term ecosystem support.
-
-## Active Initiatives
+## Active Project
 
 ### Ana — AI Data Infrastructure
 
-- **Role:** Subsidiary platform / initiative under **Crescentia Foundation**.
-- **Category:** Multi-domain AI Data Infrastructure & agent-ready packages (*Data-as-a-Service*).
+- **Role:** Flagship project under **Crescentia Foundation**.
+- **Operating Model:** **100% internal & independent** — datasets are acquired, processed, audited, and cryptographically signed internally (no community uploads, bounties, or royalty sharing).
+- **Category:** Multi-domain AI Data Infrastructure & agent-ready packages (*Data-as-a-Service*), delivered per row via subscription quota and top-up credits.
 - **Official Website:** [https://anadata.dev](https://anadata.dev)
 - **API Endpoint:** `https://api.anadata.dev`
-- **Discovery & Documentation:**
+- **Discovery & Catalog:**
   - Catalog: [https://anadata.dev/catalog](https://anadata.dev/catalog)
   - `llms.txt`: [https://anadata.dev/llms.txt](https://anadata.dev/llms.txt)
-  - `llms-full.txt`: [https://anadata.dev/llms-full.txt](https://anadata.dev/llms-full.txt)
   - Sitemap: [https://anadata.dev/sitemap.xml](https://anadata.dev/sitemap.xml)
 - **Public Packages:**
-  - Python CLI: `anadata-cli` (PyPI, `1.3.0` as of Dec 2026)
-  - MCP Server: `@anadatadev/mcp-server` (npm, `1.2.0` as of Dec 2026)
-- **Key Highlights (snapshot Dec 2026):**
-  - 37 live multi-domain datasets (317,855 serving rows across image, document, text, code, tabular, agentic, and multimodal domains).
-  - Audited under the **ANA-QAS 2.1** quality standard (37/37 Grade A).
-  - Remote MCP + OAuth 2.0 PKCE support with dynamic slicing.
-- **Relationship Note:** Always present **Ana** clearly as an initiative built under the umbrella of **Crescentia Foundation**, without exposing private internal repository URLs or operational secrets on the public website.
+  - Python CLI: `anadata-cli 1.5.0` (PyPI)
+  - MCP Server: `@anadatadev/mcp-server@1.3.0` (npm, 13 tools)
+- **Latest Verified Public Snapshot (2026-12-29):**
+  - **64 live versionless datasets** across **12/12 modalities**: image (17), tabular (11), text (8), agentic (6), code (5), audio (3), video (3), geospatial (3), time_series (3), scientific (2), three_d (2), document (1).
+  - **668,515 verified catalog rows**.
+  - Quality audited under **ANA-QAS 2.1 / 2.3** with **64/64 Ed25519 cryptographic attestations**.
+  - Live API, documentation playground (`/docs`), and status page (`/status`).
 
-## Future Initiatives
+## Planned Expansion (High-Level)
 
-Use this template when adding new projects under Open Lab, Studio, or Ventures:
+- **Real-World Facilities:** Physical productive assets including vertical hydroponic farms, solar farms, and related sustainable infrastructure.
+- **Capital & Circular Economy:** A hedge fund designed to connect digital and physical operations into a self-sustaining circular economy.
 
-```markdown
-### [Initiative Name]
-- **Pillar:** Open Lab | Studio | Ventures
-- **Status:** Planned | In Progress | Live
-- **Summary:** One-to-two sentence public description.
-- **Website / Links:** Official public URLs only.
-```
+## Security Note
+
+Never publish private repository URLs, internal pipelines, worker identifiers, database migrations, or source backlogs on the public website.

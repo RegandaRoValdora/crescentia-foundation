@@ -4,58 +4,31 @@ Design and content blueprint for the official **Crescentia Foundation** website,
 
 ## Purpose & Role
 
-Serve as the **primary official hub** for Crescentia Foundation where visitors, researchers, builders, and partners can:
+Serve as the **primary official hub** for Crescentia Foundation where visitors can:
 
-1. Understand what Crescentia Foundation is, its philosophy (*"crescere"*), vision, mission, and three pillars (**Open Lab**, **Studio**, **Ventures**).
-2. Explore initiatives under Crescentia Foundation — starting with **Ana** (*AI Data Infrastructure*, `anadata.dev`).
-3. Track upcoming plans and the foundation **roadmap**.
+1. Understand what Crescentia Foundation is, its philosophy (*"crescere"*), vision, and mission as a **unified, independent organization** building internally.
+2. Explore its active flagship project: **Ana — AI Data Infrastructure** (`https://anadata.dev`).
+3. Follow the long-term **roadmap** from digital infrastructure (**Ana**) to real-world productive facilities (**vertical hydroponic farms**, **solar farms**) and finally a **hedge fund** forming a self-sustaining **circular economy**.
 4. Read **latest updates** and announcements.
-5. Find all verified **social media channels** and contact details (X `@crescentia_ai`, GitHub, Bluesky coming soon, and future channels).
+5. Find verified **social media channels** and contact email (`crescentiafoundation@protonmail.com`).
 
-## Proposed Site Structure (Single-Page Hub First)
+## Site Structure (Single-Page Hub)
 
-1. **Header / Navigation**
-   - Brand lockup (geometric rose logomark + `CRESCENTIA FOUNDATION`)
-   - Anchor links: `About` · `Pillars` · `Ecosystem` · `Roadmap` · `Updates` · `Connect`
-2. **Hero Section**
-   - Editorial imagery (`hero-citadel.jpg`) styled in Warm Ivory / Rose Petal / Crescere Navy
-   - Motto: *"Scaling the Intelligence Era at Full Velocity"*
-   - Short 1–2 sentence intro
-   - Primary CTA (`Explore Ecosystem` / `View Roadmap`) + Secondary CTA (`Follow on X`)
-3. **About — Philosophy, Vision & Mission**
-   - Rooted in Latin *"crescere"* (continuous growth)
-   - Dedicated **Vision** and **Mission** blocks (drafted and editable by the foundation)
-   - Tone: Visionary, Precise, Human-Centric, Sophisticated
-4. **Three Pillars**
-   - **Crescentia Open Lab**
-   - **Crescentia Studio**
-   - **Crescentia Ventures**
-   - Clean geometric icons + concise purpose statement per pillar
-5. **Ecosystem & Initiatives**
-   - Featured card for **Ana — AI Data Infrastructure** (link to `https://anadata.dev`, short verified highlights, badge indicating *Under Crescentia Foundation*)
-   - Clean slot for future initiatives as they launch
-6. **Roadmap & Upcoming Plans**
-   - Clear status indicators: `Completed` · `In Progress` · `Upcoming`
-   - Organized chronologically or by phase (see [ROADMAP.md](./ROADMAP.md))
-7. **Latest Updates**
-   - Structured announcement cards (date, tag, short summary, optional external link)
-   - Easy to maintain directly in a single data file (JSON/JS or clean HTML)
-8. **Connect & Social Media**
-   - Active channels: X (`@crescentia_ai`), GitHub (`crescentiafoundation`), Website (`anadata.dev`)
-   - Coming soon badge: Bluesky
-   - Extensible grid so new platforms can be added cleanly
-9. **Footer**
-   - Compact brand mark, copyright, domain link, quick links, and disclaimer
-
-## Design & Technical Direction
-
-- **Visual System:** Strictly follow [BRAND_GUIDELINES.md](./BRAND_GUIDELINES.md) (60% Warm Ivory `#F9F5F0`, 30% Rose Petal `#D89D9D`, 10% Crescere Navy `#1C2331` + Blush Gold `#E2B6A6`).
-- **Typography:** Modern editorial serif for display headings + `Inter` for body text.
-- **Hosting Constraints:** Static files served directly by GitHub Pages from branch `main` (path `/`). Keep deployment simple and fast — zero server runtime required.
-- **Responsive & Accessible:** Mobile-first layout, high-contrast text (`Crescere Navy` / `Charcoal` on `Warm Ivory`), semantic HTML, and clean SEO/Open Graph meta tags.
+1. **Header / Navigation** — Brand lockup + anchor links: `About` · `Project` · `Roadmap` · `Updates` · `Connect`
+2. **Hero Section** — Motto (*"Scaling the Intelligence Era at Full Velocity"*), concise intro, CTAs (`Explore Ana` / `View Roadmap`), framed `hero-citadel.jpg`
+3. **About — Philosophy, Vision & Mission** — Rooted in *"crescere"*, unified internal-first philosophy, Vision & Mission cards (no unconfirmed pillar divisions, no "open-source / open standards" framing)
+4. **Flagship Project — Ana** — Featured card with latest verified metrics from `ANA.md` (64 live datasets, 12/12 modalities, 668,515 catalog rows, ANA-QAS 2.1 / 2.3 + 64/64 Ed25519 attestations, 100% internal & independent pipeline, `anadata-cli 1.5.0`, `@anadatadev/mcp-server@1.3.0`)
+5. **Roadmap** — Three-phase long-term arc:
+   - **Phase 1 · Current Focus:** Digital Foundation & **Ana** + official web & social presence
+   - **Phase 2 · Real-World Facilities:** Vertical hydroponic farms, solar farms, and related sustainable infrastructure
+   - **Phase 3 · Circular Economy:** Establishing a hedge fund to connect and compound digital and real-world assets
+6. **Latest Updates** — Chronological dispatches reflecting the hub launch, X account, and Ana's 64-dataset milestone
+7. **Connect & Footer** — X (`@crescentia_ai`), GitHub (`crescentiafoundation`), Ana (`anadata.dev`), Email (`crescentiafoundation@protonmail.com`), Bluesky (*Coming soon*)
 
 ## Confirmed Decisions
 
-- **Language:** English only (aligned with Brand Guidelines v1.0 & motto).
+- **Language:** English only.
 - **Contact Email:** [`crescentiafoundation@protonmail.com`](mailto:crescentiafoundation@protonmail.com).
-- **Vision & Mission Copy:** Aligned with Brand Guidelines v1.0 (*"crescere"* / *"Scaling the Intelligence Era at Full Velocity"*), easily editable directly in `index.html` / `assets/js/site-data.js`.
+- **Organization Model:** Single unified entity (early three-pillar graphic placeholders excluded).
+- **Operating Posture:** Predominantly internal & independent (no "open standards / open ecosystem / open research" claims).
+- **Hosting:** Static HTML/CSS/JS on GitHub Pages (`main`, `/`) with HTTPS enforced.
