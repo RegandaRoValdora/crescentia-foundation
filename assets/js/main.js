@@ -664,18 +664,17 @@ function initGlobalCounters() {
             animateNumber(el, prev, metrics.rows, { hasCommas: true, duration: 1.25 });
           }
         } else if (key === 'modalities' && metrics.modalities > 0) {
-          const compact = (el.getAttribute('data-count-text') || '').includes(' / ')
-            ? `${metrics.modalities} / ${metrics.modalities}`
-            : `${metrics.modalities}/${metrics.modalities}`;
-          el.setAttribute('data-count-text', compact);
-          el.textContent = compact;
+          const prev = parseInt(el.getAttribute('data-count-to') || '0', 10);
+          el.setAttribute('data-count-to', String(metrics.modalities));
+          if (metrics.modalities !== prev) {
+            animateNumber(el, prev, metrics.modalities, { hasCommas: false, duration: 0.9 });
+          }
         } else if (key === 'attestations' && metrics.datasets > 0) {
-          const fmt = metrics.datasets.toLocaleString('en-US');
-          const compact = (el.getAttribute('data-count-text') || '').includes(' / ')
-            ? `${fmt} / ${fmt}`
-            : `${fmt}/${fmt}`;
-          el.setAttribute('data-count-text', compact);
-          el.textContent = compact;
+          const prev = parseInt(el.getAttribute('data-count-to') || '0', 10);
+          el.setAttribute('data-count-to', String(metrics.datasets));
+          if (metrics.datasets !== prev) {
+            animateNumber(el, prev, metrics.datasets, { hasCommas: metrics.datasets >= 1000, duration: 1.1 });
+          }
         }
       }
     });
