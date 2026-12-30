@@ -4539,6 +4539,23 @@ body.page-roadmap {
   font-variant-numeric: tabular-nums;
 }
 
+/* Prevent raw alt-text / broken-icon flash on artwork while WebP or WebGL initializes */
+[data-gl-scene] img,
+.hero-citadel img,
+.up-cloud-fallback,
+.up-spire-fallback,
+.cn-cloud-fallback,
+.cn-arch-fallback,
+.nf-cloud-fallback,
+.nf-island-fallback {
+  color: transparent;
+  font-size: 0;
+}
+
+[data-gl-scene] {
+  min-height: 1px;
+}
+
 /* ==========================================================================
    Page 6 — Connect (/connect.html)
    Quiet-luxury alabaster archway hero + hairline diamond-capped directory
