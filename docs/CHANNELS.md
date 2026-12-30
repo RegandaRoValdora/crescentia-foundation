@@ -31,7 +31,7 @@ Canonical directory of **Crescentia Foundation**'s public channels, web presence
 
 ## Contact
 
-- **Official Email:** *TBD* (recommended: custom domain email such as `hello@crescentiafoundation.me` or `contact@crescentiafoundation.me`)
+- **Official Email:** [`crescentiafoundation@protonmail.com`](mailto:crescentiafoundation@protonmail.com)
 
 ## Security Notes
 

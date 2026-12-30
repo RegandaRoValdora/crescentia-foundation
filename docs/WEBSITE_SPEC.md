@@ -54,8 +54,8 @@ Serve as the **primary official hub** for Crescentia Foundation where visitors, 
 - **Hosting Constraints:** Static files served directly by GitHub Pages from branch `main` (path `/`). Keep deployment simple and fast — zero server runtime required.
 - **Responsive & Accessible:** Mobile-first layout, high-contrast text (`Crescere Navy` / `Charcoal` on `Warm Ivory`), semantic HTML, and clean SEO/Open Graph meta tags.
 
-## Open Decisions Before Building UI
+## Confirmed Decisions
 
-- **Language:** English (matching current brand guidelines & motto), Indonesian, or bilingual (`EN` / `ID` toggle)?
-- **Contact Email:** Confirm official public email address for the Connect/Footer section.
-- **Vision & Mission Copy:** Confirm final wording or approve initial draft aligned with Brand Guidelines v1.0.
+- **Language:** English only (aligned with Brand Guidelines v1.0 & motto).
+- **Contact Email:** [`crescentiafoundation@protonmail.com`](mailto:crescentiafoundation@protonmail.com).
+- **Vision & Mission Copy:** Aligned with Brand Guidelines v1.0 (*"crescere"* / *"Scaling the Intelligence Era at Full Velocity"*), easily editable directly in `index.html` / `assets/js/site-data.js`.

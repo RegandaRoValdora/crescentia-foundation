@@ -3,78 +3,465 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crescentia Foundation</title>
-  <meta name="description" content="Crescentia Foundation — official website coming soon.">
-  <style>
-    :root {
-      color-scheme: light;
-      --bg: #f8f7f4;
-      --text: #1c1b18;
-      --muted: #66635b;
-      --border: #e2dfd7;
-    }
+  <title>Crescentia Foundation — Scaling the Intelligence Era at Full Velocity</title>
+  <meta name="description" content="Crescentia Foundation is the official home of Crescentia Open Lab, Studio, and Ventures — building enduring infrastructure for the intelligence era, including Ana (AI Data Infrastructure).">
+  <meta name="theme-color" content="#F9F5F0">
+  <link rel="canonical" href="https://crescentiafoundation.me/">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://crescentiafoundation.me/">
+  <meta property="og:title" content="Crescentia Foundation">
+  <meta property="og:description" content="Scaling the Intelligence Era at Full Velocity. Official hub for vision, pillars, ecosystem initiatives, roadmap, and updates.">
+  <meta property="og:image" content="https://crescentiafoundation.me/assets/brand/brand-banner.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@crescentia_ai">
+  <meta name="twitter:title" content="Crescentia Foundation">
+  <meta name="twitter:description" content="Scaling the Intelligence Era at Full Velocity.">
+  <meta name="twitter:image" content="https://crescentiafoundation.me/assets/brand/brand-banner.jpg">
 
-    body {
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: 2rem;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-    }
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/brand/logomark-white.png">
 
-    main {
-      width: 100%;
-      max-width: 34rem;
-      padding: 2.5rem;
-      border: 1px solid var(--border);
-      background: #ffffff;
-    }
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-    .label {
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-
-    h1 {
-      font-size: clamp(1.75rem, 4vw, 2.25rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 0.75rem;
-    }
-
-    p {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-
-    footer {
-      margin-top: 2rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
-  <main>
-    <p class="label">crescentiafoundation.me</p>
-    <h1>Crescentia Foundation</h1>
-    <p>Our website is currently being prepared. Please check back soon.</p>
-    <footer>&copy; 2026 Crescentia Foundation</footer>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner container">
+      <a class="site-logo" href="#top" aria-label="Crescentia Foundation home">
+        <span class="logo-badge" aria-hidden="true">
+          <img src="assets/brand/logomark-white.png" alt="" width="1024" height="576">
+        </span>
+        <span class="logo-wordmark">
+          <span class="wordmark-main">CRESCENTIA</span>
+          <span class="wordmark-sub">FOUNDATION</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#about">About</a></li>
+          <li><a href="#pillars">Pillars</a></li>
+          <li><a href="#ecosystem">Ecosystem</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#updates">Updates</a></li>
+          <li><a class="nav-cta" href="#connect">Connect</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Crescentia Foundation</p>
+          <h1 id="hero-title" class="hero-title">Scaling the Intelligence Era at Full Velocity</h1>
+          <p class="hero-lead">
+            Rooted in the Latin <em>crescere</em> — continuous growth — Crescentia Foundation builds,
+            supports, and scales open research, studios, and foundational infrastructure designed to endure.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#ecosystem">Explore Ecosystem</a>
+            <a class="btn btn-secondary" href="#roadmap">View Roadmap</a>
+          </div>
+          <p class="hero-meta">
+            <span>Open Lab</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Studio</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>Ventures</span>
+          </p>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="hero-frame">
+            <img
+              src="assets/brand/hero-citadel.jpg"
+              alt="Architectural ivory spire rising above sunlit clouds with delicate geometric pathways"
+              width="1024"
+              height="576"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- About: Philosophy, Vision & Mission -->
+    <section class="section section-about" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">About the Foundation</p>
+          <h2 id="about-title" class="section-title">Designed for layered, compounding growth</h2>
+          <p class="section-lead">
+            The geometric rose and crescent emblem reflects our belief that meaningful progress grows
+            in layers: rigorous research, disciplined engineering, and long-term stewardship.
+          </p>
+        </div>
+
+        <div class="vision-mission-grid">
+          <article class="vm-card">
+            <p class="card-kicker">Vision</p>
+            <h3 class="card-title">Human-centric intelligence infrastructure</h3>
+            <p>
+              To cultivate an open, trustworthy, and high-velocity ecosystem where foundational AI
+              research, data systems, and ventures compound into lasting value for builders and society.
+            </p>
+          </article>
+
+          <article class="vm-card">
+            <p class="card-kicker">Mission</p>
+            <h3 class="card-title">Bridge research, execution, and scale</h3>
+            <ul class="clean-list">
+              <li>Advance open standards, datasets, and shared tooling through rigorous methodology.</li>
+              <li>Incubate focused products from early prototype to reliable production infrastructure.</li>
+              <li>Communicate transparently through public roadmaps, verified updates, and open channels.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three Pillars -->
+    <section class="section section-pillars" id="pillars" aria-labelledby="pillars-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Three Pillars</p>
+          <h2 id="pillars-title" class="section-title">How Crescentia operates</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="16" cy="7" r="2.5"></circle>
+                <circle cx="7" cy="23" r="2.5"></circle>
+                <circle cx="25" cy="23" r="2.5"></circle>
+                <line x1="14.7" y1="9.2" x2="8.3" y2="20.8"></line>
+                <line x1="17.3" y1="9.2" x2="23.7" y2="20.8"></line>
+                <line x1="9.5" y1="23" x2="22.5" y2="23"></line>
+              </svg>
+            </div>
+            <p class="pillar-index">01</p>
+            <h3>Crescentia Open Lab</h3>
+            <p>
+              Open research, reproducible standards, quality frameworks, and foundational tools shared
+              with the broader builder and research community.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="6" width="8" height="8"></rect>
+                <rect x="18" y="6" width="8" height="8"></rect>
+                <rect x="6" y="18" width="8" height="8"></rect>
+                <path d="M22 18v8M18 22h8"></path>
+              </svg>
+            </div>
+            <p class="pillar-index">02</p>
+            <h3>Crescentia Studio</h3>
+            <p>
+              Product creation and engineering execution — turning core research into dependable,
+              well-crafted platforms ready for real-world workloads.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 25h20"></path>
+                <path d="M8 21l6-6 4 4 7-9"></path>
+                <path d="M21 10h4v4"></path>
+              </svg>
+            </div>
+            <p class="pillar-index">03</p>
+            <h3>Crescentia Ventures</h3>
+            <p>
+              Long-term stewardship and ecosystem backing to help promising initiatives sustain
+              momentum, reach global users, and grow responsibly.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ecosystem -->
+    <section class="section section-ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Ecosystem &amp; Initiatives</p>
+          <h2 id="ecosystem-title" class="section-title">Built under Crescentia Foundation</h2>
+        </div>
+
+        <article class="initiative-feature">
+          <div class="initiative-main">
+            <div class="initiative-badges">
+              <span class="tag tag-active">Live</span>
+              <span class="tag tag-subtle">Under Crescentia Foundation</span>
+            </div>
+            <h3 class="initiative-name">Ana — AI Data Infrastructure</h3>
+            <p class="initiative-summary">
+              Ana is a multi-domain AI data infrastructure platform and agent-ready package suite
+              providing audited datasets across image, document, text, code, tabular, agentic, and
+              multimodal workloads — accessible by row through API, CLI, and Remote MCP.
+            </p>
+            <div class="initiative-links">
+              <a class="btn btn-primary" href="https://anadata.dev" target="_blank" rel="noopener noreferrer">
+                Visit anadata.dev
+              </a>
+              <a class="btn btn-secondary" href="https://anadata.dev/catalog" target="_blank" rel="noopener noreferrer">
+                Browse Dataset Catalog
+              </a>
+            </div>
+          </div>
+
+          <dl class="initiative-specs">
+            <div class="spec-item">
+              <dt>Live Catalog</dt>
+              <dd>37 audited datasets</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Serving Volume</dt>
+              <dd>317,855 rows</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Quality Standard</dt>
+              <dd>ANA-QAS 2.1 · 37/37 Grade A</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Developer Tools</dt>
+              <dd><code>anadata-cli</code> · <code>@anadatadev/mcp-server</code></dd>
+            </div>
+          </dl>
+        </article>
+
+        <p class="ecosystem-note">
+          Additional initiatives across <strong>Open Lab</strong>, <strong>Studio</strong>, and
+          <strong>Ventures</strong> will be announced here and on our official channels as they launch.
+        </p>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="section section-roadmap" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Roadmap &amp; Upcoming Plans</p>
+          <h2 id="roadmap-title" class="section-title">Where we are headed</h2>
+          <p class="section-lead">
+            A living overview of foundation milestones — updated as initiatives ship.
+          </p>
+        </div>
+
+        <div class="roadmap-grid">
+          <section class="roadmap-column" aria-labelledby="rm-completed">
+            <h3 id="rm-completed" class="roadmap-heading">
+              <span class="status-dot status-done" aria-hidden="true"></span>
+              Completed
+            </h3>
+            <ul class="roadmap-list">
+              <li>
+                <strong>Brand Identity v1.0</strong>
+                <span>Established core philosophy, logo system, color palette, typography, and three-pillar structure.</span>
+              </li>
+              <li>
+                <strong>Domain &amp; Official Hub</strong>
+                <span>Secured <code>crescentiafoundation.me</code>, configured GitHub Pages, and enforced HTTPS.</span>
+              </li>
+              <li>
+                <strong>Official X Channel</strong>
+                <span>Launched <code>@crescentia_ai</code> as our first active social media channel.</span>
+              </li>
+              <li>
+                <strong>Ana Flagship Live</strong>
+                <span><code>anadata.dev</code> operating under Crescentia Foundation with 37 audited datasets, CLI, and MCP.</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="roadmap-column" aria-labelledby="rm-progress">
+            <h3 id="rm-progress" class="roadmap-heading">
+              <span class="status-dot status-progress" aria-hidden="true"></span>
+              In Progress
+            </h3>
+            <ul class="roadmap-list">
+              <li>
+                <strong>Full Official Website</strong>
+                <span>Rolling out the primary English-language hub aligned with Brand Guidelines v1.0.</span>
+              </li>
+              <li>
+                <strong>Public Announcements Flow</strong>
+                <span>Establishing regular foundation updates, initiative highlights, and roadmap notes.</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="roadmap-column" aria-labelledby="rm-upcoming">
+            <h3 id="rm-upcoming" class="roadmap-heading">
+              <span class="status-dot status-upcoming" aria-hidden="true"></span>
+              Upcoming
+            </h3>
+            <ul class="roadmap-list">
+              <li>
+                <strong>Bluesky Launch</strong>
+                <span>Opening and verifying the official Crescentia Foundation account on Bluesky.</span>
+              </li>
+              <li>
+                <strong>Social Channel Expansion</strong>
+                <span>Expanding to additional platforms as community and initiative needs grow.</span>
+              </li>
+              <li>
+                <strong>New Ecosystem Releases</strong>
+                <span>Upcoming projects and research publications across Open Lab, Studio, and Ventures.</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Updates -->
+    <section class="section section-updates" id="updates" aria-labelledby="updates-title">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Latest Updates</p>
+          <h2 id="updates-title" class="section-title">Recent dispatches</h2>
+        </div>
+
+        <ol class="updates-list" id="updates-list">
+          <li class="update-item">
+            <time datetime="2026-12-30">Dec 30, 2026</time>
+            <span class="update-tag">Foundation</span>
+            <div class="update-body">
+              <h3>Official hub &amp; domain live at crescentiafoundation.me</h3>
+              <p>
+                Primary domain verified with HTTPS enforced, Brand Identity v1.0 documented, and the
+                official foundation website prepared as our central channel.
+              </p>
+            </div>
+          </li>
+          <li class="update-item">
+            <time datetime="2026-12-30">Dec 30, 2026</time>
+            <span class="update-tag">Social</span>
+            <div class="update-body">
+              <h3>Official X account active (@crescentia_ai)</h3>
+              <p>
+                Follow <code>@crescentia_ai</code> on X for real-time announcements. Bluesky is next
+                on our social roadmap.
+              </p>
+            </div>
+          </li>
+          <li class="update-item">
+            <time datetime="2026-12-25">Dec 25, 2026</time>
+            <span class="update-tag">Ecosystem</span>
+            <div class="update-body">
+              <h3>Ana reaches 37 audited multi-domain datasets</h3>
+              <p>
+                Operating under Crescentia Foundation, Ana (<code>anadata.dev</code>) now serves
+                317,855 rows with ANA-QAS 2.1 Grade A certification, Remote MCP, and published CLI/NPM packages.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Connect -->
+    <section class="section section-connect" id="connect" aria-labelledby="connect-title">
+      <div class="container">
+        <div class="section-header section-header-dark">
+          <p class="eyebrow eyebrow-rose">Connect</p>
+          <h2 id="connect-title" class="section-title">Official channels &amp; contact</h2>
+          <p class="section-lead">
+            Follow Crescentia Foundation across our verified channels or reach out directly by email.
+          </p>
+        </div>
+
+        <div class="channels-grid">
+          <a class="channel-card" href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer">
+            <span class="channel-label">X (Twitter)</span>
+            <span class="channel-value">@crescentia_ai</span>
+            <span class="channel-status">Active &rarr;</span>
+          </a>
+
+          <a class="channel-card" href="https://github.com/crescentiafoundation" target="_blank" rel="noopener noreferrer">
+            <span class="channel-label">GitHub</span>
+            <span class="channel-value">crescentiafoundation</span>
+            <span class="channel-status">Active &rarr;</span>
+          </a>
+
+          <a class="channel-card" href="https://anadata.dev" target="_blank" rel="noopener noreferrer">
+            <span class="channel-label">Flagship Initiative</span>
+            <span class="channel-value">anadata.dev (Ana)</span>
+            <span class="channel-status">Live &rarr;</span>
+          </a>
+
+          <a class="channel-card" href="mailto:crescentiafoundation@protonmail.com">
+            <span class="channel-label">Email</span>
+            <span class="channel-value channel-email">crescentiafoundation@protonmail.com</span>
+            <span class="channel-status">Send message &rarr;</span>
+          </a>
+
+          <div class="channel-card channel-upcoming" aria-disabled="true">
+            <span class="channel-label">Bluesky</span>
+            <span class="channel-value">Coming soon</span>
+            <span class="channel-status">Planned</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-badge logo-badge-sm" aria-hidden="true">
+          <img src="assets/brand/logomark-white.png" alt="" width="1024" height="576" loading="lazy">
+        </span>
+        <div>
+          <p class="footer-name">Crescentia Foundation</p>
+          <p class="footer-motto">Scaling the Intelligence Era at Full Velocity</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="https://github.com/crescentiafoundation" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:crescentiafoundation@protonmail.com">Email</a>
+      </div>
+
+      <p class="footer-copy">&copy; 2026 Crescentia Foundation · crescentiafoundation.me</p>
+    </div>
+  </footer>
 </body>
 </html>
