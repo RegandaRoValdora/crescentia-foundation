@@ -1,118 +1,794 @@
-// Feature-detect native popover support before loading fallback.
-if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-  import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js");
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+import { SharedGLStage } from './core/gl-stage.js';
+import { createSmoothScroll } from './core/smooth-scroll.js';
+import { initCursor } from './core/cursor.js';
+
+import { initHeroDepth } from './scenes/hero-depth.js';
+import { initAboutOrbit } from './scenes/about-orbit.js';
+import { initAnaRefraction } from './scenes/ana-refraction.js';
+import { initRoadmapOrb } from './scenes/roadmap-orb.js';
+import { initSparkField } from './scenes/spark-field.js';
+
+gsap.registerPlugin(ScrollTrigger);
+
+// ── Environment detection ────────────────────────────────────────────────────
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const reducedMotion = reducedMotionQuery.matches;
+const isMobile = window.innerWidth < 768;
+const enableRichFX = !reducedMotion && !isMobile;
+
+if (reducedMotion) {
+  document.documentElement.dataset.reducedMotion = 'true';
 }
 
-// Responsive navigation: inline when it fits, native popover when narrow.
-const header = document.getElementById("site-header");
-const inner = header?.querySelector(".header-inner");
-const menu = document.getElementById("site-menu");
+// ── Toast notification helper (for [data-copy-cmd] and [data-copy]) ──────────
+let toastTimer = null;
+function showToast(message = 'Copied ✓') {
+  let toast = document.querySelector('.copy-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.className = 'copy-toast';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('is-visible');
+  }, 1900);
+}
 
-if (header && inner && menu) {
-  let lastCollapsedWidth = 0;
-
-  const updateNavLayout = () => {
-    const wasWide = header.classList.contains("is-wide");
-    const wasOpen = !wasWide && menu.matches(":popover-open");
-    const currentWidth = header.clientWidth;
-
-    if (!wasWide && currentWidth <= lastCollapsedWidth) return;
-
-    header.classList.add("is-measuring", "is-wide");
-    menu.removeAttribute("popover");
-
-    const fitsInline = inner.scrollWidth <= inner.clientWidth + 1;
-
-    if (fitsInline) {
-      lastCollapsedWidth = 0;
-    } else {
-      header.classList.remove("is-wide");
-      menu.setAttribute("popover", "auto");
-      lastCollapsedWidth = currentWidth;
-      if (wasOpen && typeof menu.showPopover === "function") {
-        menu.showPopover();
-      }
+async function copyText(text) {
+  if (!text) return false;
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback below
     }
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
 
-    requestAnimationFrame(() => header.classList.remove("is-measuring"));
+// ── Unified smooth scroll, cursor & WebGL stage ──────────────────────────────
+const smoothScroll = createSmoothScroll({ reducedMotion, isMobile });
+const cursor = initCursor({ reducedMotion, isMobile });
+
+let glStage = null;
+let heroDepth = null;
+let aboutOrbit = null;
+let anaRefraction = null;
+let roadmapOrb = null;
+let sparkField = null;
+
+const hasGLTargets = Boolean(
+  document.getElementById('gl-stage') && document.querySelector('[data-gl-scene]')
+);
+
+if (enableRichFX && hasGLTargets) {
+  glStage = new SharedGLStage(document.getElementById('gl-stage'));
+  if (glStage.isSupported()) {
+    heroDepth = initHeroDepth(glStage);
+    aboutOrbit = initAboutOrbit(glStage);
+    anaRefraction = initAnaRefraction(glStage);
+    roadmapOrb = initRoadmapOrb(glStage);
+    sparkField = initSparkField(glStage);
+  }
+}
+
+// Unified single RAF loop via gsap.ticker
+const unifiedTick = (time) => {
+  smoothScroll.tick(time);
+  cursor.update();
+  glStage?.render(time);
+};
+
+gsap.ticker.add(unifiedTick);
+gsap.ticker.lagSmoothing(0);
+
+// ── Floating glass pill nav scroll elevation ─────────────────────────────────
+function initNavScrollState() {
+  const nav = document.querySelector('.site-nav');
+  if (!nav) return;
+  const sync = () => {
+    nav.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+}
+
+// ── Mobile glass menu drawer (`[data-menu-open]`, `[data-menu-close]`, `#mobile-drawer`) ─
+function initMobileMenu() {
+  const openBtn = document.querySelector('[data-menu-open], .nav-menu-toggle');
+  const closeBtn = document.querySelector('[data-menu-close], .mobile-drawer-close');
+  const drawer = document.getElementById('mobile-drawer');
+  if (!openBtn || !drawer) return;
+
+  let isOpen = false;
+  let closeTimer = null;
+
+  const setOpen = (next) => {
+    if (next === isOpen) return;
+    isOpen = next;
+    clearTimeout(closeTimer);
+
+    if (isOpen) {
+      drawer.hidden = false;
+      openBtn.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('is-menu-open');
+      smoothScroll.stop();
+      requestAnimationFrame(() => {
+        drawer.classList.add('is-open');
+        closeBtn?.focus?.({ preventScroll: true });
+      });
+    } else {
+      drawer.classList.remove('is-open');
+      openBtn.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('is-menu-open');
+      smoothScroll.start();
+      closeTimer = setTimeout(() => {
+        if (!isOpen) drawer.hidden = true;
+      }, 320);
+    }
   };
 
-  const observer = new ResizeObserver(() => updateNavLayout());
-  observer.observe(header);
-  observer.observe(menu);
+  openBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    setOpen(!isOpen);
+  });
 
-  menu.addEventListener("click", (event) => {
-    const link = event.target.closest("a");
-    if (!link || header.classList.contains("is-wide")) return;
-    if (menu.matches(":popover-open") && typeof menu.hidePopover === "function") {
-      menu.hidePopover();
+  closeBtn?.addEventListener('click', () => {
+    setOpen(false);
+    openBtn.focus();
+  });
+
+  drawer.addEventListener('click', (event) => {
+    if (event.target === drawer || event.target.closest('a')) {
+      setOpen(false);
     }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen) {
+      setOpen(false);
+      openBtn.focus();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (isOpen && window.innerWidth >= 820) setOpen(false);
   });
 }
 
-// Gentle scroll-reveal for cards and sections.
-const revealItems = document.querySelectorAll(".reveal");
-if (revealItems.length > 0 && "IntersectionObserver" in window) {
-  const revealObserver = new IntersectionObserver(
-    (entries, obs) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("is-visible");
-        obs.unobserve(entry.target);
+// ── Copy-to-clipboard for CLI / MCP command tags (`data-copy-cmd`) ───────────
+function initCommandCopy() {
+  for (const el of document.querySelectorAll('[data-copy-cmd]')) {
+    const handler = async () => {
+      const cmd = el.getAttribute('data-copy-cmd');
+      if (!cmd) return;
+      const ok = await copyText(cmd);
+      if (ok) {
+        el.classList.add('is-copied');
+        const badge = el.querySelector('.copy-feedback, [data-copy-status]');
+        const prev = badge?.textContent;
+        if (badge) badge.textContent = 'Copied ✓';
+        showToast(`Copied ✓  ${cmd}`);
+        setTimeout(() => {
+          el.classList.remove('is-copied');
+          if (badge && prev !== undefined) badge.textContent = prev;
+        }, 1800);
+      } else {
+        showToast('Copy unavailable');
+      }
+    };
+
+    el.addEventListener('click', handler);
+    if (el.tagName !== 'BUTTON' && el.tagName !== 'A') {
+      if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      el.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          handler();
+        }
+      });
+    }
+  }
+}
+
+// ── One-click email/value copy (`data-copy`) ─────────────────────────────────
+function initValueCopy() {
+  for (const btn of document.querySelectorAll('[data-copy]')) {
+    btn.addEventListener('click', async () => {
+      const value = btn.getAttribute('data-copy');
+      if (!value) return;
+      const original = btn.textContent;
+      const ok = await copyText(value);
+      if (ok) {
+        btn.classList.add('is-copied');
+        btn.textContent = 'Copied ✓';
+        showToast(`Copied ✓  ${value}`);
+        setTimeout(() => {
+          btn.classList.remove('is-copied');
+          btn.textContent = original;
+        }, 1800);
+      } else {
+        showToast('Copy failed');
+      }
+    });
+  }
+}
+
+// ── Subpage filter pills (`[data-filter-target]`) ────────────────────────────
+function initFilterPills() {
+  for (const bar of document.querySelectorAll('[data-filter-target]')) {
+    const targetSelector = bar.getAttribute('data-filter-target');
+    const container = targetSelector ? document.querySelector(targetSelector) : null;
+    if (!container) continue;
+
+    const buttons = Array.from(bar.querySelectorAll('[data-filter]'));
+    const items = Array.from(container.querySelectorAll('[data-category]'));
+
+    bar.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-filter]');
+      if (!btn) return;
+      const value = btn.getAttribute('data-filter');
+
+      for (const b of buttons) {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('is-active', active);
+      }
+
+      const shown = [];
+      for (const item of items) {
+        const cat = item.getAttribute('data-category');
+        const visible = value === 'all' || cat === value;
+        item.hidden = !visible;
+        item.classList.toggle('is-hidden', !visible);
+        if (visible) shown.push(item);
+      }
+
+      if (!reducedMotion && shown.length > 0) {
+        gsap.fromTo(
+          shown,
+          { opacity: 0, y: 12 },
+          { opacity: 1, y: 0, duration: 0.42, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity' }
+        );
+      }
+
+      ScrollTrigger.refresh();
+    });
+  }
+}
+
+// ── Active nav scroll spy (homepage `[data-nav-section]`) ────────────────────
+function initScrollSpy() {
+  const isHomePage =
+    Boolean(document.getElementById('hero')) &&
+    (window.location.pathname === '/' ||
+      window.location.pathname.endsWith('/index.html') ||
+      window.location.pathname.endsWith('/'));
+
+  if (!isHomePage) return;
+
+  const navLinks = Array.from(document.querySelectorAll('.site-nav a[data-nav-section]'));
+  if (navLinks.length === 0) return;
+
+  const pairs = navLinks
+    .map((link) => {
+      const id = link.getAttribute('data-nav-section');
+      const section = id ? document.getElementById(id) : null;
+      return section ? { link, section, id } : null;
+    })
+    .filter(Boolean);
+
+  if (pairs.length === 0) return;
+
+  const setActive = (activeId) => {
+    for (const { link, id } of pairs) {
+      const active = id === activeId;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+
+  // Clear highlight when back at the top Hero section
+  const hero = document.getElementById('hero');
+  if (hero) {
+    ScrollTrigger.create({
+      trigger: hero,
+      start: 'top top',
+      end: 'bottom 42%',
+      onEnter: () => setActive(null),
+      onEnterBack: () => setActive(null),
+    });
+  }
+
+  for (const { section, id } of pairs) {
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top 42%',
+      end: 'bottom 42%',
+      onEnter: () => setActive(id),
+      onEnterBack: () => setActive(id),
+    });
+  }
+}
+
+// ── Editorial reveal animations ──────────────────────────────────────────────
+function initReveals() {
+  const revealItems = Array.from(document.querySelectorAll('.reveal'));
+  if (revealItems.length === 0) return;
+
+  if (reducedMotion) {
+    for (const el of revealItems) el.classList.add('is-visible');
+    return;
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+    );
+
+    for (const el of revealItems) observer.observe(el);
+  } else {
+    for (const el of revealItems) el.classList.add('is-visible');
+  }
+
+  // Editorial display heading subtle upward settle (non-hero sections)
+  const headings = document.querySelectorAll(
+    'main section:not(#hero) h2, .editorial-section h2'
+  );
+  for (const h of headings) {
+    if (h.classList.contains('reveal')) continue;
+    gsap.from(h, {
+      y: 22,
+      opacity: 0,
+      duration: 0.85,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: h,
+        start: 'top 86%',
+        once: true,
+      },
+    });
+  }
+}
+
+// ── Section 1: Hero watermark tracking widen + Citadel scroll zoom ───────────
+function initHeroMotion() {
+  const hero = document.getElementById('hero');
+  if (!hero) return;
+
+  const watermark = hero.querySelector('.hero-watermark, .watermark-title, [data-hero-watermark]');
+  const heroImg = hero.querySelector('[data-gl-scene="hero-depth"] img, .hero-citadel img');
+
+  if (reducedMotion) return;
+
+  if (watermark) {
+    gsap.fromTo(
+      watermark,
+      { letterSpacing: '0.06em', opacity: 0.92 },
+      {
+        letterSpacing: '0.18em',
+        opacity: 0.48,
+        y: -26,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: hero,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 0.9,
+        },
+      }
+    );
+  }
+
+  const proxy = { zoom: 1.0 };
+  gsap.to(proxy, {
+    zoom: 1.11,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: hero,
+      start: 'top top',
+      end: 'bottom top',
+      scrub: 1.0,
+    },
+    onUpdate: () => {
+      if (heroDepth) {
+        heroDepth.setZoom(proxy.zoom);
+      } else if (heroImg) {
+        heroImg.style.transform = `scale(${proxy.zoom.toFixed(4)})`;
       }
     },
-    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+  });
+}
+
+// ── Section 2: Sine levitation + spotlight hover dimming ─────────────────────
+function initAboutSection() {
+  const about = document.getElementById('about');
+  if (!about) return;
+
+  const grid = about.querySelector('.about-grid, .pillars-grid, .about-showcase, .about-columns');
+  const items = grid
+    ? Array.from(grid.children).filter((el) => el.nodeType === 1)
+    : Array.from(about.querySelectorAll('.about-pillar, .about-col, .about-item'));
+
+  if (items.length === 0) return;
+
+  // Spotlight hover dimming fallback (pairs smoothly with CSS opacity transitions)
+  for (const item of items) {
+    item.addEventListener('pointerenter', () => {
+      grid?.classList.add('has-hover');
+      for (const sibling of items) {
+        sibling.classList.toggle('is-dimmed', sibling !== item);
+        sibling.classList.toggle('is-spotlight', sibling === item);
+      }
+    });
+  }
+  const container = grid || about;
+  container.addEventListener('pointerleave', () => {
+    grid?.classList.remove('has-hover');
+    for (const sibling of items) {
+      sibling.classList.remove('is-dimmed', 'is-spotlight');
+    }
+  });
+
+  // Gentle staggered sine levitation honoring `[data-float-offset]`
+  if (!reducedMotion) {
+    items.forEach((item, idx) => {
+      const visual = item.querySelector('.about-pillar-visual, .about-visual, .about-media, figure, img') || item;
+      const phaseOffset = parseFloat(item.getAttribute('data-float-offset') || '');
+      const delay = Number.isFinite(phaseOffset) ? phaseOffset * 0.25 : idx * 0.3;
+      gsap.to(visual, {
+        y: idx % 2 === 0 ? -8 : 8,
+        duration: 3.6 + idx * 0.35,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        delay,
+      });
+    });
+  }
+}
+
+// ── Section 3: Hairline draw + odometer counters ─────────────────────────────
+function parseMetricValue(text) {
+  const trimmed = text.trim();
+  const ratioMatch = trimmed.match(/^([\d,]+)(\s*\/\s*[\d,]+)$/);
+  if (ratioMatch) {
+    const rawNum = ratioMatch[1].replace(/,/g, '');
+    return {
+      target: parseInt(rawNum, 10),
+      hasCommas: ratioMatch[1].includes(','),
+      suffix: ratioMatch[2],
+    };
+  }
+  const singleMatch = trimmed.match(/^([\d,]+)(.*)$/);
+  if (singleMatch) {
+    const rawNum = singleMatch[1].replace(/,/g, '');
+    const target = parseInt(rawNum, 10);
+    if (!Number.isNaN(target)) {
+      return {
+        target,
+        hasCommas: singleMatch[1].includes(','),
+        suffix: singleMatch[2] || '',
+      };
+    }
+  }
+  return null;
+}
+
+function initAnaSection() {
+  const ana = document.getElementById('ana');
+  if (!ana) return;
+
+  const metricGrid = ana.querySelector('.ana-metrics, .metric-grid-editorial, .ana-stats');
+  if (metricGrid && !reducedMotion) {
+    ScrollTrigger.create({
+      trigger: metricGrid,
+      start: 'top 84%',
+      once: true,
+      onEnter: () => metricGrid.classList.add('is-drawn'),
+    });
+  } else if (metricGrid) {
+    metricGrid.classList.add('is-drawn');
+  }
+
+  const counterEls = ana.querySelectorAll(
+    '[data-count-to], [data-count-text], [data-counter], .metric-value, .ana-metric-value'
+  );
+  if (reducedMotion) return;
+
+  for (const el of counterEls) {
+    const countTo = el.getAttribute('data-count-to');
+    const countText = el.getAttribute('data-count-text');
+
+    if (countTo !== null) {
+      const target = parseInt(countTo.replace(/,/g, ''), 10);
+      if (Number.isNaN(target) || target <= 0) continue;
+      const hasCommas = target >= 1000;
+      const format = (n) =>
+        hasCommas ? Math.round(n).toLocaleString('en-US') : String(Math.round(n));
+      const finalText = format(target);
+      const counter = { val: 0 };
+
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 88%',
+        once: true,
+        onEnter: () => {
+          gsap.to(counter, {
+            val: target,
+            duration: target > 1000 ? 1.55 : 1.05,
+            ease: 'power2.out',
+            onUpdate: () => {
+              el.textContent = format(counter.val);
+            },
+            onComplete: () => {
+              el.textContent = finalText;
+            },
+          });
+        },
+      });
+      continue;
+    }
+
+    if (countText !== null) {
+      const parsed = parseMetricValue(countText);
+      if (!parsed || Number.isNaN(parsed.target)) continue;
+      const counter = { val: 0 };
+      const finalText = countText;
+
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 88%',
+        once: true,
+        onEnter: () => {
+          gsap.to(counter, {
+            val: parsed.target,
+            duration: 1.0,
+            ease: 'power2.out',
+            onUpdate: () => {
+              el.textContent = `${Math.round(counter.val)}${parsed.suffix}`;
+            },
+            onComplete: () => {
+              el.textContent = finalText;
+            },
+          });
+        },
+      });
+      continue;
+    }
+
+    if (el.children.length > 0 && !el.hasAttribute('data-counter')) continue;
+
+    const explicitTarget = el.getAttribute('data-counter');
+    const explicitSuffix = el.getAttribute('data-counter-suffix') || '';
+    const parsed = explicitTarget
+      ? {
+          target: parseInt(explicitTarget.replace(/,/g, ''), 10),
+          hasCommas: explicitTarget.includes(',') || Number(explicitTarget) >= 1000,
+          suffix: explicitSuffix,
+        }
+      : parseMetricValue(el.textContent || '');
+
+    if (!parsed || Number.isNaN(parsed.target) || parsed.target <= 0) continue;
+
+    const counter = { val: 0 };
+    const format = (n) =>
+      parsed.hasCommas ? Math.round(n).toLocaleString('en-US') : String(Math.round(n));
+    const finalText = `${format(parsed.target)}${parsed.suffix}`;
+
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 88%',
+      once: true,
+      onEnter: () => {
+        gsap.to(counter, {
+          val: parsed.target,
+          duration: parsed.target > 1000 ? 1.55 : 1.05,
+          ease: 'power2.out',
+          onUpdate: () => {
+            el.textContent = `${format(counter.val)}${parsed.suffix}`;
+          },
+          onComplete: () => {
+            el.textContent = finalText;
+          },
+        });
+      },
+    });
+  }
+}
+
+// ── Section 4: Crystal Orb interactive phase binding ─────────────────────────
+function initRoadmapPhaseBinding() {
+  const phaseRows = Array.from(document.querySelectorAll('[data-orb-phase]'));
+  if (phaseRows.length === 0) return;
+
+  const setActiveRow = (phase) => {
+    for (const row of phaseRows) {
+      const isActive = row.getAttribute('data-orb-phase') === String(phase);
+      row.classList.toggle('is-active', isActive);
+    }
+    roadmapOrb?.setPhase(phase);
+  };
+
+  setActiveRow('1');
+
+  for (const row of phaseRows) {
+    const phase = row.getAttribute('data-orb-phase');
+    if (!phase) continue;
+
+    row.addEventListener('pointerenter', () => setActiveRow(phase));
+    row.addEventListener('focus', () => setActiveRow(phase));
+    row.addEventListener('click', () => setActiveRow(phase));
+  }
+}
+
+// ── Section 5: Dual-figure ScrollTrigger scrub + pillars parallax ────────────
+function initUpdatesStage() {
+  const stageEl = document.querySelector('.dispatches-stage');
+  if (!stageEl || reducedMotion) return;
+
+  const figLeft = stageEl.querySelector('.fig-left');
+  const figRight = stageEl.querySelector('.fig-right');
+  const pillarsBg = stageEl.querySelector('.pillars-bg, img[src*="pillars"]');
+
+  if (figLeft) {
+    gsap.fromTo(
+      figLeft,
+      { x: isMobile ? -18 : -48 },
+      {
+        x: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: stageEl,
+          start: 'top 86%',
+          end: 'center 48%',
+          scrub: 1.2,
+          onUpdate: (self) => {
+            sparkField?.setGapProximity(self.progress);
+          },
+        },
+      }
+    );
+  }
+
+  if (figRight) {
+    gsap.fromTo(
+      figRight,
+      { x: isMobile ? 18 : 48 },
+      {
+        x: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: stageEl,
+          start: 'top 86%',
+          end: 'center 48%',
+          scrub: 1.2,
+        },
+      }
+    );
+  }
+
+  if (pillarsBg) {
+    gsap.fromTo(
+      pillarsBg,
+      { y: 24 },
+      {
+        y: -22,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: stageEl,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      }
+    );
+  }
+}
+
+// ── Section 6: Engraving vertical parallax & ink-mask reveal ─────────────────
+function initFooterEngraving() {
+  const footer = document.querySelector('.site-footer');
+  if (!footer) return;
+
+  const engraving = footer.querySelector(
+    '.footer-engraving img, .footer-engraving, img[src*="footer-engraving"]'
+  );
+  if (!engraving) return;
+
+  if (reducedMotion) {
+    engraving.classList.add('is-revealed');
+    return;
+  }
+
+  gsap.fromTo(
+    engraving,
+    { y: -20, opacity: 0.72 },
+    {
+      y: 16,
+      opacity: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: footer,
+        start: 'top bottom',
+        end: 'bottom bottom',
+        scrub: 0.8,
+      },
+    }
   );
 
-  for (const el of revealItems) {
-    revealObserver.observe(el);
-  }
-} else {
-  for (const el of revealItems) el.classList.add("is-visible");
-}
-
-// Generic filter controller for roadmap.html and updates.html.
-for (const bar of document.querySelectorAll("[data-filter-target]")) {
-  const targetSelector = bar.getAttribute("data-filter-target");
-  const container = targetSelector ? document.querySelector(targetSelector) : null;
-  if (!container) continue;
-
-  const buttons = Array.from(bar.querySelectorAll("[data-filter]"));
-  const items = Array.from(container.querySelectorAll("[data-category]"));
-
-  bar.addEventListener("click", (event) => {
-    const btn = event.target.closest("[data-filter]");
-    if (!btn) return;
-    const value = btn.getAttribute("data-filter");
-
-    for (const b of buttons) {
-      b.setAttribute("aria-pressed", String(b === btn));
-    }
-
-    for (const item of items) {
-      const cat = item.getAttribute("data-category");
-      item.hidden = value !== "all" && cat !== value;
-    }
+  ScrollTrigger.create({
+    trigger: footer,
+    start: 'top 88%',
+    once: true,
+    onEnter: () => engraving.classList.add('is-revealed'),
   });
 }
 
-// One-click email copy on Connect page.
-for (const copyBtn of document.querySelectorAll("[data-copy]")) {
-  copyBtn.addEventListener("click", async () => {
-    const value = copyBtn.getAttribute("data-copy");
-    if (!value || !navigator.clipboard) return;
-    const original = copyBtn.textContent;
-    try {
-      await navigator.clipboard.writeText(value);
-      copyBtn.textContent = "Copied";
-      setTimeout(() => {
-        copyBtn.textContent = original;
-      }, 1800);
-    } catch {
-      copyBtn.textContent = "Copy failed";
-      setTimeout(() => {
-        copyBtn.textContent = original;
-      }, 1800);
-    }
-  });
-}
+// ── Boot everything cleanly ──────────────────────────────────────────────────
+initNavScrollState();
+initMobileMenu();
+initCommandCopy();
+initValueCopy();
+initFilterPills();
+initScrollSpy();
+initReveals();
+initHeroMotion();
+initAboutSection();
+initAnaSection();
+initRoadmapPhaseBinding();
+initUpdatesStage();
+initFooterEngraving();
+
+window.addEventListener('load', () => {
+  ScrollTrigger.refresh();
+});
+
+window.addEventListener('pagehide', () => {
+  gsap.ticker.remove(unifiedTick);
+  cursor.destroy();
+  smoothScroll.destroy();
+  glStage?.destroy();
+});
+
+window.__crescentiaFX = {
+  glStage,
+  heroDepth,
+  aboutOrbit,
+  anaRefraction,
+  roadmapOrb,
+  sparkField,
+  smoothScroll,
+};

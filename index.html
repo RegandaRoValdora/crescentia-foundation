@@ -4,434 +4,605 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crescentia Foundation — Scaling the Intelligence Era at Full Velocity</title>
-  <meta name="description" content="Crescentia Foundation is a unified, independent organization building internal digital infrastructure (Ana), future real-world facilities, and a self-sustaining circular economy.">
+  <meta name="description" content="An independent foundation building internally across AI data infrastructure, renewable energy, real-world facilities, and long-term circular capital.">
   <meta name="theme-color" content="#F9F5F0">
   <link rel="canonical" href="https://crescentiafoundation.me/">
+
+  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://crescentiafoundation.me/">
-  <meta property="og:title" content="Crescentia Foundation">
-  <meta property="og:description" content="Scaling the Intelligence Era at Full Velocity. Official hub for Ana, roadmap, updates, and verified channels.">
-  <meta property="og:image" content="https://crescentiafoundation.me/assets/brand/hero-citadel.jpg">
+  <meta property="og:site_name" content="Crescentia Foundation">
+  <meta property="og:title" content="Crescentia Foundation — Scaling the Intelligence Era at Full Velocity">
+  <meta property="og:description" content="An independent foundation building internally across AI data infrastructure, renewable energy, real-world facilities, and long-term circular capital.">
+  <meta property="og:image" content="https://crescentiafoundation.me/assets/art/hero-citadel.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@crescentia_ai">
-  <link rel="icon" type="image/png" href="assets/brand/logomark-white.png">
+  <meta name="twitter:title" content="Crescentia Foundation">
+  <meta name="twitter:description" content="Scaling the Intelligence Era at Full Velocity. Official hub for Ana, roadmap, updates, and verified channels.">
+  <meta name="twitter:image" content="https://crescentiafoundation.me/assets/art/hero-citadel.webp">
+
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+
+  <!-- Editorial Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+
+  <!-- Zero-Build ES Module Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@0.170.0",
+        "three/addons/": "https://esm.sh/three@0.170.0/examples/jsm/",
+        "lenis": "https://esm.sh/lenis@1.1.18",
+        "gsap": "https://esm.sh/gsap@3.12.5",
+        "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger"
+      }
+    }
+  </script>
   <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- Single Shared Scissored WebGL Stage -->
+  <canvas id="gl-stage" aria-hidden="true"></canvas>
+
+  <!-- Custom Editorial Cursor (Desktop Pointer Only) -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Floating Glass Pill Navigation -->
   <header class="site-header" id="site-header">
-    <div class="header-inner">
-      <a class="site-logo" href="index.html" aria-label="Crescentia Foundation home">
-        <span class="logo-badge" aria-hidden="true">
-          <img src="assets/brand/logomark-white.png" alt="" width="1024" height="576">
-        </span>
-        <span class="logo-wordmark">
-          <span class="wordmark-main">CRESCENTIA</span>
-          <span class="wordmark-sub">FOUNDATION</span>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-brand" href="index.html" aria-label="Crescentia Foundation home">
+        <svg class="nav-brand-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true">
+          <path d="M 20.4 15.1 A 13.4 13.4 0 0 1 43.6 15.1"/>
+          <path d="M 16.1 30.8 L 16.1 13.6 Q 23.0 13.8 28.4 17.6"/>
+          <path d="M 47.9 30.8 L 47.9 13.6 Q 41.0 13.8 35.6 17.6"/>
+          <path d="M 16.1 30.2 A 15.9 15.9 0 0 0 47.9 30.2"/>
+          <path d="M 22.4 29.8 Q 22.0 16.6 32.0 16.6 Q 42.0 16.6 41.6 29.8"/>
+          <path d="M 24.4 20.3 Q 32.0 29.4 39.6 20.3"/>
+          <path d="M 7.5 31.3 L 7.5 24.0 A 26.8 26.8 0 0 1 32.0 41.6 A 26.8 26.8 0 0 1 56.5 24.0 L 56.5 31.3 A 24.5 24.5 0 0 1 7.5 31.3 Z"/>
+          <line x1="32.0" y1="41.0" x2="32.0" y2="55.8"/>
+        </svg>
+        <span class="nav-wordmark">
+          <span>Crescentia</span>
+          <span>Foundation</span>
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
-        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-          <span>Menu</span>
-        </button>
+      <ul class="nav-links">
+        <li><a href="about.html" data-nav-section="about">About</a></li>
+        <li><a href="ana.html" data-nav-section="ana">Ana</a></li>
+        <li><a href="roadmap.html" data-nav-section="roadmap">Roadmap</a></li>
+        <li><a href="updates.html" data-nav-section="updates">Updates</a></li>
+        <li><a href="connect.html">Connect</a></li>
+      </ul>
 
-        <ul id="site-menu" class="site-menu" popover="auto">
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="ana.html">Ana</a></li>
-          <li><a href="roadmap.html">Roadmap</a></li>
-          <li><a href="updates.html">Updates</a></li>
-          <li><a class="nav-cta" href="connect.html">Connect</a></li>
-        </ul>
-      </nav>
-    </div>
+      <a class="nav-cta-dark" href="https://anadata.dev" target="_blank" rel="noopener noreferrer">
+        <span>anadata.dev</span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+
+      <button class="nav-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" data-menu-open>
+        <span>Menu</span>
+      </button>
+    </nav>
   </header>
 
+  <!-- Mobile Glass Drawer (< 820px) -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden>
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-head">
+        <span class="eyebrow-micro">Crescentia Foundation</span>
+        <button class="mobile-drawer-close" type="button" aria-label="Close menu" data-menu-close>&#10005;</button>
+      </div>
+      <ul class="mobile-drawer-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="ana.html">Ana</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="updates.html">Updates</a></li>
+        <li><a href="connect.html">Connect</a></li>
+      </ul>
+      <a class="cta-dual-pill" href="https://anadata.dev" target="_blank" rel="noopener noreferrer">
+        <span>anadata.dev</span>
+        <span class="cta-circle" aria-hidden="true">&#8599;</span>
+      </a>
+      <div class="mobile-drawer-social">
+        <a class="filter-pill" href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer">X (@crescentia_ai)</a>
+        <a class="filter-pill" href="https://github.com/crescentiafoundation" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="filter-pill" href="mailto:crescentiafoundation@protonmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Micro Label & Fixed Right Social Rail -->
+  <p class="corner-meta" aria-hidden="true">Independent Foundation &middot; Est. 2026</p>
+
+  <aside class="social-rail" aria-label="Verified social channels">
+    <a href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer" aria-label="Crescentia Foundation on X">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+    </a>
+    <a href="https://github.com/crescentiafoundation" target="_blank" rel="noopener noreferrer" aria-label="Crescentia Foundation on GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+      </svg>
+    </a>
+    <a href="mailto:crescentiafoundation@protonmail.com" aria-label="Email Crescentia Foundation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+        <path d="m3 7 9 6 9-6"/>
+      </svg>
+    </a>
+  </aside>
+
   <main id="main-content">
-    <!-- Hero Showcase Banner -->
-    <section class="hero-wrap" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-banner">
+    <!-- Section 1: Hero -->
+    <section class="hero-section" id="hero" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <p class="hero-watermark" aria-hidden="true">CRESCENTIA</p>
+        <div class="hero-gl-host" data-gl-scene="hero-depth">
           <img
-            class="hero-bg"
-            src="assets/brand/hero-citadel.jpg"
-            alt="Architectural ivory spire rising through dawn clouds with luminous geometric lines"
-            width="1024"
-            height="576"
+            class="hero-citadel-img"
+            src="assets/art/hero-citadel.webp"
+            alt="Crescentia alabaster citadel rising above alpine peaks and sunlit clouds"
+            width="1800"
+            height="1013"
             fetchpriority="high"
             decoding="async"
           >
-          <div class="hero-scrim" aria-hidden="true"></div>
-
-          <div class="hero-top-meta">
-            <span class="hero-chip"><span class="hero-chip-dot" aria-hidden="true"></span>crescentiafoundation.me</span>
-            <span class="hero-chip">Est. 2026 · Independent &amp; Internal</span>
-          </div>
-
-          <div class="spatial-pins" aria-hidden="true">
-            <span class="glass-pin pin-1">01 · Ana Data Infrastructure</span>
-            <span class="glass-pin pin-2">02 · Solar &amp; Hydroponics</span>
-            <span class="glass-pin pin-3">03 · Circular Capital</span>
-          </div>
-
-          <div class="hero-content">
-            <div>
-              <h1 id="hero-title" class="hero-title">
-                Scaling the <em>Intelligence Era</em> at Full Velocity
-              </h1>
-              <p class="hero-subtitle">
-                Rooted in the Latin <em>crescere</em> — continuous growth — Crescentia Foundation builds
-                proprietary digital systems today, advancing toward renewable energy, vertical hydroponics,
-                and a self-sustaining circular economy.
-              </p>
-              <div class="hero-actions">
-                <a class="pill-cta pill-cta-rose" href="ana.html">
-                  <span class="pill-cta-label">Explore Ana</span>
-                  <span class="pill-cta-arrow" aria-hidden="true">&#8599;</span>
-                </a>
-                <a class="pill-cta pill-cta-dark" href="roadmap.html">
-                  <span class="pill-cta-label">View 15-Step Roadmap</span>
-                  <span class="pill-cta-arrow" aria-hidden="true">&#8599;</span>
-                </a>
-              </div>
-            </div>
-
-            <aside class="hero-glass-panel" aria-label="Foundation snapshot">
-              <p class="mono-label">SYS.SNAPSHOT // 2026-12</p>
-              <div class="hero-metric-row">
-                <div class="hero-metric">
-                  <strong>64</strong>
-                  <span>Live Datasets</span>
-                </div>
-                <div class="hero-metric">
-                  <strong>12/12</strong>
-                  <span>Modalities Live</span>
-                </div>
-              </div>
-              <div class="hero-metric-row">
-                <div class="hero-metric">
-                  <strong>668.5k</strong>
-                  <span>Verified Rows</span>
-                </div>
-                <div class="hero-metric">
-                  <strong>4</strong>
-                  <span>Roadmap Phases</span>
-                </div>
-              </div>
-            </aside>
-          </div>
         </div>
       </div>
-    </section>
 
-    <!-- About Bento Intro -->
-    <section class="section" aria-labelledby="intro-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="section-head-copy">
-            <p class="mono-label">01 // Unified Entity</p>
-            <h2 id="intro-title" class="section-title">One foundation built for <em>compounding</em> growth</h2>
-            <p class="section-lead">
-              We operate as a single, independent organization. Most research, engineering, and
-              verification happens internally — keeping focus sharp and execution durable.
-            </p>
-          </div>
-          <a class="pill-cta pill-cta-primary" href="about.html">
-            <span class="pill-cta-label">About Crescentia</span>
-            <span class="pill-cta-arrow" aria-hidden="true">&#8599;</span>
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <h1 class="hero-title" id="hero-title">
+          Scaling the <em>Intelligence Era</em><br>
+          at Full Velocity
+        </h1>
+        <p class="hero-subtitle">
+          An independent foundation building internally across AI data infrastructure,
+          renewable energy, real-world facilities, and long-term circular capital.
+        </p>
+        <div class="cta-row">
+          <a class="cta-dual-pill" href="#ana">
+            <span>Explore Ana</span>
+            <span class="cta-circle" aria-hidden="true">&#8594;</span>
+          </a>
+          <a class="cta-light-pill" href="roadmap.html">
+            <span>View Roadmap</span>
           </a>
         </div>
+      </div>
+    </section>
 
-        <div class="bento-3 reveal">
-          <article class="glass-light bento-card">
-            <p class="mono-label">Philosophy</p>
-            <h3>Rooted in <em>crescere</em></h3>
-            <p>Layered, deliberate progress — from foundational digital infrastructure to tangible real-world assets.</p>
+    <!-- Section 2: About -->
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 class="editorial-heading section-heading reveal" id="about-title">
+          Rooted in <em>Crescere.</em><br>
+          Built to Compound.
+        </h2>
+
+        <div class="about-showcase reveal">
+          <article class="about-pillar" data-float-offset="0">
+            <div class="about-pillar-visual">
+              <img
+                src="assets/art/about-01.webp"
+                alt="Architectural ivory sanctuary crowned with blush crystal spires"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <h3 class="about-pillar-label">
+              <span class="about-pillar-num">01</span>
+              <span>Unified Entity</span>
+            </h3>
+            <p class="about-pillar-copy">
+              Operating as a single, independent organization. Mission-aligned governance with zero external dilution.
+            </p>
           </article>
 
-          <article class="glass-light bento-card">
-            <p class="mono-label">Operating Model</p>
-            <h3>Internal &amp; <em>independent</em></h3>
-            <p>Systems, datasets, and standards are engineered and verified in-house without relying on external hype cycles.</p>
+          <article class="about-pillar" data-float-offset="1.6">
+            <div class="about-pillar-visual">
+              <img
+                src="assets/art/about-02.webp"
+                alt="Minimalist alabaster crystal monolith emerging above mist"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <h3 class="about-pillar-label">
+              <span class="about-pillar-num">02</span>
+              <span>Internal R&amp;D</span>
+            </h3>
+            <p class="about-pillar-copy">
+              Core research, engineering, and datasets built internally. Focused strictly on durable, self-directed execution.
+            </p>
           </article>
 
-          <article class="glass-light bento-card">
-            <p class="mono-label">Long Horizon</p>
-            <h3>Circular <em>economy</em></h3>
-            <p>Digital revenue fuels renewable energy and food production, converging into disciplined capital stewardship.</p>
+          <article class="about-pillar" data-float-offset="3.2">
+            <div class="about-pillar-visual">
+              <img
+                src="assets/art/about-03.webp"
+                alt="Terraced solar-integrated classical citadel ascending through clouds"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <h3 class="about-pillar-label">
+              <span class="about-pillar-num">03</span>
+              <span>Digital to Physical</span>
+            </h3>
+            <p class="about-pillar-copy">
+              Scaling systematically from AI data infrastructure to solar energy generation and vertical hydroponic facilities.
+            </p>
           </article>
+
+          <article class="about-pillar" data-float-offset="4.8">
+            <div class="about-pillar-visual">
+              <img
+                src="assets/art/about-04.webp"
+                alt="Sculptural marble core framed by interlocking brushed gold armillary rings"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+              <div class="about-orbit-host" data-gl-scene="about-orbit" aria-hidden="true"></div>
+            </div>
+            <h3 class="about-pillar-label">
+              <span class="about-pillar-num">04</span>
+              <span>Circular Capital</span>
+            </h3>
+            <p class="about-pillar-copy">
+              Closed-loop reinvestment cycles connecting intelligence and productive assets for compounding long-term growth.
+            </p>
+          </article>
+        </div>
+
+        <div class="about-summary reveal">
+          <p>
+            Rooted in the Latin &ldquo;crescere&rdquo; &mdash; to grow continuously and compound without end &mdash;
+            Crescentia Foundation develops durable, interconnected systems spanning digital
+            intelligence, renewable energy, and real-world productive facilities.
+          </p>
+          <a class="cta-dual-pill" href="about.html">
+            <span>Read Our Philosophy</span>
+            <span class="cta-circle" aria-hidden="true">&#8594;</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Dark Botanical Precision Band: Ana Flagship -->
-    <section class="section dark-band" aria-labelledby="ana-band-title">
-      <div class="container botanical-grid">
-        <div class="botanical-media-wrap reveal">
-          <div class="dot-matrix" style="inset: -1rem auto auto -1rem; inline-size: 7rem; block-size: 7rem;" aria-hidden="true"></div>
-          <div class="precision-frame botanical-photo" style="background: radial-gradient(circle at 50% 48%, rgb(216 157 157 / 0.24), rgb(28 35 49 / 0.42) 48%, #090d14 82%); display: grid; place-items: center;">
-            <span class="corner-node corner-tl" aria-hidden="true"></span>
-            <span class="corner-node corner-tr" aria-hidden="true"></span>
-            <span class="corner-node corner-bl" aria-hidden="true"></span>
-            <span class="corner-node corner-br" aria-hidden="true"></span>
-            <div aria-hidden="true" style="position: absolute; inset: 12%; border: 1px solid rgb(216 157 157 / 0.22); border-radius: 50%;"></div>
-            <div aria-hidden="true" style="position: absolute; inset-block: 0; inset-inline-start: 50%; inline-size: 1px; background: linear-gradient(180deg, transparent, rgb(249 245 240 / 0.16), transparent);"></div>
-            <div aria-hidden="true" style="position: absolute; inset-inline: 0; inset-block-start: 50%; block-size: 1px; background: linear-gradient(90deg, transparent, rgb(249 245 240 / 0.16), transparent);"></div>
-            <img
-              src="assets/brand/logomark-white.png"
-              alt="Crescentia Foundation white geometric rose emblem framed in precision grid"
-              width="1024"
-              height="576"
-              style="inline-size: 72%; block-size: auto; object-fit: contain; position: relative; z-index: 2; filter: drop-shadow(0 0 36px rgb(216 157 157 / 0.32));"
-              loading="lazy"
-            >
-            <div class="glass-dark botanical-slice slice-top">ANA-QAS 2.1 / 2.3</div>
-            <div class="glass-dark botanical-slice slice-bottom">ED25519 · 64/64</div>
-          </div>
-          <div class="botanical-caption">
-            <span>FLAGSHIP // ANA.DATA</span>
-            <span>INTERNAL PIPELINE</span>
-          </div>
-        </div>
-
-        <div class="reveal">
-          <p class="mono-label">02 // Active Project</p>
-          <h2 id="ana-band-title" class="section-title">
-            <em>Ana</em> — AI Data Infrastructure
+    <!-- Section 3: Ana -->
+    <section class="ana-section" id="ana" aria-labelledby="ana-title">
+      <div class="container ana-split">
+        <div class="ana-copy-col reveal">
+          <h2 class="editorial-heading section-heading" id="ana-title">
+            Ana &mdash;<br>
+            <em>AI Data Infrastructure</em>
           </h2>
           <p class="section-lead">
-            Currently the flagship project under Crescentia Foundation. Ana delivers audited,
-            versionless datasets across all 12 modalities — acquired, refined, audited, and
-            cryptographically attested 100% internally.
+            A unified, 100% internal data layer audited under ANA-QAS 2.1 / 2.3 with
+            Ed25519 cryptographic attestations, engineered to power agentic
+            intelligence and multi-domain models.
           </p>
 
-          <dl class="metric-bento">
-            <div class="glass-dark metric-card">
-              <dt>Published Catalog</dt>
-              <dd>64 datasets</dd>
+          <dl class="ana-metrics">
+            <div class="ana-metric">
+              <div class="ana-metric-inner">
+                <dt>Live Datasets</dt>
+                <dd data-count-to="64">64</dd>
+              </div>
             </div>
-            <div class="glass-dark metric-card">
-              <dt>Verified Volume</dt>
-              <dd>668,515 rows</dd>
+            <div class="ana-metric">
+              <div class="ana-metric-inner">
+                <dt>Modalities</dt>
+                <dd data-count-text="12 / 12">12 / 12</dd>
+              </div>
             </div>
-            <div class="glass-dark metric-card">
-              <dt>Modalities</dt>
-              <dd>12 / 12 live</dd>
+            <div class="ana-metric">
+              <div class="ana-metric-inner">
+                <dt>Verified Rows</dt>
+                <dd data-count-to="668515">668,515</dd>
+              </div>
             </div>
-            <div class="glass-dark metric-card">
-              <dt>Client Tooling</dt>
-              <dd>CLI 1.5 · MCP 1.3</dd>
+            <div class="ana-metric">
+              <div class="ana-metric-inner">
+                <dt>Ed25519 Attestations</dt>
+                <dd data-count-text="64 / 64">64 / 64</dd>
+              </div>
             </div>
           </dl>
 
-          <div class="hero-actions">
-            <a class="pill-cta pill-cta-rose" href="ana.html">
-              <span class="pill-cta-label">Read Full Profile</span>
-              <span class="pill-cta-arrow" aria-hidden="true">&#8599;</span>
+          <div class="copy-tags-line" aria-label="Copy client installation commands">
+            <button
+              class="mono-copy-tag"
+              type="button"
+              data-copy-cmd="pip install anadata-cli"
+              aria-label="Copy pip install anadata-cli"
+              title="Click to copy: pip install anadata-cli"
+            >
+              <span>anadata-cli 1.5.0</span>
+            </button>
+            <span class="copy-tag-sep" aria-hidden="true">&middot;</span>
+            <button
+              class="mono-copy-tag"
+              type="button"
+              data-copy-cmd="npx @anadatadev/mcp-server@1.3.0"
+              aria-label="Copy npx @anadatadev/mcp-server@1.3.0"
+              title="Click to copy: npx @anadatadev/mcp-server@1.3.0"
+            >
+              <span>@anadatadev/mcp-server@1.3.0</span>
+            </button>
+          </div>
+
+          <div class="cta-row">
+            <a class="cta-dual-pill" href="ana.html">
+              <span>Explore Ana</span>
+              <span class="cta-circle" aria-hidden="true">&#8594;</span>
             </a>
-            <a class="pill-cta pill-cta-dark" href="https://anadata.dev" target="_blank" rel="noopener noreferrer">
-              <span class="pill-cta-label">Visit anadata.dev</span>
-              <span class="pill-cta-arrow" aria-hidden="true">&#8599;</span>
+            <a class="cta-light-pill" href="https://anadata.dev" target="_blank" rel="noopener noreferrer">
+              <span>anadata.dev</span>
+              <span class="ext-arrow" aria-hidden="true">&#8599;</span>
             </a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Roadmap Preview Bento -->
-    <section class="section" aria-labelledby="rm-preview-title">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="section-head-copy">
-            <p class="mono-label">03 // Long-Term Trajectory</p>
-            <h2 id="rm-preview-title" class="section-title">From <em>code</em> to solar, soil &amp; capital</h2>
-            <p class="section-lead">
-              A 4-phase, 15-step sequence connecting digital intelligence infrastructure to physical
-              productive facilities and a self-sustaining circular economy.
-            </p>
+        <div class="ana-visual-col reveal">
+          <div class="ana-refraction-host" data-gl-scene="ana-refraction">
+            <img
+              class="ana-monoliths-img"
+              src="assets/art/ana-monoliths.webp"
+              alt="Twin travertine marble monolith towers enclosing translucent glass cloud chambers"
+              width="1500"
+              height="844"
+              loading="lazy"
+              decoding="async"
+            >
           </div>
-          <a class="pill-cta pill-cta-primary" href="roadmap.html">
-            <span class="pill-cta-label">Full 15-Step Roadmap</span>
-            <span class="pill-cta-arrow" aria-hidden="true">&#8599;</span>
-          </a>
-        </div>
-
-        <div class="bento-4 reveal">
-          <article class="glass-light bento-card">
-            <div class="roadmap-phase-head">
-              <span class="phase-tag">Phase 01 · Current</span>
-              <span class="mono-label">Steps 01–05</span>
-            </div>
-            <h3>Foundation &amp; <em>Digital Core</em></h3>
-            <p>Brand v1.0, official hub at <code>crescentiafoundation.me</code>, social channels, Ana infrastructure, and recurring revenue base.</p>
-          </article>
-
-          <article class="glass-light bento-card">
-            <div class="roadmap-phase-head">
-              <span class="phase-tag">Phase 02 · Next</span>
-              <span class="mono-label">Steps 06–09</span>
-            </div>
-            <h3>Energy &amp; <em>Facility Pilot</em></h3>
-            <p>Feasibility &amp; engineering, dedicated solar farm deployment, solar-powered vertical hydroponic farm pilot, and internal telemetry.</p>
-          </article>
-
-          <article class="glass-light bento-card">
-            <div class="roadmap-phase-head">
-              <span class="phase-tag">Phase 03 · Scale</span>
-              <span class="mono-label">Steps 10–12</span>
-            </div>
-            <h3>Physical <em>Infrastructure</em></h3>
-            <p>Commercial scaling of hydroponic and solar capacity, additional productive facilities, and durable cash-flow stabilization.</p>
-          </article>
-
-          <article class="glass-light bento-card">
-            <div class="roadmap-phase-head">
-              <span class="phase-tag">Phase 04 · Long-Term</span>
-              <span class="mono-label">Steps 13–15</span>
-            </div>
-            <h3>Hedge Fund &amp; <em>Circular Economy</em></h3>
-            <p>Formal fund governance, Crescentia Hedge Fund launch, and closed-loop reinvestment back into intelligence, energy, and food.</p>
-          </article>
         </div>
       </div>
     </section>
 
-    <!-- Latest Dispatches Preview -->
-    <section class="section" aria-labelledby="dispatches-title" style="padding-block-start: 0;">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="section-head-copy">
-            <p class="mono-label">04 // Latest Updates</p>
-            <h2 id="dispatches-title" class="section-title">Recent <em>dispatches</em></h2>
+    <!-- Section 4: Roadmap -->
+    <section class="roadmap-section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="container roadmap-split">
+        <div class="roadmap-visual-col reveal">
+          <div class="roadmap-orb-host" data-gl-scene="roadmap-orb">
+            <img
+              class="roadmap-spire-img"
+              src="assets/art/roadmap-spire-base.webp"
+              alt="Four-pronged alabaster architectural spire cradling an iridescent crystal orb"
+              width="1100"
+              height="1467"
+              loading="lazy"
+              decoding="async"
+            >
           </div>
-          <a class="pill-cta pill-cta-glass" href="updates.html">
-            <span class="pill-cta-label">All Updates</span>
-            <span class="pill-cta-arrow" aria-hidden="true">&#8599;</span>
-          </a>
         </div>
 
-        <ol class="dispatch-list reveal">
-          <li class="glass-light dispatch-item">
-            <time datetime="2026-12-30">2026-12-30</time>
-            <span class="mono-label">Foundation</span>
-            <div>
-              <h3>Official hub live at crescentiafoundation.me</h3>
-              <p>Redesigned as a 6-page glassmorphism hub with HTTPS enforced, Brand v1.0 identity, and our 15-step circular economy roadmap.</p>
-            </div>
-          </li>
-          <li class="glass-light dispatch-item">
-            <time datetime="2026-12-30">2026-12-30</time>
-            <span class="mono-label">Social</span>
-            <div>
-              <h3>Official X account active (@crescentia_ai)</h3>
-              <p>Follow <code>@crescentia_ai</code> on X for verified announcements. Bluesky is planned next.</p>
-            </div>
-          </li>
-          <li class="glass-light dispatch-item">
-            <time datetime="2026-12-29">2026-12-29</time>
-            <span class="mono-label">Ana</span>
-            <div>
-              <h3>Ana expands to 64 live datasets across 12/12 modalities</h3>
-              <p>668,515 verified catalog rows with 64/64 Ed25519 attestations, <code>anadata-cli 1.5.0</code>, and <code>@anadatadev/mcp-server@1.3.0</code>.</p>
-            </div>
-          </li>
-        </ol>
+        <div class="roadmap-copy-col reveal">
+          <h2 class="editorial-heading section-heading" id="roadmap-title">
+            The Architecture of<br>
+            <em>Scale</em>
+          </h2>
+          <p class="section-lead">
+            Progressing from digital infrastructure to renewable energy, productive
+            facilities, and circular capital.
+          </p>
+
+          <ol class="phase-list">
+            <li class="phase-row is-active" data-orb-phase="1" tabindex="0">
+              <span class="phase-num">01</span>
+              <div class="phase-head">
+                <h3 class="phase-title">Foundation &amp; Digital Core</h3>
+                <span class="phase-badge">Current</span>
+              </div>
+              <p class="phase-desc">
+                Ana AI Data Infrastructure, public catalog live, and market readiness.
+              </p>
+            </li>
+
+            <li class="phase-row" data-orb-phase="2" tabindex="0">
+              <span class="phase-num">02</span>
+              <div class="phase-head">
+                <h3 class="phase-title">Energy &amp; Facility Pilot</h3>
+                <span class="phase-badge is-neutral">Next</span>
+              </div>
+              <p class="phase-desc">
+                Site engineering, solar farm deployment, and vertical hydroponic farm pilot.
+              </p>
+            </li>
+
+            <li class="phase-row" data-orb-phase="3" tabindex="0">
+              <span class="phase-num">03</span>
+              <div class="phase-head">
+                <h3 class="phase-title">Physical Infrastructure Scale</h3>
+                <span class="phase-badge">Expansion</span>
+              </div>
+              <p class="phase-desc">
+                Scaling renewable energy generation and multi-site productive facilities.
+              </p>
+            </li>
+
+            <li class="phase-row" data-orb-phase="4" tabindex="0">
+              <span class="phase-num">04</span>
+              <div class="phase-head">
+                <h3 class="phase-title">Hedge Fund &amp; Circular Economy</h3>
+                <span class="phase-badge is-neutral">Long-Term</span>
+              </div>
+              <p class="phase-desc">
+                Hedge fund launch and self-sustaining closed-loop capital reinvestment.
+              </p>
+            </li>
+          </ol>
+
+          <a class="cta-dual-split" href="roadmap.html">
+            <span class="cta-main">View 15-Step Roadmap</span>
+            <span class="cta-circle-detached" aria-hidden="true">&#8594;</span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- Connect Band -->
-    <section class="section dark-band" aria-labelledby="connect-band-title">
+    <!-- Section 5: Updates -->
+    <section class="updates-section" id="updates" aria-labelledby="updates-title">
       <div class="container">
-        <div class="section-head reveal">
-          <div class="section-head-copy">
-            <p class="mono-label">05 // Verified Channels</p>
-            <h2 id="connect-band-title" class="section-title">Connect with <em>Crescentia</em></h2>
-            <p class="section-lead">Reach us through our verified official channels or write directly by email.</p>
-          </div>
-          <a class="pill-cta pill-cta-rose" href="connect.html">
-            <span class="pill-cta-label">All Channels</span>
-            <span class="pill-cta-arrow" aria-hidden="true">&#8599;</span>
-          </a>
+        <div class="updates-head reveal">
+          <h2 class="editorial-heading section-heading" id="updates-title">
+            Latest <em>Dispatches</em>
+          </h2>
+          <p class="section-lead">
+            Official announcements, operational milestones, and ecosystem progress.
+          </p>
         </div>
 
-        <div class="channel-grid reveal">
-          <a class="glass-dark channel-card" href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer">
-            <span class="mono-label">X (Twitter)</span>
-            <span class="channel-value">@crescentia_ai</span>
-            <span class="channel-action">Active &#8599;</span>
+        <div class="dispatches-stage">
+          <img
+            class="pillars-bg"
+            src="assets/art/updates-pillars-bg.webp"
+            alt=""
+            width="1600"
+            height="900"
+            loading="lazy"
+            decoding="async"
+            aria-hidden="true"
+          >
+          <img
+            class="fig-left"
+            src="assets/art/updates-fig-left.webp"
+            alt="Sculptural porcelain and gold automaton reclining on cloud reaching toward a counterpart"
+            width="1400"
+            height="788"
+            loading="lazy"
+            decoding="async"
+          >
+          <img
+            class="fig-right"
+            src="assets/art/updates-fig-right.webp"
+            alt="Veiled porcelain and gold figure descending through sunlit mist extending an outstretched hand"
+            width="1400"
+            height="788"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="spark-field-host" data-gl-scene="spark-field" aria-hidden="true"></div>
+        </div>
+
+        <div class="dispatches-row reveal">
+          <article class="dispatch-col">
+            <time class="dispatch-meta" datetime="2026-12-30">2026-12-30 &middot; Foundation</time>
+            <h3>Official Hub &amp; Domain Live</h3>
+            <p>crescentiafoundation.me live with HTTPS enforced as our primary channel.</p>
+          </article>
+
+          <article class="dispatch-col">
+            <time class="dispatch-meta" datetime="2026-12-30">2026-12-30 &middot; Social</time>
+            <h3>X Account Active (@crescentia_ai)</h3>
+            <p>Official X channel is now live; Bluesky is planned next.</p>
+          </article>
+
+          <article class="dispatch-col">
+            <time class="dispatch-meta" datetime="2026-12-29">2026-12-29 &middot; Ana</time>
+            <h3>64 Live Datasets Across 12 Modalities</h3>
+            <p>Ana reached 668,515 verified rows and 64/64 Ed25519 attestations.</p>
+          </article>
+        </div>
+
+        <div class="updates-cta-wrap reveal">
+          <a class="cta-dual-pill" href="updates.html">
+            <span>All Updates</span>
+            <span class="cta-circle" aria-hidden="true">&#8594;</span>
           </a>
-          <a class="glass-dark channel-card" href="https://github.com/crescentiafoundation" target="_blank" rel="noopener noreferrer">
-            <span class="mono-label">GitHub</span>
-            <span class="channel-value">crescentiafoundation</span>
-            <span class="channel-action">Active &#8599;</span>
-          </a>
-          <a class="glass-dark channel-card" href="mailto:crescentiafoundation@protonmail.com">
-            <span class="mono-label">Email</span>
-            <span class="channel-value channel-email">crescentiafoundation@protonmail.com</span>
-            <span class="channel-action">Direct contact &#8599;</span>
-          </a>
-          <div class="glass-dark channel-card channel-upcoming" aria-disabled="true">
-            <span class="mono-label">Bluesky</span>
-            <span class="channel-value">Coming soon</span>
-            <span class="channel-action">In preparation</span>
-          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Section 6: Editorial Engraving Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div>
-          <div class="footer-brand">
-            <span class="logo-badge" aria-hidden="true">
-              <img src="assets/brand/logomark-white.png" alt="" width="1024" height="576" loading="lazy">
-            </span>
-            <p class="footer-title">Crescentia Foundation</p>
-          </div>
-          <p class="footer-motto">Scaling the Intelligence Era at Full Velocity — building internal digital infrastructure toward physical facilities and a circular economy.</p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Pages</h4>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="ana.html">Ana</a></li>
-            <li><a href="roadmap.html">Roadmap</a></li>
-            <li><a href="updates.html">Updates</a></li>
-            <li><a href="connect.html">Connect</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Official Links</h4>
-          <ul>
-            <li><a href="https://anadata.dev" target="_blank" rel="noopener noreferrer">anadata.dev</a></li>
-            <li><a href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer">X · @crescentia_ai</a></li>
-            <li><a href="https://github.com/crescentiafoundation" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="mailto:crescentiafoundation@protonmail.com">ProtonMail</a></li>
-          </ul>
-        </div>
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a class="footer-brand-lockup" href="index.html" aria-label="Crescentia Foundation home">
+          <svg class="footer-rose-mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M 20.4 15.1 A 13.4 13.4 0 0 1 43.6 15.1"/>
+            <path d="M 16.1 30.8 L 16.1 13.6 Q 23.0 13.8 28.4 17.6"/>
+            <path d="M 47.9 30.8 L 47.9 13.6 Q 41.0 13.8 35.6 17.6"/>
+            <path d="M 16.1 30.2 A 15.9 15.9 0 0 0 47.9 30.2"/>
+            <path d="M 22.4 29.8 Q 22.0 16.6 32.0 16.6 Q 42.0 16.6 41.6 29.8"/>
+            <path d="M 24.4 20.3 Q 32.0 29.4 39.6 20.3"/>
+            <path d="M 7.5 31.3 L 7.5 24.0 A 26.8 26.8 0 0 1 32.0 41.6 A 26.8 26.8 0 0 1 56.5 24.0 L 56.5 31.3 A 24.5 24.5 0 0 1 7.5 31.3 Z"/>
+            <line x1="32.0" y1="41.0" x2="32.0" y2="55.8"/>
+          </svg>
+          <span class="footer-brand-name">Crescentia Foundation</span>
+        </a>
+        <p class="footer-desc">
+          An independent foundation scaling the intelligence era from digital infrastructure to real-world assets.
+        </p>
+        <p class="footer-signoff">Crescentia &copy; 2026 &mdash; Designed with intention.</p>
       </div>
 
-      <div class="footer-bottom">
-        <span>&copy; 2026 CRESCENTIA FOUNDATION</span>
-        <span>CRESCENTIAFOUNDATION.ME</span>
+      <div class="footer-col">
+        <h3>Foundation</h3>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="roadmap.html">Roadmap</a></li>
+          <li><a href="updates.html">Updates</a></li>
+          <li><a href="connect.html">Connect</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Ecosystem</h3>
+        <ul>
+          <li><a href="ana.html">Ana Overview</a></li>
+          <li><a href="https://anadata.dev" target="_blank" rel="noopener noreferrer">anadata.dev</a></li>
+          <li><a href="https://anadata.dev/catalog" target="_blank" rel="noopener noreferrer">Catalog</a></li>
+          <li><a href="https://anadata.dev/status" target="_blank" rel="noopener noreferrer">API Status</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Channels</h3>
+        <ul>
+          <li><a href="https://x.com/crescentia_ai" target="_blank" rel="noopener noreferrer">X (@crescentia_ai)</a></li>
+          <li><a href="https://github.com/crescentiafoundation" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="mailto:crescentiafoundation@protonmail.com">Email</a></li>
+          <li><a href="connect.html#verify">Verify Channels</a></li>
+        </ul>
       </div>
     </div>
+
+    <div class="footer-engraving-wrap" aria-hidden="true">
+      <img
+        class="footer-engraving-img"
+        src="assets/art/footer-engraving.webp"
+        alt=""
+        width="1920"
+        height="1080"
+        decoding="async"
+      >
+    </div>
   </footer>
+
+  <!-- Copy Confirmation Toast -->
+  <div class="copy-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
