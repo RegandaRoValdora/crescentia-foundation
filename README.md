@@ -5,7 +5,7 @@ Official website and documentation repository for **Crescentia Foundation** — 
 Crescentia Foundation currently operates as **one unified, independent entity**, focused on building internal digital infrastructure (starting with **Ana**) with a long-term roadmap toward real-world productive facilities and a self-sustaining circular economy.
 
 - **Website:** [https://crescentiafoundation.me](https://crescentiafoundation.me)
-- **X (Twitter):** [@crescentia_ai](https://x.com/crescentia_ai)
+- **X (Twitter):** [@crescentia_ofcl](https://x.com/crescentia_ofcl)
 - **GitHub:** [crescentiafoundation](https://github.com/crescentiafoundation)
 - **Email:** [crescentiafoundation@protonmail.com](mailto:crescentiafoundation@protonmail.com)
 - **Flagship Project:** [Ana — AI Data Infrastructure](https://anadata.dev)

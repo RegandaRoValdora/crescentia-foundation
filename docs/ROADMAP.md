@@ -7,7 +7,7 @@ Detailed step-by-step roadmap for **Crescentia Foundation**, progressing from di
 ### Phase 1 · Foundation & Digital Core *(Current)*
 1. **Brand & Visual Identity v1.0** *(Completed)* — Established the logo mark, color system, typography, and unified brand identity.
 2. **Official Domain & Web Hub** *(Completed)* — Launched `crescentiafoundation.me` on GitHub Pages with enforced HTTPS as Crescentia's primary channel.
-3. **Official Social Channels** *(In Progress)* — X (`@crescentia_ai`) is active; Bluesky is next, followed by additional channels as needed.
+3. **Official Social Channels** *(In Progress)* — X (`@crescentia_ofcl`) is active; Bluesky is next, followed by additional channels as needed.
 4. **Ana Core Infrastructure & Catalog** *(Live)* — `anadata.dev` operating 100% internally with 64 live datasets across 12/12 modalities, 668,515 catalog rows, 64/64 Ed25519 attestations, `anadata-cli 1.5.0`, and `@anadatadev/mcp-server@1.3.0`.
 5. **Ana Market Readiness & Revenue Base** *(In Progress)* — Acquiring paying customers, hardening operations, and building recurring revenue to fund future phases.
 
@@ -32,5 +32,5 @@ Detailed step-by-step roadmap for **Crescentia Foundation**, progressing from di
 | Date | Tag | Title | Summary |
 | --- | --- | --- | --- |
 | 2026-12-30 | `Foundation` | Official Hub & Domain Live | `crescentiafoundation.me` is live with HTTPS enforced, serving as Crescentia Foundation's primary channel. |
-| 2026-12-30 | `Social` | X Account Active (`@crescentia_ai`) | Official X channel is now live; Bluesky is planned next. |
+| 2026-12-30 | `Social` | X Account Active (`@crescentia_ofcl`) | Official X channel is now live; Bluesky is planned next. |
 | 2026-12-29 | `Ana` | 64 Live Datasets Across 12/12 Modalities | Ana (`anadata.dev`) expanded to 64 versionless datasets, 668,515 catalog rows, 64/64 Ed25519 attestations, `anadata-cli 1.5.0`, and `@anadatadev/mcp-server@1.3.0`. |
