@@ -4556,6 +4556,18 @@ body.page-roadmap {
   min-height: 1px;
 }
 
+/* Center Home #updates cleanly when only 1 dispatch is active; expands to 3 columns automatically */
+.dispatches-row:has(> .dispatch-col:only-child) {
+  grid-template-columns: minmax(0, 440px);
+  justify-content: center;
+}
+
+.dispatches-row:has(> .dispatch-col:only-child) .dispatch-col {
+  border-right: 0;
+  border-left: 0;
+  padding-inline: 1rem;
+}
+
 /* ==========================================================================
    Page 6 — Connect (/connect.html)
    Quiet-luxury alabaster archway hero + hairline diamond-capped directory

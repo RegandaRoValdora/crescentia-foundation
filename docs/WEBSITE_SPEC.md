@@ -23,7 +23,7 @@ Serve as the **primary official hub** for Crescentia Foundation where visitors c
    - **Phase 2 · Real-World Facilities:** Vertical hydroponic farms, solar farms, and related sustainable infrastructure
    - **Phase 3 · Circular Economy:** Establishing a hedge fund to connect and compound digital and real-world assets
 6. **Latest Updates** — Chronological dispatches reflecting the hub launch, X account, and Ana's 64-dataset milestone
-7. **Connect & Footer** — X (`@crescentia_ai`), GitHub (`crescentiafoundation`), Ana (`anadata.dev`), Email (`crescentiafoundation@protonmail.com`), Bluesky (*Coming soon*)
+7. **Connect & Footer** — X (`@crescentia_ai`), Bluesky (`@crescentiaofcl.bsky.social`), GitHub (`crescentiafoundation`), Ana (`anadata.dev`), Email (`crescentiafoundation@protonmail.com`)
 
 ## Confirmed Decisions
 

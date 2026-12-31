@@ -17,7 +17,7 @@ Canonical directory of **Crescentia Foundation**'s public channels, web presence
 | --- | --- | --- | --- |
 | X (Twitter) | `@crescentia_ai` (`crescentiafoundation`) | [https://x.com/crescentia_ai](https://x.com/crescentia_ai) | Active |
 | GitHub | `crescentiafoundation` | [https://github.com/crescentiafoundation](https://github.com/crescentiafoundation) | Active |
-| Bluesky | *TBD* | *Coming soon* | Planned (in preparation) |
+| Bluesky | `@crescentiaofcl.bsky.social` | [bsky.app/profile/crescentiaofcl.bsky.social](https://bsky.app/profile/crescentiaofcl.bsky.social) | Active |
 | LinkedIn | *TBD* | *TBD* | Optional / as needed |
 | Discord | *TBD* | *TBD* | Optional / as needed |
 | YouTube | *TBD* | *TBD* | Optional / as needed |

@@ -77,14 +77,14 @@ const CHANNEL_MOODS = {
     sway: 0.78,
   },
   bluesky: {
-    colorA: new THREE.Color(0xf9f3ef), // hushed pale blush-ivory
+    colorA: new THREE.Color(0xfcf9f6), // luminous warm ivory
     colorB: new THREE.Color(0xdcc2bc), // soft veil rose
     portalColor: new THREE.Color(0xe6d4cc),
-    portalGlow: 0.84,
+    portalGlow: 1.04,
     rippleColor: new THREE.Color(0xdec0b8),
-    opacity: 0.56,
-    speed: 0.78,
-    sway: 1.16,
+    opacity: 0.62,
+    speed: 1.02,
+    sway: 1.06,
   },
 };
 
